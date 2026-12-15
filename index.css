@@ -539,6 +539,9 @@ font-family: "typo2";
     justify-content: center;
     align-items: center;
   }
+  .carousel-container.end {
+    order: 1;
+}
   .carousel {
     position: relative;
     width: 45vh;
