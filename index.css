@@ -542,6 +542,9 @@ font-family: "typo2";
   .carousel-container.end {
     order: 1;
 }
+  .gapbot.end {
+    order: 1;
+}
   .carousel {
     position: relative;
     width: 45vh;
