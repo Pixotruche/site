@@ -5,8 +5,11 @@
     --main-color:   rgb(0, 0, 0);
     --main-color2: rgb(218, 218, 218);
     --text-color:  rgb(218, 218, 218);
-    --text2-color: rgb(255, 55, 0);
+         --text2-color: rgb(198, 195, 29);
+    /* --text2-color: rgb(255, 55, 0); */
     /* --text2-color: rgb(4, 0, 255); */
+
+        /* outline: 1px solid red; */
     
 }
 
