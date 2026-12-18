@@ -190,23 +190,23 @@ D_aime est un recueil de témoignages illustré regroupant des histoires de sexe
                   // Appliquer la langue au chargement
                   setLanguage(currentLanguage);
 
-                  // Transmettre la langue aux autres pages HTML
-                  document.addEventListener("click", function(event) {
-                    const link = event.target.closest("a[href]");
+// Transmettre la langue aux autres pages HTML
+document.addEventListener("click", function(event) {
+  const link = event.target.closest("a[href]");
 
-                    if (!link) return;
+  if (!link) return;
 
-                    const url = new URL(link.href, window.location.href);
+  const url = new URL(link.href, window.location.href);
 
-                    // Ne concerne que les pages HTML locales
-                    if (
-                      url.protocol === "file:" &&
-                      url.pathname.endsWith(".html")
-                    ) {
-                      url.searchParams.set("lang", currentLanguage);
-                      link.href = url.href;
-                    }
-                  });
+  // Concerne les pages HTML du site, en local comme en ligne
+  if (
+    url.origin === window.location.origin &&
+    url.pathname.endsWith(".html")
+  ) {
+    url.searchParams.set("lang", currentLanguage);
+    link.href = url.href;
+  }
+});
 
 
         //FOLLOWING INSECT-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
