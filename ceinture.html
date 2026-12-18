@@ -214,9 +214,9 @@ La technique de la fonte au sable y est illustrée, de l'alliage du cuivre et de
 
                     const url = new URL(link.href, window.location.href);
 
-                    // Ne concerne que les pages HTML locales
+                    // Concerne les pages HTML du site, en local comme en ligne
                     if (
-                      url.protocol === "file:" &&
+                      url.origin === window.location.origin &&
                       url.pathname.endsWith(".html")
                     ) {
                       url.searchParams.set("lang", currentLanguage);
