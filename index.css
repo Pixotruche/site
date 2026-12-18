@@ -761,11 +761,21 @@ font-family: "typo2";
       }
 
         /* filter */
-
+/* 
         .filters_box{
             margin-left: 7vw;
             width: 86vw;
-            justify-content: center;
+            position: relative;
+            flex-direction: row;
+            margin-bottom: 10vw;
+              flex-wrap: wrap;
+        } */
+
+        .filters_box{
+        max-width: 86%;
+        left: 50%;
+        transform: translatex(-50%);   
+        margin-left: 0vh;
             position: relative;
             flex-direction: row;
             margin-bottom: 10vw;
