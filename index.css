@@ -763,7 +763,9 @@ font-family: "typo2";
         /* filter */
 
         .filters_box{
-            margin-left: 0vh;
+            margin-left: 7vw;
+            width: 86vw;
+            justify-content: center;
             position: relative;
             flex-direction: row;
             margin-bottom: 10vw;
