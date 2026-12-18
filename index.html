@@ -56,7 +56,7 @@
 
 <div class="top">
   <div class="boutontop"id="about">
-   <p></s>about</s></p>
+   <p data-fr="&lt;/s&gt;infos&lt;/s&gt;"></s>about</s></p>
   </div>
   <div class="boutontop" id="nom">
     <a href="index.html"><p id="titre"><span id="initiale">M</span>athieu <span id="initiale">C</span>hampion</p></a>
@@ -70,17 +70,28 @@
 
 <div id="infoModal" class="modal">
   <span class="close">&times;</span>
-  <div class="modal-content">
-      <p>Mathieu Champion. Graduate from Arts Décoratifs de Paris. Designer of furnitures and wearable objects.<br>
-        Manufacturing processes and shaping gestures become the focus of my practice, inspiring the forms I design and the stories I tell.
-        Currently in artistic residency at EKA in Tallinn, I'm continuing my apprenticeship in the arts of metal and jewelry.
-  <br><br>
+  <div class="modal-content" data-fr="Mathieu Champion is a French artist working across jewellery and object-making.&lt;br&gt;
+After graduating in Object Design from ENSAD, he deepened his metalworking skills through an Erasmus exchange and an artist residency at EKA.
+His practice centres on making processes; shaping gestures inspire the forms he creates and the stories he tells, alongside a strong attraction to organic shapes.
+&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;
+&lt;span class='cancerallesca'&gt;Contact&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+&lt;span class='italic'&gt;@empochait_humain&lt;br&gt;&lt;br&gt;
+mathieu.champion&lt;span class='un'&gt;1&lt;/span&gt;8@gmail.com&lt;br&gt;&lt;br&gt;
++33 6 80 02 71 62&lt;br&gt;&lt;br&gt;&lt;/span&gt;">
+      <p>Mathieu Champion is a French artist working across jewellery and object-making.<br>
+After graduating in Object Design from ENSAD, he deepened his metalworking skills through an Erasmus exchange and an artist residency at EKA.
+His practice centres on making processes; shaping gestures inspire the forms he creates and the stories he tells, alongside a strong attraction to organic shapes.
+  <br><br><br><br><br><br><br><br>
   <span class="cancerallesca">Contact</span><br>
-@empochait_humain<br>
+  <br>
+<span class="italic">@empochait_humain<br>
+  <br>
 mathieu.champion<span class="un">1</span>8@gmail.com<br>
-+33 6 80 02 71 62<br><br>
+<br>
++33 6 80 02 71 62<br><br></span>
 <!-- 
-<a href="">Cliquez pour télécharger mon portfolio.pdf</a></p> -->
+<a href="">Cliquez pour télécharger mon portfolio.pdf</a>-->
+</p> 
   </div>
 </div>
 
@@ -89,7 +100,9 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
 
 <div class="bot botleft">
   <div class="boutonbot"id="contact">
-    <a class="contacta" href="fr_index.html"><p>French</p></a>
+<a class="contacta" href="#" onclick="switchLanguage(); return false;">
+  <p data-fr="English">French</p>
+</a>
   </div>
 </div>
 
@@ -107,11 +120,11 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
 
      <!--choice_-_-_-_-_-_-_-_-_-_-_-_- -->
 <div class="top2">
-  <a class="categorie projects"  onclick="projectsclick()" ><p>projects</p></a>
+  <a class="categorie projects"  onclick="projectsclick()" ><p data-fr="projets">projects</p></a>
   <p class="categorie" >/</p>
-  <a class="categorie bijoux" onclick="bijouxclick()"><p>jewellery</p></a>
+  <a class="categorie bijoux" onclick="bijouxclick()"><p data-fr="bijoux">jewellery</p></a>
   <p class="categorie" >/</p>
-  <a class="categorie shop" onclick="shopclick()"><p>shop</p></a>
+  <a class="categorie shop" onclick="shopclick()"><p data-fr="shop">shop</p></a>
 </div>
 
       <!--project-_-_-_-_-_-_-_-_-_-_-_- -->
@@ -203,32 +216,34 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
 <div class="container shopcontainer" id="shopcontainer">
     <div class="scrollshop">
 
-              <div class="order2">
-                to order or for any other questions please <br> contact <a class="order2link" href="https://ig.me/m/empochait_humain" target="_blank">@empochait_humain<br></a>
-                <br>  you don't find your size ? <a class="order2link" href="https://ig.me/m/empochait_humain" target="_blank">contact me</a> <br> we might find a solution :-)
-              </div>
+<div class="order2" data-fr="pour commander ou pour toute autre question &lt;br&gt; contactez &lt;a class='order2link' href='https://ig.me/m/empochait_humain' target='_blank'&gt;@empochait_humain&lt;br&gt;&lt;/a&gt;
+&lt;br&gt; vous ne trouvez pas votre taille ? &lt;a class='order2link' href='https://ig.me/m/empochait_humain' target='_blank'&gt;contactez-moi&lt;/a&gt; &lt;br&gt; nous pourrions trouver une solution :-)">
+
+to order or for any other questions please <br> contact <a class="order2link" href="https://ig.me/m/empochait_humain" target="_blank">@empochait_humain<br></a>
+<br> you don't find your size ? <a class="order2link" href="https://ig.me/m/empochait_humain" target="_blank">contact me</a><br> we might find a solution :-)
+</div>
 
 
               <div class="filters_box">
               <div class="checkbox-wrapper">
                 <input type="checkbox" id="filter1"  name="filter1" checked />
-                <label for="filter1">rings</label>
+                <label for="filter1" data-fr="bagues">rings</label>
               </div>
               <div class="checkbox-wrapper">
                 <input type="checkbox" id="filter3" name="filter3" checked/>
-                <label for="filter3">necklaces</label>
+                <label for="filter3" data-fr="colliers">necklaces</label>
               </div>
               <div class="checkbox-wrapper">
                 <input type="checkbox" id="filter4" name="filter4" checked/>
-                <label for="filter4">bracelets</label>
+                <label for="filter4" data-fr="bracelets">bracelets</label>
               </div>
               <div class="checkbox-wrapper">
                 <input type="checkbox" id="filter5" name="filter5" checked/>
-                <label for="filter5">earrings</label>
+                <label for="filter5" data-fr="boucles d'oreilles">earrings</label>
               </div>
               <div class="checkbox-wrapper">
                 <input type="checkbox" id="filter2" name="filter2" checked/>
-                <label for="filter2">accessories</label>
+                <label for="filter2" data-fr="accessoires">accessories</label>
               </div>
               </div>
 
@@ -241,7 +256,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                       <div class="loader"></div>
                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none"> 
                         <source src="video/20/20.mp4" type="video/mp4"> 
-                        <p>Your browser does not support the video tag.</p>  
+                        <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    
                       </video>   
                     </div>
                     <div class="carousel-slide"><img src="video/20/20-2.jpg"></div>
@@ -276,43 +291,43 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                       <div class="loader"></div>
                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  
                         <source src="video/34/34-5.mp4" type="video/mp4"> 
-                        <p>Your browser does not support the video tag.</p>  
+                        <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
                       </video>   
                     </div>
                                         <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  
                         <source src="video/34/34.mp4" type="video/mp4"> 
-                        <p>Your browser does not support the video tag.</p>  
+                        <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
                       </video>   
                     </div>
                                         <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  
                         <source src="video/34/34-1.mp4" type="video/mp4"> 
-                        <p>Your browser does not support the video tag.</p>  
+                        <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
                       </video>   
                     </div>
                                         <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  
                         <source src="video/34/34-2.mp4" type="video/mp4"> 
-                        <p>Your browser does not support the video tag.</p>  
+                        <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
                       </video>   
                     </div>
                     <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  
                         <source src="video/34/34-3.mp4" type="video/mp4"> 
-                        <p>Your browser does not support the video tag.</p>  
+                        <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
                       </video>   
                     </div>
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="34">→</button>
                 <div class="info" id="info2">
-                  <p class="type">hairclip</p>
-                  <p class="materiaux">3d printed petg - stainless steel</p>
+                  <p class="type" data-fr="pince à cheveux">hairclip</p>
+                  <p class="materiaux" data-fr="impression 3d petg - inox">3d printed petg - stainless steel</p>
                 </div>
                 <div class="info">
                   <p class="number">n 34</p>
@@ -337,14 +352,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-slide"><img src="video/14/14-1.jpg"></div>
                     <div class="carousel-slide"><img src="video/14/14-2.jpg"></div>
                     <div class="carousel-slide"><img src="video/14/14-3.jpg"></div>
-                    <div class="carousel-slide video-container">  <div class="loader"></div> <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">   <source src="video/14/14.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>   </div>
+                    <div class="carousel-slide video-container">  <div class="loader"></div> <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">   <source src="video/14/14.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>   </div>
                     <div class="carousel-slide"><img src="video/14/14-4.jpg"></div>
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="14">→</button>
                 <div class="info" id="info2">
-                  <p class="type">hairclip</p>
-                  <p class="materiaux">3d printed petg - 925 silver</p>
+                  <p class="type" data-fr="pince à cheveux">hairclip</p>
+                  <p class="materiaux" data-fr="impression 3d petg - argent 925">3d printed petg - 925 silver</p>
                 </div>
                 <div class="info">
                   <p class="number">n 14</p>
@@ -356,7 +371,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="4"></div>
                   </div>
                   
-                  <p class="sold">sold</p>
+                  <p class="sold" data-fr="vendu">sold</p>
                 </div>
               </div>
 
@@ -368,7 +383,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
               <div class="carousel-slide"><img src="video/33/33.jpg" ></div>
                     <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/33/33.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/33/33.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                <div class="carousel-slide"><img src="video/33/33-1.jpg" ></div>
                 <div class="carousel-slide"><img src="video/33/33-2.jpg" ></div>
@@ -376,8 +391,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
           </div>  
         <button class="carousel-arrow right" data-carousel-id="33">→</button>
         <div class="info" id="info2">
-          <p class="type">belt</p>
-          <p class="materiaux">leather - bronze</p>
+          <p class="type" data-fr="ceinture">belt</p>
+          <p class="materiaux" data-fr="cuir - bronze">leather - bronze</p>
         </div>
         <div class="info">
           <p class="number">n 33</p>
@@ -387,7 +402,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
              <div class="carousel-indicator" data-index="2"></div>
              <div class="carousel-indicator" data-index="3"></div>
           </div>
-         <p class="size"> custom size </p>
+         <p class="size" data-fr="taille sur mesure"> custom size </p>
           <p class="price">210 eur</p>
         </div>
       </div>
@@ -402,15 +417,15 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                      <div class="carousel-slide"><img src="video/10/10-1.jpg"></div>
                      <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/10/10.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/10/10.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="10">→</button>
                 <div class="info" id="info2">
-                  <p class="type">ring</p>
-                  <p class="materiaux">925 silver - peridot</p>
+                  <p class="type" data-fr="bague">ring</p>
+                  <p class="materiaux" data-fr="arghent 925 - péridot">925 silver - peridot</p>
                 </div>
                 <div class="info">
                   <p class="number">n 10</p>
@@ -419,7 +434,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="1"></div>
                 
                   </div>
-                  <p class="size"> size  54</p>
+                  <p class="size" data-fr="taille 54"> size  54</p>
                   <p class="price">120 eur</p>
                 </div>
               </div>
@@ -433,7 +448,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
               <div class="carousel-slide">
               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  
                 <source src="video/36/36.mp4" type="video/mp4">
-                <p>Your browser does not support the video tag.</p>
+                <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
               </video>
               </div>
             <div class="carousel-slide"><img src="video/36/36-1.jpg" ></div>
@@ -444,8 +459,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="36">→</button>
         <div class="info" id="info2">
-          <p class="type">necklace</p>
-          <p class="materiaux">925 silver - bronze</p>
+          <p class="type" data-fr="collier">necklace</p>
+          <p class="materiaux" data-fr="argent 925 - bronze">925 silver - bronze</p>
         </div>
         <div class="info">
           <p class="number">n 36</p>
@@ -466,14 +481,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                 <div class="carousel" id="carousel-4">
                   <div class="carousel-track">
                     <div class="carousel-slide"><img src="video/04/04-1.jpg" ></div>
-                    <div class="carousel-slide video-container"> <div class="loader"></div><video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none"><source src="video/04/04.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p></video> </div>
+                    <div class="carousel-slide video-container"> <div class="loader"></div><video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none"><source src="video/04/04.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  </video> </div>
                     <div class="carousel-slide"><img src="video/04/04-2.jpg" ></div>
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="4">→</button>
                 <div class="info" id="info2">
                   <p class="type">ring</p>
-                  <p class="materiaux">925 silver - spinelle</p>
+                  <p class="materiaux" data-fr="argent 925 - spinelle">925 silver - spinel</p>
                 </div>
                 <div class="info">
                   <p class="number">n 04</p>
@@ -482,8 +497,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                   <div class="carousel-indicator" data-index="1"></div>
                   <div class="carousel-indicator" data-index="2"></div>
                 </div>
-                  <p class="size"> size  55</p>
-                  <p class="sold">sold</p>
+                  <p class="size" data-fr="taille 55"> size  55</p>
+                  <p class="sold" data-fr="vendu">sold</p>
                 </div>
               </div>
 
@@ -507,8 +522,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="38">→</button>
         <div class="info" id="info2">
-          <p class="type">necklace</p>
-          <p class="materiaux">silver 925 - cubic zirconia</p>
+          <p class="type" data-fr="collier">necklace</p>
+          <p class="materiaux" data-fr="argent 925 - zircon">silver 925 - cubic zirconia</p>
         </div>
         <div class="info">
           <p class="number">n 38</p>
@@ -520,7 +535,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="4"></div>
             <div class="carousel-indicator" data-index="5"></div>
           </div>
-          <p class="price">125 eur - 140 eur with stones</p>
+          <p class="price" data-fr="125eur - 140eur avec pierres">125eur - 140eur with stones</p>
         </div>
       </div>
 
@@ -537,8 +552,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="39">→</button>
         <div class="info" id="info2">
-          <p class="type">necklace</p>
-          <p class="materiaux">silver 925</p>
+          <p class="type" data-fr="collier">necklace</p>
+          <p class="materiaux" data-fr="argent 925">silver 925</p>
         </div>
         <div class="info">
           <p class="number">n 39</p>
@@ -562,15 +577,15 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                      <div class="carousel-slide"><img src="video/35/35.jpg"></div>
                      <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
-                      <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">   <source src="video/35/35.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                      <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">   <source src="video/35/35.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="35">→</button>
                 <div class="info" id="info2">
-                  <p class="type">ring</p>
-                  <p class="materiaux">925 silver - amethyst, zirconia</p>
+                  <p class="type" data-fr="bague">ring</p>
+                  <p class="materiaux" data-fr="argent 925 - améthyste, zircon">925 silver - amethyst, zirconia</p>
                 </div>
                 <div class="info">
                   <p class="number">n 35</p>
@@ -579,7 +594,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="1"></div>
                 
                   </div>
-                  <p class="size"> size  56</p>
+                  <p class="size" data-fr="taille 56"> size  56</p>
                   <p class="price">160 eur</p>
                 </div>
               </div>
@@ -591,14 +606,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide"><img src="video/37/37.jpg" ></div>
                                 <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
-                      <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">   <source src="video/37/37.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                      <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">   <source src="video/37/37.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
           </div>
         </div>
         <button class="carousel-arrow right" data-carousel-id="37">→</button>
         <div class="info" id="info2">
-          <p class="type">pendant</p>
-          <p class="materiaux">925 silver - bronze - purple iolite</p>
+          <p class="type" data-fr="pendentif">pendant</p>
+          <p class="materiaux" data-fr="argent 925 - bronze - iolite">925 silver - bronze - iolite</p>
         </div>
         <div class="info">
           <p class="number">n 37</p>
@@ -607,7 +622,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
              <div class="carousel-indicator" data-index="1"></div>
           </div>
          
-          <p class="sold">sold</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -619,14 +634,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                    <div class="carousel-slide"><img src="video/11/11-1.jpg" ></div>
                    <div class="carousel-slide video-container"> 
                     <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/11/11.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/11/11.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="11">→</button>
                 <div class="info" id="info2">
-                  <p class="type">ring</p>
-                  <p class="materiaux">925 silver - granet</p>
+                  <p class="type" data-fr="bague">ring</p>
+                  <p class="materiaux" data-fr="argent 925 - grenat">925 silver - granet</p>
                 </div>
                 <div class="info">
                   <p class="number">n 11</p>
@@ -635,7 +650,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="1"></div>
 
                   </div>
-                  <p class="size"> taille  50</p>
+                  <p class="size" data-fr="taille 50"> size  50</p>
                   <p class="price">125 eur</p>
                 </div>
                            </div>
@@ -647,18 +662,18 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                    <div class="carousel-slide"><img src="video/44/44.jpg" ></div>
                    <div class="carousel-slide video-container"> 
                     <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/44/44.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/44/44.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                      <div class="carousel-slide video-container"> 
                     <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/44/44-1.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/44/44-1.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                    </div>
                  </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="44">→</button>
                 <div class="info" id="info2">
-                  <p class="type">earring</p>
-                  <p class="materiaux">925 silver - spinels</p>
+                  <p class="type" data-fr="boucle d'oreille">earring</p>
+                  <p class="materiaux" data-fr="argent 925 - spinelle">925 silver - spinel</p>
                 </div>
                 <div class="info">
                   <p class="number">n 44</p>
@@ -668,7 +683,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="2"></div>
 
                   </div>
-                  <p class="price">100eur/piece - 180eur/pair</p>
+                  <p class="price" data-fr="100eur/pièce - 180eur/paire">100eur/piece - 180eur/pair</p>
                 </div>
               </div>
 
@@ -679,14 +694,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                    <div class="carousel-slide"><img src="video/40/40.jpg" ></div>
                    <div class="carousel-slide video-container"> 
                     <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/40/40.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/40/40.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="40">→</button>
                 <div class="info" id="info2">
-                  <p class="type">earring</p>
-                  <p class="materiaux">925 silver</p>
+                  <p class="type" data-fr="boucle d'oreille">earring</p>
+                  <p class="materiaux" data-fr="argent 925">925 silver</p>
                 </div>
                 <div class="info">
                   <p class="number">n 40</p>
@@ -695,7 +710,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="1"></div>
 
                   </div>
-                  <p class="price">80eur/piece - 150eur/pair</p>
+                  <p class="price" data-fr="80eur/pièce - 150eur/paire">80eur/piece - 150eur/pair</p>
                 </div>
               </div>
                                           <div class="carousel-container item hidden bague">
@@ -705,14 +720,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                    <div class="carousel-slide"><img src="video/41/41.jpg" ></div>
                    <div class="carousel-slide video-container"> 
                     <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/41/41.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/41/41.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="41">→</button>
                 <div class="info" id="info2">
-                  <p class="type">ring</p>
-                  <p class="materiaux">925 silver - zirconia</p>
+                  <p class="type" data-fr="bague">ring</p>
+                  <p class="materiaux" data-fr="argent 925 - zircon">925 silver - zirconia</p>
                 </div>
                 <div class="info">
                   <p class="number">n 41</p>
@@ -721,7 +736,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="1"></div>
 
                   </div>
-                  <p class="size"> on order</p>
+                  <p class="size" data-fr="sur commande">on order</p>
                   <p class="price">140 eur</p>
                 </div>
               </div>
@@ -734,14 +749,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                    <div class="carousel-slide"><img src="video/42/42.jpg" ></div>
                    <div class="carousel-slide video-container"> 
                     <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/42/42.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/42/42.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="42">→</button>
                 <div class="info" id="info2">
-                  <p class="type">ring</p>
-                  <p class="materiaux">925 silver - spinel</p>
+                  <p class="type" data-fr="bague">ring</p>
+                  <p class="materiaux" data-fr="argent 925 - spinelle">925 silver - spinel</p>
                 </div>
                 <div class="info">
                   <p class="number">n 42</p>
@@ -750,7 +765,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="1"></div>
 
                   </div>
-                  <p class="size"> on order</p>
+                  <p class="size" data-fr="sur commande"> on order</p>
                   <p class="price">140 eur</p>
                 </div>
               </div>
@@ -762,14 +777,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                    <div class="carousel-slide"><img src="video/43/43.jpg" ></div>
                    <div class="carousel-slide video-container"> 
                     <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/43/43.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/43/43.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="43">→</button>
                 <div class="info" id="info2">
-                  <p class="type">ring</p>
-                  <p class="materiaux">925 silver - zirconia</p>
+                  <p class="type" data-fr="bague">ring</p>
+                  <p class="materiaux" data-fr="argent 925 - zircon">925 silver - zirconia</p>
                 </div>
                 <div class="info">
                   <p class="number">n 43</p>
@@ -778,7 +793,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="1"></div>
 
                   </div>
-                  <p class="size"> on order</p>
+                  <p class="size" data-fr="sur commande"> on order</p>
                   <p class="price">140 eur</p>
                 </div>
               </div>
@@ -794,7 +809,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-slide"><img src="video/13/13-1.jpg" ></div>
                     <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/13/13.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/13/13.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
 
 
@@ -802,8 +817,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="13">→</button>
                 <div class="info" id="info2">
-                  <p class="type">ring</p>
-                  <p class="materiaux">925 silver - amethyste</p>
+                  <p class="type" data-fr="bague">ring</p>
+                  <p class="materiaux" data-fr="argent 925 - améthyste">925 silver - amethyste</p>
                 </div>
                 <div class="info">
                   <p class="number">n 13</p>
@@ -812,7 +827,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="1"></div>
               
                   </div>
-                  <p class="size"> size  54</p>
+                  <p class="size" data-fr="taille 54"> size  54</p>
                   <p class="price">120 eur</p>
                 </div>
               </div>
@@ -827,14 +842,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide"><img src="video/32/32.jpg" ></div>
             <div class="carousel-slide video-container"> 
               <div class="loader"></div>
-               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/32/32.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/32/32.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
             </div>
           </div>
         </div>
         <button class="carousel-arrow right" data-carousel-id="32">→</button>
         <div class="info" id="info2">
-          <p class="type">ring</p>
-          <p class="materiaux">925 silver - amethyst, mother of pearl</p>
+          <p class="type" data-fr="bague">ring</p>
+          <p class="materiaux" data-fr="argent 925 - améthyste, nacre">925 silver - amethyst, mother of pearl</p>
         </div>
         <div class="info">
           <p class="number">n 32</p>
@@ -843,8 +858,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="1"></div>
           </div>
          
-           <p class="size"> size  54</p>
-          <p class="sold">sold</p>
+           <p class="size" data-fr="taille 54"> size  54</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -858,15 +873,15 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-slide"><img src="video/09/09-2.jpg" ></div>
                     <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
-                      <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/09/09.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                      <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/09/09.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                     <div class="carousel-slide"><img src="video/09/09-1.jpg" ></div>
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="9">→</button>
                 <div class="info" id="info2">
-                  <p class="type">ring</p>
-                  <p class="materiaux">925 silver - peridot</p>
+                  <p class="type" data-fr="bague">ring</p>
+                  <p class="materiaux" data-fr="argent 925 - péridot">925 silver - peridot</p>
                 </div>
                 <div class="info">
                   <p class="number">n 09</p>
@@ -875,8 +890,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator" data-index="1"></div>
                     <div class="carousel-indicator" data-index="2"></div>
                   </div>
-                  <p class="size"> size  54</p>
-                  <p class="sold">sold</p>
+                  <p class="size" data-fr="taille 54"> size  54</p>
+                  <p class="sold" data-fr="vendu">sold</p>
                 </div>
               </div>
 
@@ -891,14 +906,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-slide"><img src="video/12/12.jpg" ></div>
                     <div class="carousel-slide video-container"> 
                       <div class="loader"></div>
-                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/12/12.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+                       <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/12/12.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
                     </div>
                   </div>
                 </div>
                 <button class="carousel-arrow right" data-carousel-id="12">→</button>
                 <div class="info" id="info2">
-                  <p class="type">ring</p>
-                  <p class="materiaux">925 silver</p>
+                  <p class="type" data-fr="bague">ring</p>
+                  <p class="materiaux" data-fr="argent 925">925 silver</p>
                 </div>
                 <div class="info">
                   <p class="number">n 12</p>
@@ -906,8 +921,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
                     <div class="carousel-indicator active" data-index="0"></div>
                     <div class="carousel-indicator" data-index="1"></div>
                   </div>
-                  <p class="size"> size  63</p>
-                  <p class="sold">sold</p>
+                  <p class="size" data-fr="taille 63"> size  63</p>
+                  <p class="sold" data-fr="vendu">sold</p>
                 </div>
               </div>
 
@@ -924,7 +939,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
               <div class="loader"></div>
                                <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">
                                  <source src="video/02/02.mp4" type="video/mp4">
-                                 <p>Your browser does not support the video tag.</p>
+                                 <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
                              </video>
              </div>
            </div>
@@ -933,8 +948,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
  
          <button class="carousel-arrow right" data-carousel-id="2">→</button>
          <div class="info" id="info2">
-           <p class="type">ring</p>
-           <p class="materiaux">925 silver - amethyste</p>
+           <p class="type" data-fr="bague">ring</p>
+           <p class="materiaux" data-fr="argent 925 - améthyste">925 silver - amethyste</p>
          </div>
          <div class="info">
            <p class="number">n 02</p>
@@ -942,8 +957,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
            <div class="carousel-indicator active" data-index="0"></div>
           <div class="carousel-indicator" data-index="1"></div>
          </div>
-           <p class="size"> size  48</p>
-           <p class="sold">sold</p>
+           <p class="size" data-fr="taille 48"> size  48</p>
+           <p class="sold" data-fr="vendu">sold</p>
          </div>
        </div>
 
@@ -957,8 +972,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="27">→</button>
         <div class="info" id="info2">
-          <p class="type">necklace</p>
-          <p class="materiaux">925 silver - spinel</p>
+          <p class="type" data-fr="collier">necklace</p>
+          <p class="materiaux" data-fr="argent 925 - spinelle">925 silver - spinel</p>
         </div>
         <div class="info">
           <p class="number">n 27</p>
@@ -967,7 +982,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
 
           </div>
          
-          <p class="price sold">sold</p>
+          <p class="price sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -980,14 +995,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide"><img src="video/17/17-1.jpg" ></div>
             <div class="carousel-slide video-container"> 
               <div class="loader"></div>
-               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/17/17.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/17/17.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
             </div>
           </div>
         </div>
         <button class="carousel-arrow right" data-carousel-id="17">→</button>
         <div class="info" id="info2">
-          <p class="type">necklace</p>
-          <p class="materiaux">925 silver - peridot</p>
+          <p class="type" data-fr="collier">necklace</p>
+          <p class="materiaux" data-fr="argent 925 - péridot">925 silver - peridot</p>
         </div>
         <div class="info">
           <p class="number">n 17</p>
@@ -997,7 +1012,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="2"></div>
           </div>
          
-          <p class="sold">sold</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1010,14 +1025,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide"><img src="video/26/26-1.jpg" ></div>
             <div class="carousel-slide video-container"> 
               <div class="loader"></div>
-               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/26/26.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/26/26.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
             </div>
           </div>
         </div>
         <button class="carousel-arrow right" data-carousel-id="26">→</button>
         <div class="info" id="info2">
-          <p class="type">necklace</p>
-          <p class="materiaux">925 silver - citrine</p>
+          <p class="type" data-fr="collier">necklace</p>
+          <p class="materiaux" data-fr="argent 925 - citrine">925 silver - citrine</p>
         </div>
         <div class="info">
           <p class="number">n 26</p>
@@ -1025,7 +1040,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator active" data-index="0"></div>
             <div class="carousel-indicator" data-index="1"></div>
           </div>
-          <p class="sold">sold</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1037,14 +1052,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide"><img src="video/16/16-1.jpg" ></div>
             <div class="carousel-slide video-container"> 
               <div class="loader"></div>
-               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/16/16.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/16/16.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
             </div>
           </div>
         </div>
         <button class="carousel-arrow right" data-carousel-id="16">→</button>
         <div class="info" id="info2">
-          <p class="type">necklace</p>
-          <p class="materiaux">argent 925 - amethyste</p>
+          <p class="type" data-fr="collier">necklace</p>
+          <p class="materiaux" data-fr="argent 925 - améthyste">925 silver - amethyste</p>
         </div>
         <div class="info">
           <p class="number">n 16</p>
@@ -1054,7 +1069,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="2"></div>
           </div>
         
-          <p class="sold">sold</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1068,14 +1083,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide"><img src="video/01/01.jpg" ></div>
             <div class="carousel-slide video-container"> 
               <div class="loader"></div>
-               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/01/01.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/01/01.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
             </div>
           </div>
         </div>
         <button class="carousel-arrow right" data-carousel-id="1">→</button>
         <div class="info" id="info2">
-          <p class="type">ring</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="bague">ring</p>
+          <p class="materiaux" data-fr="argent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 01</p>
@@ -1084,8 +1099,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="1"></div>
 
           </div>
-          <p class="size"> size  53</p>
-          <p class="sold">sold</p>
+          <p class="size" data-fr="taille 53"> size  53</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1098,14 +1113,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide"><img src="video/07/07.jpg" ></div>
             <div class="carousel-slide video-container"> 
               <div class="loader"></div>
-               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/07/07.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/07/07.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
             </div>
           </div>
         </div>
         <button class="carousel-arrow right" data-carousel-id="7">→</button>
         <div class="info" id="info2">
-          <p class="type">ring</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="bague">ring</p>
+          <p class="materiaux" data-fr="argent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 07</p>
@@ -1114,8 +1129,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="1"></div>
 
           </div>
-          <p class="size"> size  50</p>
-          <p class="sold">sold</p>
+          <p class="size" data-fr="taille 50"> size  50</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1129,14 +1144,14 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide"><img src="video/08/08.jpg" ></div>
             <div class="carousel-slide video-container"> 
               <div class="loader"></div>
-               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/08/08.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/08/08.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
             </div>
           </div>
         </div>
         <button class="carousel-arrow right" data-carousel-id="8">→</button>
         <div class="info" id="info2">
-          <p class="type">ring</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="bague">ring</p>
+          <p class="materiaux" data-fr="argent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 08</p>
@@ -1145,8 +1160,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="1"></div>
 
           </div>
-          <p class="size"> size  53</p>
-          <p class="sold">sold</p>
+          <p class="size" data-fr="taille 53"> size  53</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1159,13 +1174,13 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide">
               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  
                 <source src="video/31/31-1.mp4" type="video/mp4">
-                <p>Your browser does not support the video tag.</p>
+                <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
             </video>
           </div>
                       <div class="carousel-slide">
               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  
                 <source src="video/31/31-2.mp4" type="video/mp4">
-                <p>Your browser does not support the video tag.</p>
+                <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
             </video>
           </div>
             <div class="carousel-slide"><img src="video/31/31-4.jpg" ></div>
@@ -1173,8 +1188,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="31">→</button>
         <div class="info" id="info2">
-          <p class="type">earrings</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="boucle d'oreille">earring</p>
+          <p class="materiaux" data-fr="argent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 31</p>
@@ -1185,7 +1200,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="3"></div>
           </div>
           <p class="size"></p>
-          <p class="price">50 euros / piece</p>
+          <p class="price" data-fr="50 euros / pièce">50 euros / piece</p>
         </div>
       </div>
 
@@ -1203,15 +1218,15 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
               <div class="loader"></div>
                               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">
                                 <source src="video/03/03.mp4" type="video/mp4">
-                                <p>Your browser does not support the video tag.</p>
+                                <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
                             </video>
             </div>
           </div>
         </div>
         <button class="carousel-arrow right" data-carousel-id="3">→</button>
         <div class="info" id="info2">
-          <p class="type">ring</p>
-          <p class="materiaux">925 silver - peridot</p>
+          <p class="type" data-fr="bague">ring</p>
+          <p class="materiaux" data-fr="argent 925 - péridot">925 silver - peridot</p>
         </div>
         <div class="info">
           <p class="number">n 03</p>
@@ -1221,8 +1236,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
     
           </div>
  
-          <p class="size"> size  55</p>
-          <p class="sold">sold</p>
+          <p class="size" data-fr="taille 55"> size  55</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1243,15 +1258,15 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="loader"></div>
                             <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">
                               <source src="video/06/06.mp4" type="video/mp4">
-                              <p>Your browser does not support the video tag.</p>
+                              <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
                           </video>
           </div> 
         </div>
       </div>
       <button class="carousel-arrow right" data-carousel-id="6">→</button>
       <div class="info" id="info2">
-        <p class="type">ring</p>
-        <p class="materiaux">925 silver - granet</p>
+        <p class="type" data-fr="bague">ring</p>
+        <p class="materiaux" data-fr="argent 925 - grenat">925 silver - granet</p>
       </div>
       <div class="info">
 
@@ -1262,8 +1277,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
 
         </div>
 
-        <p class="size"> size  55</p>
-        <p class="sold">sold</p>
+        <p class="size" data-fr="taille 55"> size  55</p>
+        <p class="sold" data-fr="vendu">sold</p>
       </div>
       </div>
 
@@ -1276,7 +1291,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide">
               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  
                 <source src="video/28/28-2.mp4" type="video/mp4">
-                <p>Your browser does not support the video tag.</p>
+                <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
             </video>
           </div>
             <div class="carousel-slide"><img src="video/28/28-1.jpg" ></div>
@@ -1284,8 +1299,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="28">→</button>
         <div class="info" id="info2">
-          <p class="type">bracelet</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="bracelet">bracelet</p>
+          <p class="materiaux" data-fr="argent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 28</p>
@@ -1294,8 +1309,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="1"></div>
             <div class="carousel-indicator" data-index="2"></div>
           </div>
-          <p class="size">adaptable size</p>
-          <p class="sold">sold</p>
+          <p class="size" data-fr="taille ajustable">adaptable size</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1308,16 +1323,16 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="29">→</button>
         <div class="info" id="info2">
-          <p class="type">bracelet</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="bracelet">bracelet</p>
+          <p class="materiaux" data-fr="argent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 29</p>
           <div class="carousel-indicators">
             <div class="carousel-indicator active" data-index="0"></div>
           </div>
-          <p class="size">adaptable size</p>
-          <p class="sold">sold</p>
+          <p class="size" data-fr="taille ajustable">adaptable size</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1331,15 +1346,15 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide">
               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  
                 <source src="video/30/30-1.mp4" type="video/mp4">
-                <p>Your browser does not support the video tag.</p>
+                <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
             </video>
           </div>
           </div>
         </div>
         <button class="carousel-arrow right" data-carousel-id="30">→</button>
         <div class="info" id="info2">
-          <p class="type">necklace</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="collier">necklace</p>
+          <p class="materiaux" data-fr="argent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 30</p>
@@ -1347,7 +1362,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator active" data-index="0"></div>
             <div class="carousel-indicator" data-index="1"></div>
           </div>
-          <p class="size">adaptable size</p>
+          <p class="size" data-fr="taille ajustable">adaptable size</p>
           <p class="price">190 eur</p>
         </div>
       </div>
@@ -1364,8 +1379,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="22">→</button>
         <div class="info" id="info2">
-          <p class="type">ring</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="bague">ring</p>
+          <p class="materiaux" data-fr="argent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 22</p>
@@ -1374,7 +1389,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="1"></div>
             <div class="carousel-indicator" data-index="2"></div>
           </div>
-          <p class="size">size 54</p>
+          <p class="size" data-fr="taille 54">size 54</p>
           <p class="price">90 eur</p>
         </div>
       </div>
@@ -1393,8 +1408,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="24">→</button>
         <div class="info" id="info2">
-          <p class="type">ring</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="bague">ring</p>
+          <p class="materiaux" data-fr="aergent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 24</p>
@@ -1403,8 +1418,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="1"></div>
             <div class="carousel-indicator" data-index="2"></div>
           </div>
-          <p class="size">size 57</p>
-          <p class="sold">sold</p>
+          <p class="size" data-fr="taille 57">size 57</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1420,8 +1435,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="23">→</button>
         <div class="info" id="info2">
-          <p class="type">ring</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="bague">ring</p>
+          <p class="materiaux" data-fr="argent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 23</p>
@@ -1431,7 +1446,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="2"></div>
           </div>
           <p class="size">54</p>
-          <p class="sold">sold</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1447,8 +1462,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
         </div>
         <button class="carousel-arrow right" data-carousel-id="21">→</button>
         <div class="info" id="info2">
-          <p class="type">ring</p>
-          <p class="materiaux">925 silver</p>
+          <p class="type" data-fr="bague">ring</p>
+          <p class="materiaux" data-fr="argent 925">925 silver</p>
         </div>
         <div class="info">
           <p class="number">n 21</p>
@@ -1457,8 +1472,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-indicator" data-index="1"></div>
             <div class="carousel-indicator" data-index="2"></div>
           </div>
-          <p class="size">size 57</p>
-          <p class="sold">sold</p>
+          <p class="size" data-fr="taille 57">size 57</p>
+          <p class="sold" data-fr="vendu">sold</p>
         </div>
       </div>
 
@@ -1474,15 +1489,15 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="loader"></div>
                             <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">
                               <source src="video/05/05.mp4" type="video/mp4">
-                              <p>Your browser does not support the video tag.</p>
+                              <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>  
                           </video>
           </div>
         </div>
       </div>
       <button class="carousel-arrow right" data-carousel-id="5">→</button>
       <div class="info" id="info2">
-        <p class="type">ring</p>
-        <p class="materiaux">925 silver</p>
+        <p class="type" data-fr="bague">ring</p>
+        <p class="materiaux" data-fr="argent 925">925 silver</p>
       </div>
       <div class="info">
         <p class="number">n 05</p>
@@ -1491,8 +1506,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
           <div class="carousel-indicator" data-index="1"></div>
         </div>
 
-        <p class="size"> size  54</p>
-        <p class="price sold">sold</p>
+        <p class="size" data-fr="taille 54"> size  54</p>
+        <p class="sold" data-fr="vendu">sold</p>
       </div>
       </div>
 
@@ -1503,7 +1518,7 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
             <div class="carousel-slide"><img src="video/18/18.jpg" ></div>
             <div class="carousel-slide video-container"> 
               <div class="loader"></div>
-               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/18/18.mp4" type="video/mp4"> <p>Your browser does not support the video tag.</p>  </video>                       
+               <video class="video" id="myVideo" muted loop playsinline webkit-playsinline preload="none">  <source src="video/18/18.mp4" type="video/mp4"> <p data-fr="votre navigateur ne supporte pas cette vidéo.">Your browser does not support the video tag.</p>    </video>                       
             </div>
           </div>
         </div>
@@ -1531,7 +1546,8 @@ mathieu.champion<span class="un">1</span>8@gmail.com<br>
     </div>
 </div>
 
-<div class="order1">
+<div class="order1" data-fr="pour commander ou pour toute autre question contactez &lt;a class='order2link' href='https://ig.me/m/empochait_humain' target='_blank'&gt;@empochait_humain&lt;/a&gt; &lt;br&gt;
+vous ne trouvez pas votre taille ? &lt;a class='order2link' href='https://ig.me/m/empochait_humain' target='_blank'&gt;contactez-moi&lt;/a&gt; nous pourrions trouver une solution :-)">
 to order or for any other questions please contact <a class="order2link" href="https://ig.me/m/empochait_humain" target="_blank">@empochait_humain</a> <br>
 you don't find your size ? <a class="order2link" href="https://ig.me/m/empochait_humain" target="_blank">contact me</a> we might find a solution :-)
 </div>
@@ -1541,8 +1557,62 @@ you don't find your size ? <a class="order2link" href="https://ig.me/m/empochait
 </body>
 
     <script>
+
+
 //COMMUN-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
 //COMMUN-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
+
+
+
+          //TRADUCTION-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
+
+
+                const elements = document.querySelectorAll('[data-fr]');
+
+                elements.forEach(element => {
+                  element.dataset.en = element.innerHTML;
+                });
+
+                let currentLanguage =
+                  new URLSearchParams(window.location.search).get("lang") || "en";
+
+                function setLanguage(language) {
+                  currentLanguage = language;
+
+                  elements.forEach(element => {
+                    element.innerHTML = language === "fr"
+                      ? element.dataset.fr
+                      : element.dataset.en;
+                  });
+
+                  document.documentElement.lang = language;
+                }
+
+                function switchLanguage() {
+                  setLanguage(currentLanguage === "en" ? "fr" : "en");
+                }
+
+                // Appliquer la langue au chargement
+                setLanguage(currentLanguage);
+
+                // Transmettre la langue aux autres pages HTML
+                document.addEventListener("click", function(event) {
+                  const link = event.target.closest("a[href]");
+
+                  if (!link) return;
+
+                  const url = new URL(link.href, window.location.href);
+
+                  // Ne concerne que les pages HTML locales
+                  if (
+                    url.protocol === "file:" &&
+                    url.pathname.endsWith(".html")
+                  ) {
+                    url.searchParams.set("lang", currentLanguage);
+                    link.href = url.href;
+                  }
+                });
+
 
         //FOLLOWING INSECT-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
 
@@ -1624,6 +1694,48 @@ you don't find your size ? <a class="order2link" href="https://ig.me/m/empochait
             gSquare.style.top = `${mouseY - gOffsetY}px`;
            });
            });
+
+
+        //POPUP-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
+
+        // Récupération des éléments
+        const modal = document.getElementById("infoModal");
+        const btn = document.getElementById("about");
+        const closeBtn = document.querySelector(".close");
+
+        // Afficher la modale au clic
+        btn.onclick = function() {
+            modal.style.display = "flex";
+        }
+
+        // Fermer la modale au clic sur (x)
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Fermer la modale si on clique en dehors
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+
+
+
+        //option text "plus"-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
+
+        function toggleText(event) {
+          event.preventDefault();
+          const hiddenText = document.getElementById('hidden-text');
+          const toggleLink = document.getElementById('toggle-text');
+          if (hiddenText.style.display === 'none') {
+            hiddenText.style.display = 'inline';
+            toggleLink.textContent = '<- reduce';
+          } else {
+            hiddenText.style.display = 'none';
+            toggleLink.textContent = '...more';
+          }
+        }
 
 //DIFFERENT-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
 //DIFFERENT-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
@@ -1727,6 +1839,10 @@ projectsbleu.classList.toggle('projectsbleu');
 const uptop = document.querySelector('.top2');
 uptop.classList.toggle('uptop');
 
+// remettre Mathieu Champion
+
+document.getElementById("titre").innerHTML = '<span id="initiale">M</span>athieu <span id="initiale">C</span>hampion';
+
 // cancel le click bijoux
 
 const bijouxcontainer = document.querySelector('.bijouxcontainer');
@@ -1765,6 +1881,9 @@ bijouxbleu.classList.toggle('bijouxbleu');
 const uptop2 = document.querySelector('.top2');
 uptop2.classList.toggle('uptop2');
 
+// mettre Empochait Humain
+
+document.getElementById("titre").innerHTML = '<span id="initiale">E</span>mpochait <span id="initiale">H</span>umain';
 
 // cancel le click projects
 
@@ -1805,6 +1924,10 @@ uptop3.classList.toggle('uptop3');
 
 const order1appear = document.querySelector('.order1');
 order1appear.classList.toggle('order1appear');
+
+// mettre Empochait Humain
+
+document.getElementById("titre").innerHTML = '<span id="initiale">E</span>mpochait <span id="initiale">H</span>umain';
 
 // cancel le click bijoux
 
@@ -2016,31 +2139,6 @@ const observer2 = new IntersectionObserver(entries => {
 items.forEach(item => observer2.observe(item));
 
 
-
- // popup
-
-        // Récupération des éléments
-        const modal = document.getElementById("infoModal");
-        const btn = document.getElementById("about");
-        const closeBtn = document.querySelector(".close");
-
-        // Afficher la modale au clic
-        btn.onclick = function() {
-            modal.style.display = "flex";
-        }
-
-        // Fermer la modale au clic sur (x)
-        closeBtn.onclick = function() {
-            modal.style.display = "none";
-        }
-
-        // Fermer la modale si on clique en dehors
-        window.onclick = function(event) {
-            if (event.target === modal) {
-                modal.style.display = "none";
-            }
-        }
-
 // loader
 
 
@@ -2129,6 +2227,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+
+
 
     </script>
 </html>
