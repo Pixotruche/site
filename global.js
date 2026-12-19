@@ -1,172 +1,172 @@
-          //TRADUCTION-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
+// GLOBAL HTML
 
 
-                  const elements = document.querySelectorAll('[data-fr]');
+async function loadComponent(id, file) {
+    const response = await fetch(file);
 
-                  elements.forEach(element => {
-                    element.dataset.en = element.innerHTML;
-                  });
+    if (!response.ok) {
+        throw new Error("Impossible de charger " + file);
+    }
 
-                  let currentLanguage =
-                    new URLSearchParams(window.location.search).get("lang") || "en";
+    const html = await response.text();
+    document.getElementById(id).innerHTML = html;
+}
 
-                  function setLanguage(language) {
-                    currentLanguage = language;
+// INITIALISATION APRÈS CHARGEMENT DU HTML
+async function initGlobal() {
 
-                    elements.forEach(element => {
-                      element.innerHTML = language === "fr"
-                        ? element.dataset.fr
-                        : element.dataset.en;
-                    });
-
-                    document.documentElement.lang = language;
-                  }
-
-                  function switchLanguage() {
-                    setLanguage(currentLanguage === "en" ? "fr" : "en");
-                  }
-
-                  // Appliquer la langue au chargement
-                  setLanguage(currentLanguage);
-
-// Transmettre la langue aux autres pages HTML
-document.addEventListener("click", function(event) {
-  const link = event.target.closest("a[href]");
-
-  if (!link) return;
-
-  const url = new URL(link.href, window.location.href);
-
-  // Concerne les pages HTML du site, en local comme en ligne
-  if (
-    url.origin === window.location.origin &&
-    url.pathname.endsWith(".html")
-  ) {
-    url.searchParams.set("lang", currentLanguage);
-    link.href = url.href;
-  }
-});
+    await loadComponent("global", "global.html");
 
 
-        //FOLLOWING INSECT-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
+    // TRADUCTION FR / EN
 
-                    document.getElementById('logoa').addEventListener('click', function() {
-                document.getElementById('followbox').classList.toggle('hover');
-            });
-            document.getElementById('logoa').addEventListener('click', function() {
-                document.getElementById('logoa').classList.toggle('hover');
-            });
-            document.getElementById('logoa').addEventListener('click', function() {
-                document.getElementById('body').classList.toggle('hover');
-            });
-        
+    const elements = document.querySelectorAll('[data-fr]');
 
+    elements.forEach(element => {
+        element.dataset.en = element.innerHTML;
+    });
 
-                document.addEventListener('DOMContentLoaded', (event) => {
-            // const aSquare = document.getElementById('followa');
-            const bSquare = document.getElementById('followb');
-            const cSquare = document.getElementById('followc');
-            const dSquare = document.getElementById('followd');
-            const eSquare = document.getElementById('followe');
-            const fSquare = document.getElementById('followf');
-            const gSquare = document.getElementById('followg'); // Nouveau bloc
+    let currentLanguage =
+        new URLSearchParams(window.location.search).get("lang") || "en";
 
-            document.addEventListener('mousemove', (event) => {
-                const mouseX = event.clientX;
-                const mouseY = event.clientY;
+    function setLanguage(language) {
+        currentLanguage = language;
 
-            // Calculate angle between each square and the mouse
-            // const angleA = Math.atan2(mouseY - aSquare.offsetTop, mouseX - aSquare.offsetLeft);
-            const angleB = Math.atan2(mouseY - bSquare.offsetTop, mouseX - bSquare.offsetLeft);
-            const angleC = Math.atan2(mouseY - cSquare.offsetTop, mouseX - cSquare.offsetLeft);
-            const angleD = Math.atan2(mouseY - dSquare.offsetTop, mouseX - dSquare.offsetLeft);
-            const angleE = Math.atan2(mouseY - eSquare.offsetTop, mouseX - eSquare.offsetLeft);
-            const angleF = Math.atan2(mouseY - fSquare.offsetTop, mouseX - fSquare.offsetLeft);
-            const angleG = Math.atan2(mouseY - gSquare.offsetTop, mouseX - gSquare.offsetLeft); // Nouvel angle
+        elements.forEach(element => {
+            element.innerHTML = language === "fr"
+                ? element.dataset.fr
+                : element.dataset.en;
+        });
 
-            // Rotate squares to face the mouse
-            // aSquare.style.transform = `translate(-50%, -50%) rotate(${angleA}rad)`;
-            bSquare.style.transform = `translate(-50%, -50%) rotate(${angleB}rad)`;
-            cSquare.style.transform = `translate(-50%, -50%) rotate(${angleC}rad)`;
-            dSquare.style.transform = `translate(-50%, -50%) rotate(${angleD}rad)`;
-            eSquare.style.transform = `translate(-50%, -50%) rotate(${angleE}rad)`;
-            fSquare.style.transform = `translate(-50%, -50%) rotate(${angleF}rad)`;
-            gSquare.style.transform = `translate(-50%, -50%) rotate(${angleG}rad)`; // Nouvelle transformation
-            
-            // Position squares at the mouse position with different offsets
-            // aSquare.style.left = `${mouseX}px`;
-            // aSquare.style.top = `${mouseY}px`;
-            
-            const bOffsetX = Math.cos(angleB) * 15; // Ajuster l'offset pour un espacement de 7px
-            const bOffsetY = Math.sin(angleB) * 15; // Ajuster l'offset pour un espacement de 7px
-            bSquare.style.left = `${mouseX - bOffsetX}px`;
-            bSquare.style.top = `${mouseY - bOffsetY}px`;
+        document.documentElement.lang = language;
+    }
 
-            const cOffsetX = Math.cos(angleC) * 25; // Ajuster l'offset pour un espacement de 7px
-            const cOffsetY = Math.sin(angleC) * 25; // Ajuster l'offset pour un espacement de 7px
-            cSquare.style.left = `${mouseX - cOffsetX}px`;
-            cSquare.style.top = `${mouseY - cOffsetY}px`;
+    window.switchLanguage = function() {
+        setLanguage(currentLanguage === "en" ? "fr" : "en");
+    };
 
-            const dOffsetX = Math.cos(angleD) * 35; // Ajuster l'offset pour un espacement de 7px
-            const dOffsetY = Math.sin(angleD) * 35; // Ajuster l'offset pour un espacement de 7px
-            dSquare.style.left = `${mouseX - dOffsetX}px`;
-            dSquare.style.top = `${mouseY - dOffsetY}px`;
-
-            const eOffsetX = Math.cos(angleE) * 45; // Ajuster l'offset pour un espacement de 7px
-            const eOffsetY = Math.sin(angleE) * 45; // Ajuster l'offset pour un espacement de 7px
-            eSquare.style.left = `${mouseX - eOffsetX}px`;
-            eSquare.style.top = `${mouseY - eOffsetY}px`;
-
-            const fOffsetX = Math.cos(angleF) * 55; // Ajuster l'offset pour un espacement de 7px
-            const fOffsetY = Math.sin(angleF) * 55; // Ajuster l'offset pour un espacement de 7px
-            fSquare.style.left = `${mouseX - fOffsetX}px`;
-            fSquare.style.top = `${mouseY - fOffsetY}px`;
-
-            const gOffsetX = Math.cos(angleG) * 65; // Ajuster l'offset pour un espacement de 7px
-            const gOffsetY = Math.sin(angleG) * 65; // Ajuster l'offset pour un espacement de 7px
-            gSquare.style.left = `${mouseX - gOffsetX}px`;
-            gSquare.style.top = `${mouseY - gOffsetY}px`;
-           });
-           });
+    setLanguage(currentLanguage);
 
 
+    // TRANSMETTRE LA LANGUE AUX AUTRES PAGES
 
-        //POPUP-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
+    document.addEventListener("click", function(event) {
+        const link = event.target.closest("a[href]");
 
-        // Récupération des éléments
-        const modal = document.getElementById("infoModal");
-        const btn = document.getElementById("about");
-        const closeBtn = document.querySelector(".close");
+        if (!link) return;
 
-        // Afficher la modale au clic
+        const url = new URL(link.href, window.location.href);
+
+        if (
+            url.origin === window.location.origin &&
+            url.pathname.endsWith(".html")
+        ) {
+            url.searchParams.set("lang", currentLanguage);
+            link.href = url.href;
+        }
+    });
+
+
+    // FOLLOWING INSECT
+
+    const logo = document.getElementById("logoa");
+    const followbox = document.getElementById("followbox");
+    const body = document.getElementById("body");
+
+    if (logo) {
+        logo.addEventListener("click", function() {
+            followbox?.classList.toggle("hover");
+            logo.classList.toggle("hover");
+            body?.classList.toggle("hover");
+        });
+    }
+
+    const squares = [
+        ["followb", 15],
+        ["followc", 25],
+        ["followd", 35],
+        ["followe", 45],
+        ["followf", 55],
+        ["followg", 65]
+    ];
+
+    document.addEventListener("mousemove", function(event) {
+
+        const mouseX = event.clientX;
+        const mouseY = event.clientY;
+
+        squares.forEach(([id, offset]) => {
+
+            const square = document.getElementById(id);
+            if (!square) return;
+
+            const angle = Math.atan2(
+                mouseY - square.offsetTop,
+                mouseX - square.offsetLeft
+            );
+
+            square.style.transform =
+                `translate(-50%, -50%) rotate(${angle}rad)`;
+
+            const offsetX = Math.cos(angle) * offset;
+            const offsetY = Math.sin(angle) * offset;
+
+            square.style.left = `${mouseX - offsetX}px`;
+            square.style.top = `${mouseY - offsetY}px`;
+        });
+
+    });
+
+
+    // POPUP ABOUT
+
+    const modal = document.getElementById("infoModal");
+    const btn = document.getElementById("about");
+    const closeBtn = document.querySelector(".close");
+
+    if (modal && btn) {
         btn.onclick = function() {
             modal.style.display = "flex";
-        }
+        };
+    }
 
-        // Fermer la modale au clic sur (x)
+    if (modal && closeBtn) {
         closeBtn.onclick = function() {
             modal.style.display = "none";
-        }
+        };
+    }
 
-        // Fermer la modale si on clique en dehors
-        window.onclick = function(event) {
+    if (modal) {
+        window.addEventListener("click", function(event) {
             if (event.target === modal) {
                 modal.style.display = "none";
             }
-        }
+        });
+    }
+
+}
 
 
-        //option text "plus"-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_- -->
+// LANCEMENT
 
-        function toggleText(event) {
-          event.preventDefault();
-          const hiddenText = document.getElementById('hidden-text');
-          const toggleLink = document.getElementById('toggle-text');
-          if (hiddenText.style.display === 'none') {
-            hiddenText.style.display = 'inline';
-            toggleLink.textContent = '<- reduce';
-          } else {
-            hiddenText.style.display = 'none';
-            toggleLink.textContent = '...more';
-          }
-        }
+initGlobal().catch(error => console.error(error));
+
+
+// OPTION TEXTE PLUS / MOINS
+
+window.toggleText = function(event) {
+    event.preventDefault();
+
+    const hiddenText = document.getElementById('hidden-text');
+    const toggleLink = document.getElementById('toggle-text');
+
+    if (!hiddenText || !toggleLink) return;
+
+    if (hiddenText.style.display === 'none') {
+        hiddenText.style.display = 'inline';
+        toggleLink.textContent = '<- reduce';
+    } else {
+        hiddenText.style.display = 'none';
+        toggleLink.textContent = '...more';
+    }
+};
