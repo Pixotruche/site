@@ -71,8 +71,8 @@
 /* -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_ */
 
 /* -_-_-_-_-_-_-_-_-_-_-_-_-_-TOP*/
-        
-        p{
+             
+        p, label{
             font-size: 2.2vh;
         }
         #titre{
@@ -142,7 +142,7 @@
                                         }
                                         .cancerallesca{
                                             font-family: "typo3";
-                                            font-size: 3.7vh;
+                                            font-size: 5vh;
                                         }
 
                                         .close {
@@ -150,15 +150,17 @@
                                             position: absolute;
                                             right: 3vh;
                                             top: 2.6vh;
-                                            font-size: 20px;
+                                            font-size: 2.7vh;
                                         }
                                         
                                         .close:hover{
                                             color:var(--text2-color) ;
                                         }
-                                        .un{
-                                            font-family: Georgia, 'Times New Roman', Times, serif;
+                                        .italic{
+                                            font-family: "typo1";
                                         }
+                                        .un{
+                                        font-family: cursive;}
 
                                     
         #insta{
@@ -268,9 +270,13 @@
                 font-size: 4vw;
             }
             .cancerallesca{
-                font-size: 6.8vw;
-               
+                font-size: 8vw;
             }
+            .close{
+                font-size: 5vw;
+            }
+
+            .botright{display: none;}
         }
 
 /* -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_ */
