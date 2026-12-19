@@ -235,7 +235,7 @@
                     line-height: 20px;
                     transition: transform 0.2s ease; /* Ajout de la transition */
                     white-space: nowrap; /* Empêcher le saut de ligne */
-                color: var(--text-color);
+                color: var(--text2-color);
                     z-index: 100;
                 
                     font-family: "typo2";
