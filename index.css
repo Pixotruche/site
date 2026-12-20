@@ -331,6 +331,9 @@ font-family: "typo2";
     font-family: "arrow";
    
   }
+    .carousel-arrow:hover {
+            color:var(--text2-color) ;
+  }
 
   .info{ 
     position: absolute; 
