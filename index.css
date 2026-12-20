@@ -216,7 +216,7 @@ font-family: "typo2";
     flex-direction: row;
     height: 100%;
     width: 100%;
-    gap: 20vh;
+    gap: 13vh;
     /* overflow-x: scroll;
     overflow-y: hidden;
     white-space: nowrap; */
@@ -276,8 +276,10 @@ font-family: "typo2";
 }
   .carousel {
     position: relative;
-    width: 45vh;
-    height: 55vh;
+    /* width: 45vh;
+    height: 55vh; */
+    width: 50vh;
+    height: 62vh;
     overflow: hidden;
         /* outline: #1100ff solid 2px; */
   }
@@ -291,7 +293,8 @@ font-family: "typo2";
   }
   .carousel-slide {
     position: relative;
-    min-width: 45vh;
+   /* min-width: 45vh; */
+    min-width: 50vh;
     height: 100%;
     /* flex-shrink: 0; */
     display: flex;
@@ -331,8 +334,10 @@ font-family: "typo2";
 
   .info{ 
     position: absolute; 
-    width: 40vh;
-    top: 77vh;
+    /* width: 40vh; */
+    width: 48vh;
+    /* top: 77vh; */
+    top: 80vh;
     height: 7vh;
     display: flex;
     flex-direction: row;
@@ -349,7 +354,8 @@ font-family: "typo2";
     font-family: "typo1";
 }
 #info2{
-    top: 16.5vh;
+    /* top: 16.5vh; */
+    top: 13.3vh;
     justify-content: space-between;
 }
 .type, .materiaux{
@@ -626,7 +632,7 @@ font-family: "typo2";
     margin-right: 0vw;
     z-index: 1;
     background-color: var(--main-color);
-    min-width: 85vh;
+    min-width: 80vh;
 
     display: flex;
     align-content: center;
