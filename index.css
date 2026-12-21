@@ -276,8 +276,8 @@ font-family: "typo2";
 }
   .carousel {
     position: relative;
-    /* width: 45vh;
-    height: 55vh; */
+     /* width: 45vh;
+    height: 55vh;  */
     width: 50vh;
     height: 62vh;
     overflow: hidden;
@@ -482,9 +482,9 @@ font-family: "typo2";
     }
 
     .carousel-slide {
-      width: 100%;
+      min-width: 100%;
       scroll-snap-align: start;
-      flex-shrink: 0;
+      /* flex-shrink: 0; */
       overflow-y: hidden; 
     }
 
@@ -493,16 +493,7 @@ font-family: "typo2";
         display: none;
       }
 
-        /* filter */
-/* 
-        .filters_box{
-            margin-left: 7vw;
-            width: 86vw;
-            position: relative;
-            flex-direction: row;
-            margin-bottom: 10vw;
-              flex-wrap: wrap;
-        } */
+
 
         .filters_box{
         max-width: 86%;
