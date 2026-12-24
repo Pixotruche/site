@@ -1,0 +1,14 @@
+kind: ring
+order: 12
+address:
+  fr: bague-argent-spinelle-42
+  en: silver-spinel-ring-42
+materials:
+  fr: [argent 925, spinelle]
+  en: [925 silver, spinel]
+size: to-order
+prices:
+  - amount: 140
+media:
+  - 42.jpg
+  - 42.mp4

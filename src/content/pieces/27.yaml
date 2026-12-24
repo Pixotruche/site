@@ -1,0 +1,11 @@
+kind: necklace
+order: 27
+address:
+  fr: collier-argent-spinelle-27
+  en: silver-spinel-necklace-27
+materials:
+  fr: [argent 925, spinelle]
+  en: [925 silver, spinel]
+sold: true
+media:
+  - 27.jpg

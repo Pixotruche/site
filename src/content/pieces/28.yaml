@@ -1,0 +1,15 @@
+kind: bracelet
+order: 36
+address:
+  fr: bracelet-argent-28
+  en: silver-bracelet-28
+materials:
+  fr: [argent 925]
+  en: [925 silver]
+madeWith: Dana Vares
+size: adjustable
+sold: true
+media:
+  - 28.jpg
+  - 28-2.mp4
+  - 28-1.jpg

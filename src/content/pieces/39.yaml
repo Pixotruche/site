@@ -1,0 +1,15 @@
+kind: necklace
+order: 6
+address:
+  fr: collier-argent-39
+  en: silver-necklace-39
+materials:
+  fr: [argent 925]
+  en: [925 silver]
+prices:
+  - amount: 120
+media:
+  - 39.jpg
+  - 39-1.jpg
+  - 39-2.jpg
+  - 39-3.jpg

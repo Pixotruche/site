@@ -1,0 +1,21 @@
+order: 3
+year: 2022
+address: { fr: les-contes-et-les-gens-de-premery, en: les-contes-et-les-gens-de-premery }
+title: { fr: les contes et les·gens·de prémery, en: les contes et les·gens·de prémery }
+object: { fr: programme culturel, en: cultural programme }
+facts:
+  - label: { fr: Partenariat, en: Partnership }
+    text: { fr: EBE 58 et mairie de Prémery, en: EBE 58 and Prémery town hall }
+credits:
+  - { name: Antoine Behaghel, url: https://www.instagram.com/antoine_behaghel/ }
+  - { name: Jean-Louis Pouilles, url: https://www.instagram.com/blancplusnoir.studio/ }
+text:
+  fr: "\"les contes et les·gens·de prémery\" est un projet prospectif, un programme culturel pensé pour une ville nivernaise et ses habitants. Il comporte des installations pérennes et un festival annuel qui témoignent et racontent les histoires de la région. 20 récits faisant le lien entre les mythes régionaux et les anecdotes contemporaines replaceront les habitants du bourg au centre de leur Histoire. Nous proposons de mettre l'accent sur une histoire plus vivante et personnelle pour reconnecter l'humain à son territoire."
+  en: "\"Les contes et les·gens·de Prémery\" is a forward-thinking project, a cultural program designed for a town in the Nièvre region and its inhabitants. It includes permanent installations and an annual festival that document and tell the stories of the region. 20 narratives linking local myths and contemporary anecdotes will place the inhabitants of the village at the center of their history. We propose focusing on a more lively and personal history to reconnect humans with their territory."
+photos:
+  - { slot: chapo, file: chapo0.png, alt: { fr: Chapeau vert à deux antennes, en: Green hat with two antennae } }
+  - { slot: abis, file: haltes2.png, alt: { fr: Mobilier jaune et bois des haltes à fables, en: Yellow and wood furniture for the fable stops }, caption: { fr: Installations pérennes - les haltes à fables, en: Permanent installations - the fable stops } }
+  - { slot: a, file: conteur.png, alt: { fr: Maquette de la scène du conteur, en: "Model of the storyteller's stage" }, caption: { fr: Évènement festivalier - le conteur, en: Festival event - the storyteller } }
+  - { slot: b, file: rateau.png, alt: { fr: Maquette de la scène du râteau, en: Model of the rake scene }, caption: { fr: Évènement festivalier - le râteau, en: Festival event - the rake } }
+  - { slot: c, file: theatre.png, alt: { fr: Maquette du théâtre, en: Model of the theater }, caption: { fr: Évènement festivalier - le théâtre, en: Festival event - the theater } }
+  - { slot: d, file: feu-de-joie.png, alt: { fr: Maquette du feu de joie, en: Model of the bonfire }, caption: { fr: Évènement festivalier - le feu de joie, en: Festival event - the bonfire } }

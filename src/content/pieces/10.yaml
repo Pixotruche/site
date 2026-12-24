@@ -1,0 +1,14 @@
+kind: ring
+order: 4
+address:
+  fr: bague-argent-peridot-10
+  en: silver-peridot-ring-10
+materials:
+  fr: [argent 925, péridot]
+  en: [925 silver, peridot]
+size: 54
+prices:
+  - amount: 120
+media:
+  - 10-1.jpg
+  - 10.mp4

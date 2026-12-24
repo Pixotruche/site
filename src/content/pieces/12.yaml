@@ -1,0 +1,12 @@
+kind: ring
+order: 25
+address:
+  fr: bague-argent-12
+  en: silver-ring-12
+materials:
+  fr: [argent 925]
+  en: [925 silver]
+sold: true
+media:
+  - 12.jpg
+  - 12.mp4

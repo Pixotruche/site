@@ -1,0 +1,12 @@
+kind: ring
+order: 32
+address:
+  fr: bague-argent-07
+  en: silver-ring-07
+materials:
+  fr: [argent 925]
+  en: [925 silver]
+sold: true
+media:
+  - 07.jpg
+  - 07.mp4

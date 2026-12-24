@@ -1,0 +1,12 @@
+kind: ring
+order: 41
+address:
+  fr: bague-argent-05
+  en: silver-ring-05
+materials:
+  fr: [argent 925]
+  en: [925 silver]
+sold: true
+media:
+  - 05-1.jpg
+  - 05.mp4

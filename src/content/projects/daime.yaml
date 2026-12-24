@@ -1,0 +1,33 @@
+order: 4
+year: 2020
+address: { fr: d-aime, en: d-aime }
+title: { fr: D_aime, en: D_aime }
+object: { fr: livret d'accueil, en: welcome booklet }
+theme: { background: 'rgb(0, 0, 0)', text: 'rgb(218, 218, 218)', accent: 'rgb(76, 73, 253)' }
+facts:
+  - label: { fr: Partenariat, en: Partnership }
+    text: { fr: Cnous - Crous de Cachan, en: Cnous - Crous de Cachan }
+  - label: { fr: Livret d'accueil, en: Welcome Booklet }
+    text: { fr: "papier recyclé, A5 US", en: "recycled paper, US A5" }
+text:
+  fr: |
+    Les étudiants du Crous de Cachan sont infantilisés. Un tout petit lit, des meubles arrondis, l'interdiction d'inviter quelqu'un à dormir ou de prendre des initiatives, d'afficher... Difficile de les imaginer faire l'amour. Et pourtant...
+
+    D_aime est un recueil de témoignages illustré regroupant des histoires de sexe en résidence universitaire. C'est une proposition de livret d'accueil, contrastant avec les habitudes formelles du Crous, envisageant une résidence à l'écoute, consciente et respectueuse de la vie de ses résidents.
+  en: |
+    The students of the Crous de Cachan are infantilized. A tiny bed, rounded furniture, the prohibition of inviting someone to stay over, taking initiatives, or even putting up posters... It's hard to imagine them making love. And yet...
+
+    D_aime is an illustrated collection of testimonials, gathering stories of sex in university residences. It is a proposed welcome booklet, contrasting with the formal habits of the Crous, envisioning a residence that is attentive, aware, and respectful of its residents' lives.
+photos:
+  - { slot: b, file: 2.jpg, alt: { fr: Couverture du livret D_aime, en: Cover of the D_aime booklet } }
+  - { slot: c, file: 3.jpg, alt: { fr: "Double page : dessin et témoignage", en: "Spread: drawing and testimonial" } }
+  - { slot: d, file: 5.jpg, alt: { fr: "Double page : dessin et témoignage", en: "Spread: drawing and testimonial" } }
+  - { slot: e, file: 4.jpg, alt: { fr: "Double page : dessin et témoignage", en: "Spread: drawing and testimonial" } }
+  - { slot: f, file: 6.jpg, alt: { fr: "Double page : dessin et témoignage", en: "Spread: drawing and testimonial" } }
+  - { slot: g, file: 8.jpg, alt: { fr: "Double page : dessin et témoignage", en: "Spread: drawing and testimonial" } }
+  - { slot: h, file: 7.jpg, alt: { fr: "Double page : dessin et témoignage", en: "Spread: drawing and testimonial" } }
+  - { slot: i, file: 9.jpg, alt: { fr: Double page de dessins, en: Spread of drawings } }
+  - { slot: j, file: 10.jpg, alt: { fr: "Double page : dessin et témoignage", en: "Spread: drawing and testimonial" } }
+  - { slot: k, file: 11.jpg, alt: { fr: "Double page : dessin et témoignage", en: "Spread: drawing and testimonial" } }
+  - { slot: l, file: 12.jpg, alt: { fr: Double page de dessins, en: Spread of drawings } }
+  - { slot: a, file: 1.jpg, alt: { fr: Le livret D_aime ouvert et posé à l'envers, en: The D_aime booklet open and face down } }

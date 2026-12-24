@@ -1,0 +1,14 @@
+kind: ring
+order: 8
+address:
+  fr: bague-argent-grenat-11
+  en: silver-garnet-ring-11
+materials:
+  fr: [argent 925, grenat]
+  en: [925 silver, garnet]
+size: 50
+prices:
+  - amount: 125
+media:
+  - 11-1.jpg
+  - 11.mp4

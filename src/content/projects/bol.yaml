@@ -1,0 +1,18 @@
+order: 5
+year: 2023
+address: { fr: bols-1-2-3-4-5-6, en: bowls-1-2-3-4-5-6 }
+title: { fr: "1,2,3,4,5,6", en: "1,2,3,4,5,6" }
+object: { fr: bols en cuivre, en: copper bowls }
+facts:
+  - label: { fr: Bols, en: Bowls }
+    text: { fr: cuivre martelé, en: hammered copper }
+text:
+  fr: "1,2,3,4,5,6 est une collection de quatre bols réalisés avec la technique du martelage : un marteau et une enclume."
+  en: "1,2,3,4,5,6 is a collection of four bowls created using the hammering technique: a hammer and an anvil."
+photos:
+  - { slot: a, file: DSC_0007.png, alt: { fr: Bol en cuivre martelé, en: Hammered copper bowl } }
+  - { slot: b, file: DSC_0097.png, alt: { fr: Dessous d'un bol en cuivre martelé, en: Underside of a hammered copper bowl } }
+  - { slot: c, file: DSC_0100.png, alt: { fr: Bol en cuivre vu de côté, en: Copper bowl from the side } }
+  - { slot: d, file: DSC_0072.png, alt: { fr: Bol en cuivre bosselé, en: Copper bowl with raised bumps } }
+  - { slot: e, file: DSC_0108.png, alt: { fr: Intérieur d'un bol en cuivre martelé, en: Inside of a hammered copper bowl } }
+  - { slot: f, file: Photo05_5.jpg, alt: { fr: Les bols et le marteau à l'atelier, en: The bowls and hammer in the workshop } }

@@ -1,0 +1,12 @@
+kind: ring
+order: 34
+address:
+  fr: bague-argent-peridot-03
+  en: silver-peridot-ring-03
+materials:
+  fr: [argent 925, péridot]
+  en: [925 silver, peridot]
+sold: true
+media:
+  - 03.jpg
+  - 03.mp4

@@ -1,0 +1,30 @@
+order: 8
+year: 2024
+address: { fr: table-basse, en: coffee-table }
+title: { fr: Avant l'aube, en: Avant l'aube }
+object: { fr: table basse, en: coffee table }
+subtitle:
+  fr: Un récit incarné de la création matérielle
+  en: An embodied narrative of material creation
+intro:
+  fr: Voici des objets qui chuchotent l'histoire de leur genèse, qui montrent tantôt timidement tantôt franchement, le geste façonnant, fascinant.
+  en: Here are objects that whisper the story of their genesis, showing, sometimes shyly, sometimes openly, the fascinating shaping gesture.
+more:
+  fr: Notre manière d'interagir avec le monde est de plus en plus distante. Nous manipulons notre environnement plus que nous l'habitons, à travers des systèmes complexes, insaisissables. Le fossé creusé entre production et consommation abîme notre rapport aux choses. Soignons-le en observant la technique qui a plus à raconter que sa seule efficacité.
+  en: Our way of interacting with the world is increasingly distant. We manipulate our environment more than we inhabit it, through complex, elusive systems. The gap created between production and consumption damages our relationship with things. Let's heal it by observing the technique, which has more to tell than just its efficiency.
+theme: { background: 'rgb(218, 218, 218)', text: 'rgb(0, 0, 0)', accent: 'rgb(44, 40, 255)' }
+facts:
+  - label: { fr: Table basse, en: Coffee table }
+    text: { fr: "acier forgé, chêne marqueté", en: "forged steel, inlaid oak" }
+text:
+  fr: Trois pieds en fer forgé. Le plateau en bois vient se glisser entre eux pour raconter leur histoire à l'aide de marqueteries. On y retrouve les gestes et moments forts de leur fabrication, forge, pressage, pliage...
+  en: "Three wrought-iron legs. The wooden table top slips between them to tell their story. The marquetry narrates the key moments in their manufacture: forging, pressing, folding..."
+photos:
+  - { slot: a, file: 2.jpg, alt: { fr: Table basse en chêne marqueté et acier forgé, en: Coffee table in inlaid oak and forged steel } }
+  - { slot: b, file: 1.jpg, alt: { fr: La table basse renversée sur ses trois pieds, en: The coffee table tipped onto its side } }
+  - { slot: g, file: 20.jpg, alt: { fr: Pièces d'acier forgé sur fond noir, en: Forged steel parts on a black background } }
+  - { slot: g, file: 21.jpg, alt: { fr: Pieds en acier dans la forge, en: Steel legs in the forge } }
+  - { slot: g, file: 23.jpg, alt: { fr: Le plateau en chêne en cours de travail, en: The oak top being worked on } }
+  - { slot: g, file: 22.jpg, alt: { fr: Le plateau et ses marqueteries à l'atelier, en: The top and its marquetry in the workshop } }
+  - { slot: c, file: 3.jpg, alt: { fr: Détail de la marqueterie, en: Detail of the marquetry } }
+  - { slot: h, file: 19.jpg, alt: { fr: La table basse vue de dessus, en: The coffee table from above } }

@@ -1,0 +1,16 @@
+kind: belt
+order: 2
+address:
+  fr: ceinture-cuir-bronze-33
+  en: leather-bronze-belt-33
+materials:
+  fr: [cuir, bronze]
+  en: [leather, bronze]
+size: custom
+prices:
+  - amount: 210
+media:
+  - 33.jpg
+  - 33.mp4
+  - 33-1.jpg
+  - 33-2.jpg

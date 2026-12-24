@@ -1,0 +1,17 @@
+kind: earring
+order: 9
+address:
+  fr: boucle-oreille-argent-spinelle-44
+  en: silver-spinel-earring-44
+materials:
+  fr: [argent 925, spinelle]
+  en: [925 silver, spinel]
+prices:
+  - amount: 100
+    for: piece
+  - amount: 180
+    for: pair
+media:
+  - 44.jpg
+  - 44.mp4
+  - 44-1.mp4

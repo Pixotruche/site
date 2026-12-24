@@ -1,0 +1,14 @@
+kind: ring
+order: 7
+address:
+  fr: bague-argent-amethyste-zircon-35
+  en: silver-amethyst-zirconia-ring-35
+materials:
+  fr: [argent 925, améthyste, zircon]
+  en: [925 silver, amethyst, zirconia]
+size: 56
+prices:
+  - amount: 160
+media:
+  - 35.jpg
+  - 35.mp4

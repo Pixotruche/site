@@ -1,0 +1,16 @@
+kind: earring
+order: 17
+address:
+  fr: boucle-oreille-argent-31
+  en: silver-earring-31
+materials:
+  fr: [argent 925]
+  en: [925 silver]
+prices:
+  - amount: 50
+    for: piece
+media:
+  - 31.jpg
+  - 31-1.mp4
+  - 31-2.mp4
+  - 31-4.jpg

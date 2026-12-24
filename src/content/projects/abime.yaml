@@ -1,0 +1,35 @@
+order: 9
+year: 2019
+address: { fr: abime, en: abime }
+title: { fr: Abîme, en: Abîme }
+object: { fr: édition photo, en: photo edition }
+theme: { background: 'rgb(0, 0, 0)', text: 'rgb(218, 218, 218)', accent: 'rgb(255, 55, 0)' }
+facts:
+  - label: { fr: Édition, en: Edition }
+    text: { fr: papier recyclé - A4 US, en: recycled paper - US A4 }
+text:
+  fr: |
+    "Abîme" est une édition de photo présentant un protocole que j'ai mis en place pour réaliser et retravailler des photogrammes.
+
+    Il utilise l'écran du smartphone, outil de photographie moderne, pour réaliser des photogrammes, première technique de photographie.
+  en: |
+    "Abîme" is a photo edition presenting a protocol I developed to create and rework photograms.
+
+    It uses the smartphone screen, a modern photography tool, to create photograms, the first technique of photography.
+photos:
+  - { slot: couv1, file: coffret2.png, alt: { fr: Dos du coffret orange, en: Back of the orange slipcase } }
+  - { slot: livre, file: couv.png, alt: { fr: "Couverture d'Abîme, un smartphone à l'écran brisé", en: "Cover of Abîme, a smartphone with a shattered screen" } }
+  - { slot: couv2, file: coffret1.png, alt: { fr: Devant du coffret orange, en: Front of the orange slipcase } }
+  - { slot: a, file: abime24.png, alt: { fr: "Page de titre d'Abîme", en: Title page of Abîme } }
+  - { slot: b, file: abime2.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: c, file: abime8.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: d, file: abime14.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: e, file: abime15.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: f, file: abime13.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: g, file: abime9.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: h, file: abime16.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: i, file: abime17.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: j, file: abime18.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: k, file: abime22.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: l, file: abime23.png, alt: { fr: Double page de photogrammes, en: Spread of photograms } }
+  - { slot: m, file: abime25.png, alt: { fr: "Dernière page et reliure cousue", en: "Last page and stitched binding" } }

@@ -1,0 +1,12 @@
+kind: ring
+order: 35
+address:
+  fr: bague-argent-grenat-06
+  en: silver-garnet-ring-06
+materials:
+  fr: [argent 925, grenat]
+  en: [925 silver, garnet]
+sold: true
+media:
+  - 06.jpg
+  - 06.mp4

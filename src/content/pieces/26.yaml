@@ -1,0 +1,12 @@
+kind: necklace
+order: 29
+address:
+  fr: collier-argent-citrine-26
+  en: silver-citrine-necklace-26
+materials:
+  fr: [argent 925, citrine]
+  en: [925 silver, citrine]
+sold: true
+media:
+  - 26-1.jpg
+  - 26.mp4

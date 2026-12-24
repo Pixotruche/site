@@ -1,0 +1,12 @@
+kind: ring
+order: 33
+address:
+  fr: bague-argent-08
+  en: silver-ring-08
+materials:
+  fr: [argent 925]
+  en: [925 silver]
+sold: true
+media:
+  - 08.jpg
+  - 08.mp4
