@@ -1,0 +1,74 @@
+---
+import { pages, type Locale } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+import type { Section } from './SectionMenu.astro';
+
+interface Props {
+  locale: Locale;
+  section?: Section;
+  isHome: boolean;
+}
+
+const { locale, section, isHome } = Astro.props;
+// Jewellery goes by the Empochait Humain name; everything else by his own.
+const name =
+  section === 'jewellery' || section === 'shop' ? 'Empochait Humain' : 'Mathieu Champion';
+const Name = isHome ? 'h1' : 'p';
+---
+
+<header class="top">
+  <a class="top-link" href={pages.about[locale].path}>{ui[locale].about}</a>
+  <Name class="name">
+    <a href={pages.home[locale].path}>
+      {name.split(' ').map((word, i) => <Fragment>{i > 0 && ' '}<span class="initial">{word[0]}</span>{word.slice(1)}</Fragment>)}
+    </a>
+  </Name>
+  <a class="top-link insta" href="https://www.instagram.com/empochait_humain/">
+    insta <span class="handle">@empochait_humain</span>
+  </a>
+</header>
+
+<style>
+  .top {
+    position: fixed;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 8vh;
+    padding: 0 20px;
+  }
+  .name {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font: normal 3.5vh typo1;
+    white-space: nowrap;
+  }
+  .initial {
+    font-family: typo3;
+    font-size: 4.5vh;
+  }
+  .handle {
+    position: fixed;
+    top: 40px;
+    right: -300px;
+    transition: right 300ms;
+  }
+  .insta:hover .handle,
+  .insta:focus-visible .handle {
+    right: 20px;
+  }
+  @media (max-width: 600px) {
+    .name {
+      font-size: 7vw;
+    }
+    .initial {
+      font-size: 8vw;
+    }
+  }
+</style>

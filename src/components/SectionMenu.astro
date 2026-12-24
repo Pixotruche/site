@@ -1,0 +1,51 @@
+---
+import { pages, type Locale } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+
+const sections = ['projects', 'jewellery', 'shop'] as const;
+export type Section = (typeof sections)[number];
+
+interface Props {
+  locale: Locale;
+  current?: Section;
+  /** The home page shows the menu in the middle of the screen. */
+  centered: boolean;
+}
+
+const { locale, current, centered } = Astro.props;
+---
+
+<nav class:list={['menu', { centered }]} aria-label={ui[locale].sections}>
+  {
+    sections.map((section, i) => (
+      <Fragment>
+        {i > 0 && <span aria-hidden="true">/</span>}
+        <a href={pages[section][locale].path} aria-current={section === current ? 'page' : undefined}>
+          {ui[locale][section]}
+        </a>
+      </Fragment>
+    ))
+  }
+</nav>
+
+<style>
+  .menu {
+    position: fixed;
+    top: 6vh;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 5vh;
+  }
+  .centered {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .menu > * {
+    margin: 1.2vh;
+  }
+  [aria-current] {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from 'astro';
+import type { Section } from '../components/SectionMenu.astro';
+import { locales, pages, type Locale, type PageKey } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+import Layout from '../layouts/Layout.astro';
+import About from '../sections/About.astro';
+
+interface Props {
+  key: PageKey;
+  locale: Locale;
+}
+
+export const getStaticPaths = (() =>
+  (Object.keys(pages) as PageKey[]).flatMap((key) =>
+    locales.map((locale) => ({
+      params: { path: pages[key][locale].path.slice(1, -1) || undefined },
+      props: { key, locale },
+    })),
+  )) satisfies GetStaticPaths;
+
+const { key, locale } = Astro.props;
+const section: Section | undefined = key === 'home' || key === 'about' ? undefined : key;
+---
+
+<Layout locale={locale} page={pages[key]} section={section} isHome={key === 'home'}>
+  {key === 'about' && <About locale={locale} />}
+  {/* The projects, gallery and shop go here in the next steps. */}
+  {section && <h1 class="visually-hidden">{ui[locale][section]}</h1>}
+</Layout>
