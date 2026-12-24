@@ -1,0 +1,167 @@
+---
+import Carousel from '../components/Carousel.astro';
+import OrderNote from '../components/OrderNote.astro';
+import { pages, type Locale } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+import { categories, categoryOf, getPieces, type Category } from '../lib/pieces';
+
+interface Props {
+  locale: Locale;
+  /** Show a single category instead of the filters. */
+  category?: Category;
+}
+
+const { locale, category } = Astro.props;
+const t = ui[locale];
+const pieces = (await getPieces()).filter((piece) => !category || categoryOf(piece) === category);
+const firstSold = pieces.findIndex((piece) => piece.data.sold);
+---
+
+<div class="shop">
+  {
+    category ? (
+      <div class="side">
+        <h1 class="heading">{t[category]}</h1>
+        <a class="all" href={pages.shop[locale].path}>{t.allPieces}</a>
+      </div>
+    ) : (
+      <>
+        <h1 class="visually-hidden">{t.shop}</h1>
+        <fieldset class="side">
+          <legend class="visually-hidden">{t.filters}</legend>
+          {categories.map((name) => (
+            <label>
+              <input type="checkbox" checked data-filter={name} /> {t[name]}
+            </label>
+          ))}
+        </fieldset>
+      </>
+    )
+  }
+  <div class="note"><OrderNote locale={locale} /></div>
+  <div class="strip" id="strip">
+    {
+      pieces.map((piece, i) => (
+        <>
+          {i === firstSold && <p class="separator">{t.soldNote}</p>}
+          <div class="item" data-category={categoryOf(piece)}>
+            <Carousel piece={piece} locale={locale} eager={i === 0} />
+          </div>
+        </>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import { scrollSideways } from '../lib/strip';
+
+  scrollSideways(document.getElementById('strip')!);
+
+  for (const filter of document.querySelectorAll<HTMLInputElement>('[data-filter]')) {
+    const update = () => {
+      document
+        .querySelectorAll<HTMLElement>(`[data-category="${filter.dataset.filter}"]`)
+        .forEach((item) => (item.hidden = !filter.checked));
+    };
+    filter.addEventListener('change', update);
+    update(); // The browser may restore unchecked boxes when coming back to the page.
+  }
+</script>
+
+<style>
+  .side {
+    position: fixed;
+    left: 4vh;
+    top: 50%;
+    z-index: 10;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+    border: 0;
+    font-family: typo1;
+  }
+  .heading {
+    font: normal 4vh typo1;
+  }
+  .all {
+    text-decoration: underline;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  input {
+    accent-color: var(--accent);
+  }
+  .strip {
+    display: flex;
+    gap: 3vh;
+    box-sizing: border-box;
+    height: 100vh;
+    padding: 0 22vh;
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+  .item {
+    display: grid;
+    flex-shrink: 0;
+  }
+  .item[hidden] {
+    display: none;
+  }
+  .separator {
+    flex: 0 0 30vh;
+    align-self: center;
+    padding: 0 5vh;
+    text-align: center;
+    font-family: typo1;
+  }
+  .note {
+    position: fixed;
+    bottom: 3vh;
+    left: 50%;
+    z-index: 11;
+    width: max-content;
+    max-width: 70%;
+    transform: translateX(-50%);
+  }
+  @media (max-width: 600px) {
+    .side,
+    .note {
+      position: static;
+      transform: none;
+      width: auto;
+      max-width: none;
+    }
+    .side {
+      flex-flow: row wrap;
+      justify-content: center;
+      gap: 3vw 4vw;
+      margin: 0 7vw 10vw;
+      padding-top: 30vw;
+    }
+    .heading {
+      width: 100%;
+      font-size: 8vw;
+      text-align: center;
+    }
+    .note {
+      margin: 0 10vw 10vw;
+    }
+    .strip {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      height: auto;
+      padding: 0 0 15vw;
+      overflow: visible;
+    }
+    .separator {
+      flex-basis: auto;
+      margin-bottom: 16vw;
+    }
+  }
+</style>

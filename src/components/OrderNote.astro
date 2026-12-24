@@ -1,0 +1,23 @@
+---
+import type { Locale } from '../i18n/pages';
+import { contactUrl, ui } from '../i18n/ui';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = ui[locale];
+---
+
+<p class="order-note">
+  {t.order} <a href={contactUrl}>@empochait_humain</a><br />
+  {t.noSize} <a href={contactUrl}>{t.contactMe}</a> {t.solution}
+</p>
+
+<style>
+  .order-note {
+    line-height: 1.2;
+    text-align: center;
+    font-family: typo1;
+  }
+  a {
+    text-decoration: underline;
+  }
+</style>

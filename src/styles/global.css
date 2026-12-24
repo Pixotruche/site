@@ -25,6 +25,13 @@
   --accent: rgb(198, 195, 29);
 }
 
+/* The menu glides between the middle of the home page and the top. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -41,6 +48,13 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 a:hover {
   color: var(--accent);

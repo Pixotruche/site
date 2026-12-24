@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+import { findImage } from '../lib/images';
+
+const { locale } = Astro.props as { locale: Locale };
+const photos = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<h1 class="visually-hidden">{ui[locale].jewellery}</h1>
+<div class="strip" id="strip" tabindex="0" role="region" aria-label={ui[locale].jewellery}>
+  {
+    photos.map(({ id, data }, i) => (
+      <Image
+        src={findImage(`gallery/${id}.jpg`)}
+        alt={data.alt[locale]}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(max-width: 600px) 150vw, 80vh"
+        loading={i < 2 ? 'eager' : 'lazy'}
+      />
+    ))
+  }
+</div>
+
+<script>
+  import { scrollSideways } from '../lib/strip';
+  scrollSideways(document.getElementById('strip')!);
+</script>
+
+<style>
+  .strip {
+    display: flex;
+    height: 100vh;
+    overflow: auto hidden;
+  }
+  img {
+    flex: 0 0 80vh;
+    width: 80vh;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 600px) {
+    .strip {
+      flex-direction: column;
+      height: auto;
+      overflow: visible;
+    }
+    img {
+      flex: none;
+      width: 100%;
+      height: 120vw;
+    }
+  }
+</style>

@@ -1,0 +1,142 @@
+.project-bol {
+  .photos {
+    position: relative;
+    margin-top: 20vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex-grow: 1;
+    justify-content: center;
+  }
+  .photo {
+    position: relative;
+    left: 50%;
+    transform: translate(-50%);
+    display: flex;
+    justify-content: center;
+  }
+  .photo.slot-a {
+    grid-column: span 2 / span 2;
+  }
+  .photo.slot-a > img {
+    width: 80%;
+    transform: rotate(210deg);
+    object-fit: contain;
+  }
+  .photo.slot-a {
+    margin-bottom: 10vw;
+  }
+  .photo.slot-b {
+    grid-column: span 2 / span 1;
+    z-index: 2;
+  }
+  .photo.slot-b > img {
+    position: relative;
+    top: 7%;
+    right: 15%;
+    width: 35%;
+    scale: 1.2;
+    transform: rotate(150deg);
+    object-fit: contain;
+  }
+  .photo.slot-c {
+    grid-column: span 2 / span 1;
+  }
+  .photo.slot-c > img {
+    position: relative;
+    top: 7%;
+    left: 20%;
+    width: 30%;
+    scale: 1.6;
+    transform: rotate(-20deg);
+    object-fit: contain;
+    position: relative;
+  }
+  .photo.slot-d {
+    grid-column: span 2 / span 1;
+  }
+  .photo.slot-d > img {
+    position: relative;
+    top: 0%;
+    right: 25%;
+    width: 35%;
+    scale: 1.4;
+    transform: rotate(40deg);
+    object-fit: contain;
+  }
+  .photo.slot-e {
+    grid-column: span 2 / span 1;
+    z-index: 2;
+  }
+  .photo.slot-e > img {
+    position: relative;
+    top: -10%;
+    left: 20%;
+    width: 35%;
+    scale: 1.3;
+    object-fit: contain;
+    transform: rotate(-150deg);
+    position: relative;
+    z-index: 20;
+  }
+  .photo.slot-f {
+    grid-column: span 2 / span 2;
+    z-index: 1;
+  }
+  .photo.slot-f > img {
+    width: 60%;
+    position: relative;
+    top: -10%;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      position: relative;
+      top: auto;
+      margin-top: 10vh;
+      width: 90vw;
+      right: auto;
+    }
+    .photo {
+      position: relative;
+      left: 50%;
+      transform: translate(-50%);
+      width: 100%;
+      display: flex;
+      top: -14%;
+    }
+    .photo.slot-f > img {
+      width: 80%;
+      position: relative;
+      top: 5%;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1000px) {
+    .photos {
+      margin-top:10vh;
+      width: 90vh;
+    }
+    .photo {
+      display: flex;
+    }
+    .photo.slot-abis {
+      grid-column: span 2 / span 2;
+      aspect-ratio: 10 / 13;
+    }
+    .photo.slot-abis > img {
+      width: 90%;
+      position: absolute;
+      top: 5%;
+    }
+    .photo.slot-abis > .caption {
+      position: absolute;
+      text-align: center;
+      left: 50%;
+      top: 0%;
+      transform: translate(-50%);
+    }
+  }
+  @media (max-width: 600px) {
+    .photos {
+      padding-bottom: 30vw;
+    }
+  }
+}

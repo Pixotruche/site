@@ -14,16 +14,21 @@ interface Props {
   page: Record<Locale, PageText>;
   section?: Section;
   isHome?: boolean;
+  /** Address of the picture shown when the page is shared. */
+  image?: string;
+  theme?: { background: string; text: string; accent: string };
+  structuredData?: object;
 }
 
-const { locale, page, section, isHome = false } = Astro.props;
+const { locale, page, section, isHome = false, image, theme, structuredData } = Astro.props;
 const { path, title, description } = page[locale];
 const other: Locale = locale === 'fr' ? 'en' : 'fr';
+const style = theme && `--background: ${theme.background}; --text: ${theme.text}; --accent: ${theme.accent}`;
 const absolute = (p: string) => new URL(p, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} style={style}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,6 +44,12 @@ const absolute = (p: string) => new URL(p, Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={absolute(path)} />
     <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_GB'} />
+    {image && <meta property="og:image" content={absolute(image)} />}
+    {
+      structuredData && (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />
+      )
+    }
 
     <link rel="preload" href={scriptFont} as="font" type="font/otf" crossorigin />
     <link rel="preload" href={textFont} as="font" type="font/otf" crossorigin />

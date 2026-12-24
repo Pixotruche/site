@@ -1,0 +1,35 @@
+---
+interface Props {
+  src: string;
+}
+---
+
+{/* Sits on top of its first frame, and only loads once it is on screen. */}
+<video class="piece-video" src={Astro.props.src} muted loop playsinline preload="none" aria-hidden="true"></video>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const video = target as HTMLVideoElement;
+          // play() rejects when the video is paused again before it could start.
+          if (isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    document.querySelectorAll('.piece-video').forEach((video) => observer.observe(video));
+  }
+</script>
+
+<style>
+  .piece-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

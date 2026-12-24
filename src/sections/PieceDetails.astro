@@ -1,0 +1,165 @@
+---
+import '../styles/article.css';
+import { Image } from 'astro:assets';
+import OrderNote from '../components/OrderNote.astro';
+import PieceVideo from '../components/PieceVideo.astro';
+import { pages, type Locale } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+import {
+  categoryOf,
+  getPieces,
+  pieceCover,
+  pieceMedia,
+  pieceName,
+  piecePath,
+  priceLabel,
+  sizeLabel,
+  type Piece,
+} from '../lib/pieces';
+
+interface Props {
+  piece: Piece;
+  locale: Locale;
+}
+
+const { piece, locale } = Astro.props;
+const { materials, madeWith, sold, description } = piece.data;
+const t = ui[locale];
+const size = sizeLabel(piece, locale);
+const category = categoryOf(piece);
+const categoryPage = { ring: pages.rings, necklace: pages.necklaces }[category as string];
+const related = (await getPieces())
+  .filter((other) => other.id !== piece.id && categoryOf(other) === category)
+  .slice(0, 4);
+---
+
+<article class="article">
+  <div class="left">
+    <div class="text">
+      <p class="back">
+        <a href={pages.shop[locale].path}>{t.shop}</a>
+        {categoryPage && <> / <a href={categoryPage[locale].path}>{t[category]}</a></>}
+      </p>
+      <h1 class="name">{pieceName(piece, locale)}</h1>
+      <ul class="details">
+        <li>{materials[locale].join(' - ')}</li>
+        {size && <li>{size}</li>}
+        {madeWith && <li>{t.with.toLowerCase()} {madeWith}</li>}
+        <li>{sold ? <span class="sold">{t.sold}</span> : priceLabel(piece, locale)}</li>
+      </ul>
+      {description?.[locale].trim().split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+      {sold && <p>{t.pieceSoldNote}</p>}
+      <div class="note"><OrderNote locale={locale} /></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="media">
+      {
+        pieceMedia(piece, locale).map((item, i) => (
+          <div class="item">
+            <Image src={item.image} alt={item.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 600px) 88vw, 65vh" loading={i === 0 ? 'eager' : 'lazy'} />
+            {item.video && <PieceVideo src={item.video} />}
+          </div>
+        ))
+      }
+      {
+        related.length > 0 && (
+          <nav class="related" aria-labelledby="related">
+            <h2 id="related">{t.related}</h2>
+            <ul>
+              {related.map((other) => (
+                <li>
+                  <a href={piecePath(other, locale)}>
+                    <Image src={pieceCover(other, locale).image} alt="" widths={[160, 320, 480]} sizes="(max-width: 600px) 42vw, 15vh" />
+                    {pieceName(other, locale)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .back,
+  .name,
+  .details,
+  .related {
+    font-family: typo1;
+  }
+  .name {
+    margin: 2vh 0;
+    font-weight: normal;
+    font-size: 5vh;
+  }
+  .details {
+    margin-bottom: 2.4vh;
+    list-style: none;
+    font-size: 2.4vh;
+    line-height: 1.5;
+  }
+  .sold {
+    color: var(--accent);
+  }
+  .note {
+    margin-top: 2.4vh;
+  }
+  .note :global(.order-note) {
+    text-align: inherit;
+  }
+  .media {
+    display: flex;
+    flex-direction: column;
+    gap: 5vh;
+    width: 65vh;
+    max-width: 88vw;
+    padding: 16vh 0 14vh;
+  }
+  .item {
+    position: relative;
+    aspect-ratio: 50 / 62;
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+  .item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .related h2 {
+    margin-bottom: 2vh;
+    font: inherit;
+  }
+  .related ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.6vh;
+    list-style: none;
+  }
+  .related img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 50 / 62;
+    object-fit: cover;
+  }
+  @media (max-width: 1000px) {
+    .media {
+      padding-top: 6vh;
+    }
+  }
+  @media (max-width: 600px) {
+    .name {
+      font-size: 9vw;
+    }
+    .details {
+      font-size: 4.5vw;
+    }
+    .related ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

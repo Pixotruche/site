@@ -1,0 +1,68 @@
+.project-daime {
+  .photos {
+    position: relative;
+    margin-top: 17vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 80%;
+    flex-grow: none;
+  }
+  .photo {
+    position: relative;
+    margin: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo.slot-a {
+    margin-top: 5vw;
+    grid-column: span 2;
+    grid-row: span 2;
+    margin-bottom: 4vw;
+  }
+  .photo.slot-a > img {
+    width: 80%;
+  }
+  .photo.slot-b {
+    grid-column: span 2;
+    grid-row: span 2;
+    margin-bottom: 4vw;
+  }
+  .photo.slot-b > img {
+    width: 70%;
+  }
+  .photo > img {
+    width: 93%;
+    margin-bottom: 5vw;
+  }
+  .photo.slot-c > img,.photo.slot-f > img,.photo.slot-i > img,.photo.slot-l > img {
+    width: 87%;
+  }
+  .photo.slot-c,.photo.slot-f,.photo.slot-i,.photo.slot-l {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      margin-top: 0px;
+      width: 100%;
+    }
+    .photo.slot-a {
+      margin-bottom: 10vw;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1000px) {
+    .photos {
+      margin-top:0vh;
+      width: 60vh;
+    }
+  }
+  .photos {
+    padding-bottom: 4vw;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      padding-bottom: 30vw;
+    }
+  }
+}

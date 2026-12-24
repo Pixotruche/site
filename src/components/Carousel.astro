@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/pages';
+import { kindLabel, pieceMedia, piecePath, priceLabel, sizeLabel, type Piece } from '../lib/pieces';
+import PieceVideo from './PieceVideo.astro';
+
+interface Props {
+  piece: Piece;
+  locale: Locale;
+  /** Load the first photo straight away: only for the first piece on screen. */
+  eager?: boolean;
+}
+
+const { piece, locale, eager = false } = Astro.props;
+const media = pieceMedia(piece, locale);
+const path = piecePath(piece, locale);
+const size = sizeLabel(piece, locale);
+const t = ui[locale];
+---
+
+<article class="card">
+  <h2 class="caption top">
+    <a href={path}>
+      <span>{kindLabel(piece, locale)}<span class="visually-hidden"> n° {piece.id},</span></span>
+      <span>{piece.data.materials[locale].join(' - ')}</span>
+    </a>
+  </h2>
+  {media.length > 1 && <button class="arrow previous" type="button" aria-label={t.previous}>←</button>}
+  <div class="track" tabindex="-1">
+    {
+      media.map((item, i) => (
+        <a class="slide" href={path} tabindex="-1">
+          <Image
+            src={item.image}
+            alt={item.alt}
+            widths={[360, 560, 800, 1100]}
+            sizes="(max-width: 600px) 88vw, 50vh"
+            loading={eager && i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={eager && i === 0 ? 'high' : 'auto'}
+          />
+          {item.video && <PieceVideo src={item.video} />}
+        </a>
+      ))
+    }
+  </div>
+  {media.length > 1 && <button class="arrow next" type="button" aria-label={t.next}>→</button>}
+  <div class="caption bottom">
+    <span>n {piece.id}</span>
+    <span class="dots" aria-hidden="true">{media.map((_, i) => <span class:list={['dot', { active: i === 0 }]} />)}</span>
+    {size && <span>{size}</span>}
+    {piece.data.sold ? <span class="sold">{t.sold}</span> : <span>{priceLabel(piece, locale)}</span>}
+  </div>
+</article>
+
+<script>
+  for (const card of document.querySelectorAll('.card')) {
+    const track = card.querySelector<HTMLElement>('.track')!;
+    const dots = [...card.querySelectorAll('.dot')];
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const show = (index: number) => {
+      const wrapped = (index + dots.length) % dots.length;
+      track.scrollTo({ left: wrapped * track.clientWidth });
+    };
+
+    card.querySelector('.previous')?.addEventListener('click', () => show(current() - 1));
+    card.querySelector('.next')?.addEventListener('click', () => show(current() + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+    track.addEventListener('scroll', () => {
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === current()));
+    });
+  }
+</script>
+
+<style>
+  .card {
+    display: grid;
+    flex-shrink: 0;
+    grid-template: '. top .' 5vh 'previous track next' 62vh '. bottom .' 5vh / 5vh 50vh 5vh;
+    align-content: center;
+    font-family: typo1;
+  }
+  .caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1vh;
+    padding: 0 1vh;
+    font: inherit;
+  }
+  .top {
+    grid-area: top;
+  }
+  .top a {
+    display: flex;
+    flex-grow: 1;
+    justify-content: space-between;
+    gap: 1vh;
+  }
+  .bottom {
+    grid-area: bottom;
+    font-size: 2.4vh;
+  }
+  .sold {
+    color: var(--accent);
+  }
+  .track {
+    grid-area: track;
+    display: flex;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .slide {
+    position: relative;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+  .slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .arrow {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 3vh sans-serif;
+    cursor: pointer;
+  }
+  .arrow:hover {
+    color: var(--accent);
+  }
+  .previous {
+    grid-area: previous;
+  }
+  .next {
+    grid-area: next;
+  }
+  .dots {
+    display: flex;
+    gap: 5px;
+  }
+  .dot {
+    width: 1.35vh;
+    height: 1.35vh;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+  }
+  .dot.active {
+    background-color: var(--accent);
+  }
+  @media (max-width: 600px) {
+    .card {
+      grid-template: 'track' 105vw 'top' 7vw 'bottom' 7vw / 88vw;
+      margin-bottom: 16vw;
+    }
+    .caption {
+      padding: 0 2vw;
+      gap: 2vw;
+      font-size: 4.5vw;
+    }
+    .arrow {
+      display: none;
+    }
+    .dot {
+      width: 2.2vw;
+      height: 2.2vw;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

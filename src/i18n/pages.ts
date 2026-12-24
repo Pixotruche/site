@@ -70,6 +70,34 @@ export const pages = {
         'Rings, necklaces, bracelets, earrings and accessories by Mathieu Champion, Empochait Humain.',
     },
   },
+  rings: {
+    fr: {
+      path: '/boutique/bagues/',
+      title: 'Bagues en argent | Empochait Humain – Mathieu Champion',
+      description:
+        'Bagues en argent 925 de Mathieu Champion, Empochait Humain, avec ou sans pierres : péridot, grenat, améthyste, spinelle.',
+    },
+    en: {
+      path: '/en/shop/rings/',
+      title: 'Silver rings | Empochait Humain – Mathieu Champion',
+      description:
+        '925 silver rings by Mathieu Champion, Empochait Humain, with or without stones: peridot, garnet, amethyst, spinel.',
+    },
+  },
+  necklaces: {
+    fr: {
+      path: '/boutique/colliers/',
+      title: 'Colliers et pendentifs en argent | Empochait Humain – Mathieu Champion',
+      description:
+        'Colliers et pendentifs en argent 925 de Mathieu Champion, Empochait Humain, avec ou sans bronze et pierres.',
+    },
+    en: {
+      path: '/en/shop/necklaces/',
+      title: 'Silver necklaces and pendants | Empochait Humain – Mathieu Champion',
+      description:
+        '925 silver necklaces and pendants by Mathieu Champion, Empochait Humain, with or without bronze and stones.',
+    },
+  },
 } satisfies Record<string, Record<Locale, PageText>>;
 
 export interface PageText {
