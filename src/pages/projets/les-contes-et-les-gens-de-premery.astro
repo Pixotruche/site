@@ -1,0 +1,255 @@
+---
+import Photo from '../../composants/Photo.astro';
+import Projet from '../../composants/Projet.astro';
+
+const fr = Astro.currentLocale === 'fr';
+---
+
+<Projet
+  fr={{
+    adresse: '/projets/les-contes-et-les-gens-de-premery/',
+    titre: 'les contes et les·gens·de prémery – programme culturel | Mathieu Champion',
+    description:
+      'les contes et les·gens·de prémery – programme culturel, un projet de Mathieu Champion (2022). Partenariat : EBE 58 et mairie de Prémery.',
+  }}
+  en={{
+    adresse: '/en/projects/les-contes-et-les-gens-de-premery/',
+    titre: 'les contes et les·gens·de prémery – cultural programme | Mathieu Champion',
+    description:
+      'les contes et les·gens·de prémery – cultural programme, a project by Mathieu Champion (2022). Partnership: EBE 58 and Prémery town hall.',
+  }}
+  partage="projets/premery/conteur.png"
+>
+  <!-- TEXTES -->
+  <div slot="fr">
+    <h1 class="title">les contes et <br />
+      les·gens·de prémery<span class="visually-hidden"> – programme culturel</span></h1>
+    <p class="fact"><span class="label">Partenariat</span> : EBE 58 et mairie de Prémery</p>
+    <p class="fact">
+      <span class="label">Avec</span> : 
+      <a href="https://www.instagram.com/antoine_behaghel/">Antoine Behaghel</a>,
+      <a href="https://www.instagram.com/blancplusnoir.studio/">Jean-Louis Pouilles</a>
+    </p>
+    <p>
+      "les contes et les·gens·de prémery" est un projet prospectif, un programme culturel pensé pour une ville nivernaise et ses habitants. Il comporte des installations pérennes et un festival annuel qui témoignent et racontent les histoires de la région. 20 récits faisant le lien entre les mythes régionaux et les anecdotes contemporaines replaceront les habitants du bourg au centre de leur Histoire. Nous proposons de mettre l'accent sur une histoire plus vivante et personnelle pour reconnecter l'humain à son territoire.
+    </p>
+  </div>
+
+  <div slot="en">
+    <h1 class="title">les contes et <br />
+      les·gens·de prémery<span class="visually-hidden"> – cultural programme</span></h1>
+    <p class="fact"><span class="label">Partnership</span>: EBE 58 and Prémery town hall</p>
+    <p class="fact">
+      <span class="label">With</span>: 
+      <a href="https://www.instagram.com/antoine_behaghel/">Antoine Behaghel</a>,
+      <a href="https://www.instagram.com/blancplusnoir.studio/">Jean-Louis Pouilles</a>
+    </p>
+    <p>
+      "Les contes et les·gens·de Prémery" is a forward-thinking project, a cultural program designed for a town in the Nièvre region and its inhabitants. It includes permanent installations and an annual festival that document and tell the stories of the region. 20 narratives linking local myths and contemporary anecdotes will place the inhabitants of the village at the center of their history. We propose focusing on a more lively and personal history to reconnect humans with their territory.
+    </p>
+  </div>
+
+  <!-- PHOTOS : la lettre après « photo » est sa place, réglée dans le style plus bas. -->
+  <figure class="photo chapo"><Photo src="projets/premery/chapo0.png" fr="Chapeau vert à deux antennes" en="Green hat with two antennae" visible /></figure>
+  <figure class="photo abis">
+    <Photo src="projets/premery/haltes2.png" fr="Mobilier jaune et bois des haltes à fables" en="Yellow and wood furniture for the fable stops" />
+    <figcaption class="caption">{fr ? 'Installations pérennes - les haltes à fables' : 'Permanent installations - the fable stops'}</figcaption>
+  </figure>
+  <figure class="photo a">
+    <Photo src="projets/premery/conteur.png" fr="Maquette de la scène du conteur" en="Model of the storyteller's stage" />
+    <figcaption class="caption">{fr ? 'Évènement festivalier - le conteur' : 'Festival event - the storyteller'}</figcaption>
+  </figure>
+  <figure class="photo b">
+    <Photo src="projets/premery/rateau.png" fr="Maquette de la scène du râteau" en="Model of the rake scene" />
+    <figcaption class="caption">{fr ? 'Évènement festivalier - le râteau' : 'Festival event - the rake'}</figcaption>
+  </figure>
+  <figure class="photo c">
+    <Photo src="projets/premery/theatre.png" fr="Maquette du théâtre" en="Model of the theater" />
+    <figcaption class="caption">{fr ? 'Évènement festivalier - le théâtre' : 'Festival event - the theater'}</figcaption>
+  </figure>
+  <figure class="photo d">
+    <Photo src="projets/premery/feu-de-joie.png" fr="Maquette du feu de joie" en="Model of the bonfire" />
+    <figcaption class="caption">{fr ? 'Évènement festivalier - le feu de joie' : 'Festival event - the bonfire'}</figcaption>
+  </figure>
+</Projet>
+
+<style is:global>
+  .photos {
+    position: relative;
+    margin-top: 20vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex-grow: 1;
+  }
+  .photo {
+    position: relative;
+    left: 50%;
+    transform: translate(-50%);
+    width: 83%;
+    margin-bottom: 8%;
+  }
+  .photo.chapo {
+    display: none;
+  }
+  .photo.abis {
+    grid-column: span 2 / span 2;
+    aspect-ratio: 10 / 12;
+  }
+  .photo.abis > img {
+    width: 90%;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+  }
+  .photo.abis > .caption {
+    position: absolute;
+    bottom: -4%;
+    right: 9%;
+  }
+  .photo.a {
+    grid-column: span 2 / span 2;
+    aspect-ratio: 10 / 6.5;
+  }
+  .photo.a > img {
+    width: 90%;
+    position: absolute;
+    left: 0%;
+  }
+  .photo.a > .caption {
+    position: absolute;
+    bottom: 4%;
+    right: 4%;
+  }
+  .photo.b {
+    grid-column: span 2 / span 2;
+    aspect-ratio: 10 / 8;
+  }
+  .photo.b > img {
+    width: 87%;
+    position: absolute;
+    right: 2%;
+  }
+  .photo.b > .caption {
+    position: absolute;
+    bottom: 8%;
+    left: 8%;
+  }
+  .photo.c {
+    grid-column: span 2 / span 2;
+    aspect-ratio: 10 / 7;
+  }
+  .photo.c > img {
+    width: 90%;
+    position: absolute;
+    left: 0%;
+    top: 0%;
+    transform: scaleX(-1);
+  }
+  .photo.c > .caption {
+    position: absolute;
+    bottom: 4%;
+    right: 4%;
+  }
+  .photo.d {
+    grid-column: span 2 / span 2;
+    aspect-ratio: 10 / 6.5;
+  }
+  .photo.d > img {
+    width: 93%;
+    position: absolute;
+    right: 0px;
+  }
+  .photo.d > .caption {
+    position: absolute;
+    bottom: 4%;
+    left: 4%;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      position: relative;
+      top: auto;
+      margin-top: 0vh;
+      width: 80vw;
+      right: auto;
+    }
+    .photo {
+      position: relative;
+      left: 50%;
+      transform: translate(-50%);
+      width: 100%;
+      display: flex;
+      margin-bottom: 20%;
+      margin-top: 10%;
+    }
+    .photo.chapo {
+      display: flex;
+      height: 28vw;
+      grid-column: span 2 / span 1;
+      justify-content: center;
+      margin-bottom: 10%;
+    }
+    .photo.chapo > img {
+      width: 100%;
+    }
+    .photo.abis,
+    .photo.a,
+    .photo.b,
+    .photo.c,
+    .photo.d {
+      grid-column: span 2 / span 2;
+      aspect-ratio: auto;
+    }
+    .photo.abis > img,
+    .photo.a > img,
+    .photo.b > img,
+    .photo.c > img,
+    .photo.d > img {
+      width: 90%;
+      position: relative;
+      left: 50%;
+      transform: translate(-50%);
+    }
+    .photo.abis > .caption,
+    .photo.a > .caption,
+    .photo.b > .caption,
+    .photo.c > .caption,
+    .photo.d > .caption {
+      left: 50%;
+      transform: translate(-50%);
+      bottom: -12%;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1000px) {
+    .photos {
+      margin-top: 10vh;
+      width: 90vh;
+    }
+    .photo {
+      display: flex;
+    }
+    .photo.abis {
+      grid-column: span 2 / span 2;
+      aspect-ratio: 10 / 13;
+    }
+    .photo.abis > img {
+      width: 90%;
+      position: absolute;
+      top: 5%;
+    }
+    .photo.abis > .caption {
+      position: absolute;
+      text-align: center;
+      left: 50%;
+      top: 0%;
+      transform: translate(-50%);
+    }
+  }
+  .photos {
+    padding-bottom: 7vw;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      padding-bottom: 30vw;
+    }
+  }
+</style>

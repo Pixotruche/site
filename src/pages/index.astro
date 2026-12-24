@@ -1,0 +1,22 @@
+---
+import Page from '../composants/Page.astro';
+import { mathieu } from '../outils/google.js';
+---
+
+<!-- L'accueil : seulement le menu, au milieu de l'écran. -->
+<Page
+  accueil
+  google={mathieu}
+  fr={{
+    adresse: '/',
+    titre: 'Mathieu Champion – Bijoux & objets | Empochait Humain',
+    description:
+      "Mathieu Champion, artiste français, crée des bijoux et des objets sous le nom Empochait Humain : bagues, colliers et boucles d'oreilles en argent, et mobilier.",
+  }}
+  en={{
+    adresse: '/en/',
+    titre: 'Mathieu Champion – Jewellery & objects | Empochait Humain',
+    description:
+      'Mathieu Champion is a French artist making jewellery and objects as Empochait Humain: silver rings, necklaces and earrings, and furniture.',
+  }}
+/>

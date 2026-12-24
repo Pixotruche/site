@@ -1,0 +1,175 @@
+---
+// La page d'une pièce. Son contenu vient de src/pieces/<numéro>/fiche.yaml
+import './article.css';
+import { getImage } from 'astro:assets';
+import { produit } from '../outils/google.js';
+import { lirePieces, textesGoogle } from '../outils/pieces.js';
+import Commander from './Commander.astro';
+import Page from './Page.astro';
+import Photo from './Photo.astro';
+import Video from './Video.astro';
+
+const { numero } = Astro.props;
+const fr = Astro.currentLocale === 'fr';
+
+const pieces = await lirePieces(Astro.currentLocale);
+const piece = pieces.find((p) => p.numero === numero);
+const aVoirAussi = pieces.filter((p) => p !== piece && p.rayon === piece.rayon).slice(0, 4);
+
+const enFrancais = textesGoogle((await lirePieces('fr')).find((p) => p.numero === numero), 'fr');
+const enAnglais = textesGoogle((await lirePieces('en')).find((p) => p.numero === numero), 'en');
+const image = piece.couverture && (await getImage({ src: piece.couverture, width: 1200, format: 'jpg' })).src;
+
+// Seuls ces deux rayons ont leur propre page.
+const pageDuRayon = {
+  bagues: fr ? '/boutique/bagues/' : '/en/shop/rings/',
+  colliers: fr ? '/boutique/colliers/' : '/en/shop/necklaces/',
+}[piece.rayon];
+---
+
+<Page
+  rubrique="shop"
+  fr={enFrancais}
+  en={enAnglais}
+  partage={piece.couverture}
+  google={image && produit(piece, (fr ? enFrancais : enAnglais).description, image)}
+>
+  <article class="article">
+    <div class="left">
+      <div class="text">
+        <p class="back">
+          <a href={fr ? '/boutique/' : '/en/shop/'}>shop</a>
+          {pageDuRayon && <> / <a href={pageDuRayon}>{piece.nomDuRayon}</a></>}
+        </p>
+        <h1 class="name">{piece.nom}</h1>
+        <ul class="details">
+          <li>{piece.matieres.join(' - ')}</li>
+          {piece.taille && <li>{piece.taille}</li>}
+          {piece.faitAvec && <li>{fr ? 'avec' : 'with'} {piece.faitAvec}</li>}
+          <li>{piece.vendu ? <span class="sold">{fr ? 'vendu' : 'sold'}</span> : piece.prix}</li>
+        </ul>
+        {piece.description?.split('\n\n').map((paragraphe) => <p>{paragraphe}</p>)}
+        {
+          piece.vendu && (
+            <p>
+              {fr
+                ? 'Cette pièce est vendue, mais elle peut éventuellement être refaite sur commande ou inspirer un custom.'
+                : 'This piece is sold, but it may be remade to order or inspire a custom one.'}
+            </p>
+          )
+        }
+        <div class="note"><Commander /></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="media">
+        {
+          piece.photos.map(({ image, video, alt }, i) => (
+            <div class="item">
+              {image && <Photo src={image} fr={alt} en={alt} sizes="(max-width: 600px) 88vw, 65vh" visible={i === 0} />}
+              {video && <Video src={video} poster={image} />}
+            </div>
+          ))
+        }
+        {
+          aVoirAussi.length > 0 && (
+            <nav class="related" aria-labelledby="related">
+              <h2 id="related">{fr ? 'à voir aussi' : 'see also'}</h2>
+              <ul>
+                {aVoirAussi.map((autre) => (
+                  <li>
+                    <a href={autre.adresse}>
+                      {autre.couverture && <Photo src={autre.couverture} sizes="(max-width: 600px) 42vw, 15vh" />}
+                      {autre.nom}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</Page>
+
+<style>
+  .back,
+  .name,
+  .details,
+  .related {
+    font-family: typo1;
+  }
+  .name {
+    margin: 2vh 0;
+    font-weight: normal;
+    font-size: 5vh;
+  }
+  .details {
+    margin-bottom: 2.4vh;
+    list-style: none;
+    font-size: 2.4vh;
+    line-height: 1.5;
+  }
+  .sold {
+    color: var(--accent);
+  }
+  .note {
+    margin-top: 2.4vh;
+  }
+  .note :global(.order-note) {
+    text-align: inherit;
+  }
+  .media {
+    display: flex;
+    flex-direction: column;
+    gap: 5vh;
+    width: 65vh;
+    max-width: 88vw;
+    padding: 16vh 0 14vh;
+  }
+  .item {
+    position: relative;
+    aspect-ratio: 50 / 62;
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+  .item :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .related h2 {
+    margin-bottom: 2vh;
+    font: inherit;
+  }
+  .related ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.6vh;
+    list-style: none;
+  }
+  .related :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 50 / 62;
+    object-fit: cover;
+  }
+  @media (max-width: 1000px) {
+    .media {
+      padding-top: 6vh;
+    }
+  }
+  @media (max-width: 600px) {
+    .name {
+      font-size: 9vw;
+    }
+    .details {
+      font-size: 4.5vw;
+    }
+    .related ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

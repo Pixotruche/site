@@ -1,0 +1,15 @@
+type: ceinture
+matières:
+  fr: cuir, bronze
+  en: leather, bronze
+taille: sur mesure
+prix: 210
+photos:
+  - 33.jpg
+  - 33.mp4
+  - 33-1.jpg
+  - 33-2.jpg
+ordre: 2
+adresse:
+  fr: ceinture-cuir-bronze-33
+  en: leather-bronze-belt-33

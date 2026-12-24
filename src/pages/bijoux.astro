@@ -1,0 +1,104 @@
+---
+import Page from '../composants/Page.astro';
+import Photo from '../composants/Photo.astro';
+
+const titre = Astro.currentLocale === 'fr' ? 'bijoux' : 'jewellery';
+---
+
+<Page
+  rubrique="bijoux"
+  fr={{
+    adresse: '/bijoux/',
+    titre: 'Bijoux | Empochait Humain – Mathieu Champion',
+    description: 'Les bijoux de Mathieu Champion, Empochait Humain, en images.',
+  }}
+  en={{
+    adresse: '/en/jewellery/',
+    titre: 'Jewellery | Empochait Humain – Mathieu Champion',
+    description: 'Jewellery by Mathieu Champion, Empochait Humain, in pictures.',
+  }}
+>
+  <h1 class="visually-hidden">{titre}</h1>
+
+  <!-- Les photos sont dans src/images/galerie/ et s'affichent dans l'ordre de cette liste. -->
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label={titre}>
+    <Photo src="galerie/30.jpg" fr="Trois bagues sculpturales en argent" en="Three sculptural silver rings" visible />
+    <Photo src="galerie/08.jpg" fr="Main portant deux bagues en argent serties de pierres" en="Hand wearing two silver rings set with stones" visible />
+    <Photo src="galerie/26.jpg" fr="Collier en argent aux maillons sertis de vert" en="Silver necklace with green-inlaid links" />
+    <Photo src="galerie/41.jpg" fr="Boucles d'oreilles créoles en argent et pierres bleues" en="Silver hoop earrings with blue stones" />
+    <Photo src="galerie/36.jpg" fr="Bague en argent sertie d'une pierre bleue" en="Silver ring set with a blue stone" />
+    <Photo src="galerie/44.jpg" fr="Pendentif pomme en pierre et chaîne en argent" en="Stone apple pendant on a silver chain" />
+    <Photo src="galerie/43.jpg" fr="Pendentif ondulé en métal posé sur une main" en="Curved metal pendant held in a hand" />
+    <Photo src="galerie/38.jpg" fr="Quatre bagues en argent à couronne de perles" en="Four silver rings crowned with beads" />
+    <Photo src="galerie/29.jpg" fr="Bijou de main en argent serti de pierres dorées" en="Silver hand jewel set with golden stones" />
+    <Photo src="galerie/50.jpg" fr="Pince à cheveux blanche imprimée en 3D sur des feuilles" en="White 3D-printed hairclip on leaves" />
+    <Photo src="galerie/27.jpg" fr="Pendentif noué en argent et pierre bleue" en="Knotted silver pendant with a blue stone" />
+    <Photo src="galerie/42.jpg" fr="Boucles d'oreilles et bague en argent serties de pierres" en="Silver earrings and ring set with stones" />
+    <Photo src="galerie/33.jpg" fr="Bague ouverte en argent sertie de deux pierres" en="Open silver ring set with two stones" />
+    <Photo src="galerie/39.jpg" fr="Bijou articulé aux maillons épineux" en="Articulated jewel with thorn-shaped links" />
+    <Photo src="galerie/31.jpg" fr="Bague en argent sertie de pierres violettes" en="Silver ring set with purple stones" />
+    <Photo src="galerie/37.jpg" fr="Bague en argent sertie d'une pierre rouge" en="Silver ring set with a red stone" />
+    <Photo src="galerie/32.jpg" fr="Boucles d'oreilles en argent aux formes organiques" en="Silver earrings in organic shapes" />
+    <Photo src="galerie/35.jpg" fr="Bracelet en argent à anneaux" en="Silver ring-link bracelet" />
+    <Photo src="galerie/49.jpg" fr="Deux pièces en argent ciselées sur l'établi" en="Two chased silver pieces on the workbench" />
+    <Photo src="galerie/46.jpg" fr="Collier en argent à maillons droits et pendentif" en="Silver bar-link necklace with a pendant" />
+    <Photo src="galerie/25.jpg" fr="Collier à plaques gravées de cœurs, avec un chat" en="Necklace of tiles engraved with hearts, with a cat" />
+    <Photo src="galerie/34.jpg" fr="Trois bagues en argent nouées" en="Three knotted silver rings" />
+    <Photo src="galerie/45.jpg" fr="Pendentif pomme en pierre, argent et pierre rouge" en="Apple pendant in stone, silver and a red stone" />
+    <Photo src="galerie/22.jpg" fr="Bague en argent sertie de pierres vertes" en="Silver ring set with green stones" />
+    <Photo src="galerie/40.jpg" fr="Collier à maillons clairs reliés par des anneaux" en="Necklace of pale links joined by rings" />
+    <Photo src="galerie/24.jpg" fr="Main levée vers le ciel portant plusieurs bagues en argent" en="Hand raised to the sky wearing several silver rings" />
+    <Photo src="galerie/47.jpg" fr="Collier en argent à maillons droits" en="Silver bar-link necklace" />
+    <Photo src="galerie/21.jpg" fr="Bijou de corps en métal martelé noué par des lacets" en="Body jewel in hammered metal tied with laces" />
+    <Photo src="galerie/20.jpg" fr="Pince à cheveux brune imprimée en 3D" en="Brown 3D-printed hairclip" />
+    <Photo src="galerie/19.jpg" fr="Bijou de corps en métal porté à la taille" en="Metal body jewel worn at the waist" />
+    <Photo src="galerie/18.jpg" fr="Bague en argent sertie d'une pierre ambrée" en="Silver ring set with an amber-coloured stone" />
+    <Photo src="galerie/17.jpg" fr="Deux pinces à cheveux bleues imprimées en 3D" en="Two blue 3D-printed hairclips" />
+    <Photo src="galerie/48.jpg" fr="Deux boucles de ceinture en bronze posées sur une main" en="Two bronze belt buckles held in a hand" />
+    <Photo src="galerie/16.jpg" fr="Bague en argent sertie d'une pierre rouge veinée" en="Silver ring set with a veined red stone" />
+    <Photo src="galerie/15.jpg" fr="Trois bagues en argent tenues par des pinces" en="Three silver rings held in tweezers" />
+    <Photo src="galerie/14.jpg" fr="Bague en argent sertie d'une pierre rouge foncé" en="Silver ring set with a deep red stone" />
+    <Photo src="galerie/12.jpg" fr="Femme portant un ras-de-cou" en="Woman wearing a choker" />
+    <Photo src="galerie/11.jpg" fr="Bague en argent aux formes végétales" en="Silver ring in plant-like shapes" />
+    <Photo src="galerie/10.jpg" fr="Pince à cheveux verte et brune imprimée en 3D" en="Green and brown 3D-printed hairclip" />
+    <Photo src="galerie/09.jpg" fr="Bague en argent sertie d'une grande pierre dorée" en="Silver ring set with a large golden stone" />
+    <Photo src="galerie/23.jpg" fr="Bague en argent aux volutes organiques" en="Silver ring with organic curls" />
+    <Photo src="galerie/07.jpg" fr="Ras-de-cou brun aux motifs ondulés sur son support" en="Brown choker with wavy patterns on its display" />
+    <Photo src="galerie/06.jpg" fr="Deux bagues en argent serties de pierres" en="Two silver rings set with stones" />
+    <Photo src="galerie/28.jpg" fr="Bague en argent sertie d'une pierre rouge" en="Silver ring set with a red stone" />
+    <Photo src="galerie/05.jpg" fr="Collier en argent serti d'une pierre violette" en="Silver necklace set with a purple stone" />
+    <Photo src="galerie/04.jpg" fr="Bague en argent tenue par une pince" en="Silver ring held in tweezers" />
+    <Photo src="galerie/03.jpg" fr="Bague en argent nouée" en="Knotted silver ring" />
+  </div>
+</Page>
+
+<script>
+  import { defilerDeCote } from '../outils/defiler.js';
+  defilerDeCote(document.getElementById('strip'));
+</script>
+
+<style>
+  .strip {
+    display: flex;
+    height: 100vh;
+    overflow: auto hidden;
+  }
+  .strip :global(img) {
+    flex: 0 0 80vh;
+    width: 80vh;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 600px) {
+    .strip {
+      flex-direction: column;
+      height: auto;
+      overflow: visible;
+    }
+    .strip :global(img) {
+      flex: none;
+      width: 100%;
+      height: 120vw;
+    }
+  }
+</style>

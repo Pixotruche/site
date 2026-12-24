@@ -1,0 +1,41 @@
+---
+// Le cadre commun aux pages de projet : le texte à gauche, les photos à droite.
+// Le contenu et le style de chaque projet sont dans src/pages/projets/
+import './article.css';
+import Page from './Page.astro';
+
+const { fr, en, partage } = Astro.props;
+---
+
+<Page rubrique="projets" fr={fr} en={en} partage={partage}>
+  <article class="article">
+    <div class="left">
+      <div class="text">
+        {Astro.currentLocale === 'fr' ? <slot name="fr" /> : <slot name="en" />}
+      </div>
+    </div>
+    <div class="right">
+      <div class="photos"><slot /></div>
+    </div>
+  </article>
+</Page>
+
+<style>
+  .photos :global(img) {
+    height: auto;
+  }
+  .text :global(.symbol) {
+    width: 20px;
+    height: auto;
+    margin-top: 1.9vh;
+  }
+  .photos :global(.caption) {
+    font: 1.8vh typo1;
+  }
+  @media (max-width: 600px) {
+    .photos :global(.caption) {
+      font-size: 3.6vw;
+      text-align: center;
+    }
+  }
+</style>

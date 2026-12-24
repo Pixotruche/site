@@ -1,0 +1,22 @@
+---
+// Une photo, réduite automatiquement à la taille de l'écran.
+//   <Photo src="projets/table/1.jpg" fr="Texte pour les aveugles et Google" en="Same in English" />
+// Ajoutez « visible » si la photo se voit dès l'ouverture de la page : elle se charge alors tout de suite.
+import { Image } from 'astro:assets';
+import { trouverPhoto } from '../outils/fichiers.js';
+
+const { src, fr = '', en = '', visible = false, class: classe } = Astro.props;
+
+// Largeur de la photo à l'écran, pour choisir le bon fichier : vw = largeur de l'écran, vh = hauteur.
+const galerie = typeof src === 'string' && src.startsWith('galerie/');
+const { sizes = galerie ? '(max-width: 600px) 150vw, 80vh' : '(max-width: 1000px) 95vw, 60vw' } = Astro.props;
+---
+
+<Image
+  src={typeof src === 'string' ? trouverPhoto(src) : src}
+  alt={Astro.currentLocale === 'fr' ? fr : en}
+  class={classe}
+  widths={[160, 320, 480, 800, 1200, 1800]}
+  sizes={sizes}
+  loading={visible ? 'eager' : 'lazy'}
+/>

@@ -1,0 +1,12 @@
+---
+// Crée une page française pour chaque dossier de src/pieces/
+import Piece from '../../composants/Piece.astro';
+import { lirePieces } from '../../outils/pieces.js';
+
+export async function getStaticPaths() {
+  const pieces = await lirePieces('fr');
+  return pieces.map((piece) => ({ params: { piece: piece.finAdresse }, props: { numero: piece.numero } }));
+}
+---
+
+<Piece numero={Astro.props.numero} />

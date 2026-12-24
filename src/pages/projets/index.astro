@@ -1,0 +1,164 @@
+---
+import Page from '../../composants/Page.astro';
+import Photo from '../../composants/Photo.astro';
+
+const fr = Astro.currentLocale === 'fr';
+---
+
+<Page
+  rubrique="projets"
+  fr={{
+    adresse: '/projets/',
+    titre: 'Projets | Mathieu Champion',
+    description: 'Objets, mobilier et installations de Mathieu Champion.',
+  }}
+  en={{
+    adresse: '/en/projects/',
+    titre: 'Projects | Mathieu Champion',
+    description: 'Objects, furniture and installations by Mathieu Champion.',
+  }}
+>
+  <h1 class="visually-hidden">{fr ? 'projets' : 'projects'}</h1>
+
+  <!-- Un <li> par projet ; sa place sur la table est réglée dans le style plus bas. -->
+  <ul class="plateau">
+    <li class="meuble">
+      <a href={fr ? '/projets/meuble-a-tiroirs/' : '/en/projects/drawer-unit/'}>
+        <Photo src="projets/meuble/thumbnail.png" sizes="(max-width: 600px) 28vw, 20vh" visible />
+        <span class="name">2024<br />{fr ? "Avant l'aube – meuble à tiroirs" : "Avant l'aube – drawer unit"}</span>
+      </a>
+    </li>
+    <li class="unmilliard">
+      <a href={fr ? '/projets/un-milliard/' : '/en/projects/a-billion/'}>
+        <Photo src="projets/unmilliard/thumbnail.png" sizes="(max-width: 600px) 28vw, 20vh" visible />
+        <span class="name">2020<br />{fr ? "\"Un milliard d'haineux un milliard de groupies\" – bougeoir" : "\"Un milliard d'haineux un milliard de groupies\" – candle holder"}</span>
+      </a>
+    </li>
+    <li class="premery">
+      <a href={fr ? '/projets/les-contes-et-les-gens-de-premery/' : '/en/projects/les-contes-et-les-gens-de-premery/'}>
+        <Photo src="projets/premery/thumbnail.png" sizes="(max-width: 600px) 28vw, 20vh" visible />
+        <span class="name">2022<br />{fr ? "les contes et les·gens·de prémery – programme culturel" : "les contes et les·gens·de prémery – cultural programme"}</span>
+      </a>
+    </li>
+    <li class="daime">
+      <a href={fr ? '/projets/d-aime/' : '/en/projects/d-aime/'}>
+        <Photo src="projets/daime/thumbnail.png" sizes="(max-width: 600px) 28vw, 20vh" visible />
+        <span class="name">2020<br />{fr ? "D_aime – livret d'accueil" : "D_aime – welcome booklet"}</span>
+      </a>
+    </li>
+    <li class="bol">
+      <a href={fr ? '/projets/bols-1-2-3-4-5-6/' : '/en/projects/bowls-1-2-3-4-5-6/'}>
+        <Photo src="projets/bol/thumbnail.png" sizes="(max-width: 600px) 28vw, 20vh" visible />
+        <span class="name">2023<br />{fr ? "1,2,3,4,5,6 – bols en cuivre" : "1,2,3,4,5,6 – copper bowls"}</span>
+      </a>
+    </li>
+    <li class="aieaieaie">
+      <a href={fr ? '/projets/aie-aie-aie/' : '/en/projects/aie-aie-aie/'}>
+        <Photo src="projets/aieaieaie/thumbnail.png" sizes="(max-width: 600px) 28vw, 20vh" visible />
+        <span class="name">2023<br />{fr ? "Aïe Aïe Aïe – collier et foulards" : "Aïe Aïe Aïe – necklace and scarves"}</span>
+      </a>
+    </li>
+    <li class="ceinture">
+      <a href={fr ? '/projets/ceinture/' : '/en/projects/belt/'}>
+        <Photo src="projets/ceinture/thumbnail.png" sizes="(max-width: 600px) 28vw, 20vh" visible />
+        <span class="name">2024<br />{fr ? "Avant l'aube – ceinture" : "Avant l'aube – belt"}</span>
+      </a>
+    </li>
+    <li class="table">
+      <a href={fr ? '/projets/table-basse/' : '/en/projects/coffee-table/'}>
+        <Photo src="projets/table/thumbnail.png" sizes="(max-width: 600px) 28vw, 20vh" visible />
+        <span class="name">2024<br />{fr ? "Avant l'aube – table basse" : "Avant l'aube – coffee table"}</span>
+      </a>
+    </li>
+    <li class="abime">
+      <a href={fr ? '/projets/abime/' : '/en/projects/abime/'}>
+        <Photo src="projets/abime/thumbnail.png" sizes="(max-width: 600px) 28vw, 20vh" visible />
+        <span class="name">2019<br />{fr ? "Abîme – édition photo" : "Abîme – photo edition"}</span>
+      </a>
+    </li>
+  </ul>
+</Page>
+
+<style>
+  /* Les projets sont éparpillés comme des objets sur une table.
+     grid-area : ligne / colonne ; --turn : rotation ; --size : grossissement. */
+  .plateau {
+    display: grid;
+    grid-template: repeat(5, 20vh) / repeat(5, 1fr);
+    height: 100vh;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .plateau :global(img) {
+    display: block;
+    width: 6.8vh;
+    height: auto;
+    rotate: var(--turn);
+    scale: var(--size, 1);
+    transition: 200ms;
+  }
+  a:is(:hover, :focus-visible) :global(img) {
+    rotate: 0deg;
+    scale: calc(var(--size, 1) * 3);
+  }
+  li:has(a:is(:hover, :focus-visible)) {
+    z-index: 1;
+  }
+  .name {
+    position: fixed;
+    bottom: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--accent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  a:is(:hover, :focus-visible) .name {
+    opacity: 1;
+  }
+
+  .unmilliard { grid-area: 4 / 4; --turn: 20deg; --size: 1.4; }
+  .premery { grid-area: 4 / 1; --turn: -7deg; }
+  .daime { grid-area: 4 / 2; --turn: 4deg; top: 90%; }
+  .bol { grid-area: 2 / 2; --turn: -12deg; --size: 1.3; left: 90%; }
+  .aieaieaie { grid-area: 3 / 5; --turn: -7deg; }
+  .ceinture { grid-area: 2 / 4; --turn: 5deg; --size: 1.3; }
+  .table { grid-area: 3 / 3; --turn: 13deg; --size: 1.7; }
+  .abime { grid-area: 5 / 5; --turn: -7deg; top: -20%; left: 20%; }
+  .meuble { grid-area: 2 / 1 / 3 / 3; --turn: -12deg; --size: 1.5; top: 70%; left: 40%; }
+
+  @media (max-width: 600px) {
+    .plateau {
+      grid-template: repeat(6, 1fr) / repeat(5, 1fr);
+    }
+    .plateau :global(img) {
+      width: calc(var(--width) * 4);
+    }
+    li {
+      --size: 1 !important;
+    }
+    a:is(:hover, :focus-visible) :global(img) {
+      rotate: var(--turn);
+      scale: 1;
+    }
+    .unmilliard { grid-area: 4 / 3; --width: 6.5vw; top: 110%; }
+    .premery { grid-area: 5 / 2; --width: 5vw; top: 80%; left: 30%; }
+    .daime { grid-area: 3 / 1 / 5 / 3; --turn: -8deg; --width: 5vw; top: 60%; left: 60%; }
+    .bol { grid-area: 1 / 3 / 3 / 4; --width: 6vw; top: 60%; left: 60%; }
+    .aieaieaie { grid-area: 4 / 4 / 5 / 6; --width: 5vw; }
+    .ceinture { grid-area: 2 / 4; --turn: 20deg; --width: 6vw; top: 60%; left: 90%; }
+    .table { grid-area: 3 / 3; --width: 7vw; top: 50%; left: 100%; }
+    .abime { grid-area: 5 / 4 / 6 / 6; --turn: 20deg; --width: 4.5vw; top: 110%; left: 30%; }
+    .meuble { grid-area: 1 / 2 / 3 / 3; --turn: -20deg; --width: 5vw; top: 90%; left: 30%; }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+// Le texte partagé par le meuble, la table et la ceinture.
+---
+
+{
+  Astro.currentLocale === 'fr' ? (
+    <>
+      <p class="subtitle">Un récit incarné de la création matérielle</p>
+      <p>Voici des objets qui chuchotent l'histoire de leur genèse, qui montrent tantôt timidement tantôt franchement, le geste façonnant, fascinant.</p>
+      <details>
+        <summary>
+          <span class="closed">...lire la suite</span>
+          <span class="opened">&lt;- réduire</span>
+        </summary>
+        <p>Notre manière d'interagir avec le monde est de plus en plus distante. Nous manipulons notre environnement plus que nous l'habitons, à travers des systèmes complexes, insaisissables. Le fossé creusé entre production et consommation abîme notre rapport aux choses. Soignons-le en observant la technique qui a plus à raconter que sa seule efficacité.</p>
+      </details>
+    </>
+  ) : (
+    <>
+      <p class="subtitle">An embodied narrative of material creation</p>
+      <p>Here are objects that whisper the story of their genesis, showing, sometimes shyly, sometimes openly, the fascinating shaping gesture.</p>
+      <details>
+        <summary>
+          <span class="closed">...more</span>
+          <span class="opened">&lt;- reduce</span>
+        </summary>
+        <p>Our way of interacting with the world is increasingly distant. We manipulate our environment more than we inhabit it, through complex, elusive systems. The gap created between production and consumption damages our relationship with things. Let's heal it by observing the technique, which has more to tell than just its efficiency.</p>
+      </details>
+    </>
+  )
+}
+
+<style>
+  details {
+    margin-top: 1vh;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    text-decoration: underline;
+    color: var(--accent);
+  }
+  summary::-webkit-details-marker,
+  details[open] .closed,
+  details:not([open]) .opened {
+    display: none;
+  }
+</style>

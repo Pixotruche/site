@@ -1,0 +1,176 @@
+---
+// La boutique. Avec rayon="bagues" ou rayon="colliers", elle ne montre que ce rayon.
+import { rayons } from '../outils/mots.js';
+import { lirePieces } from '../outils/pieces.js';
+import Carte from './Carte.astro';
+import Commander from './Commander.astro';
+
+const { rayon } = Astro.props;
+const fr = Astro.currentLocale === 'fr';
+const pieces = (await lirePieces(Astro.currentLocale)).filter((piece) => !rayon || piece.rayon === rayon);
+const premiereVendue = pieces.findIndex((piece) => piece.vendu);
+---
+
+<div class="shop">
+  {
+    rayon ? (
+      <div class="side">
+        <h1 class="heading">{fr ? rayon : rayons[rayon]}</h1>
+        <a class="all" href={fr ? '/boutique/' : '/en/shop/'}>{fr ? 'toutes les pièces' : 'all pieces'}</a>
+      </div>
+    ) : (
+      <>
+        <h1 class="visually-hidden">shop</h1>
+        <fieldset class="side">
+          <legend class="visually-hidden">{fr ? 'Filtrer les bijoux' : 'Filter the jewellery'}</legend>
+          {Object.entries(rayons).map(([nom, anglais]) => (
+            <label>
+              <input type="checkbox" checked data-filter={nom} /> {fr ? nom : anglais}
+            </label>
+          ))}
+        </fieldset>
+      </>
+    )
+  }
+  <div class="note"><Commander /></div>
+  <div class="strip" id="strip">
+    {
+      pieces.map((piece, i) => (
+        <>
+          {i === premiereVendue && (
+            <p class="separator">
+              {fr
+                ? 'Ce qui suit est vendu mais peut éventuellement être refait sur commande ou inspirer un custom'
+                : 'The following pieces are sold, but may be remade to order or inspire a custom one'}
+            </p>
+          )}
+          <div class="item" data-rayon={piece.rayon}>
+            <Carte piece={piece} visible={i === 0} />
+          </div>
+        </>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import { defilerDeCote } from '../outils/defiler.js';
+
+  defilerDeCote(document.getElementById('strip'));
+
+  // Les cases à cocher cachent ou montrent les pièces de leur rayon.
+  for (const filtre of document.querySelectorAll('[data-filter]')) {
+    const trier = () => {
+      for (const piece of document.querySelectorAll('.item')) {
+        if (piece.dataset.rayon === filtre.dataset.filter) piece.hidden = !filtre.checked;
+      }
+    };
+    filtre.addEventListener('change', trier);
+    trier(); // Le navigateur peut garder des cases décochées quand on revient sur la page.
+  }
+</script>
+
+<style>
+  .side {
+    position: fixed;
+    left: 4vh;
+    top: 50%;
+    z-index: 10;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+    border: 0;
+    font-family: typo1;
+  }
+  .heading {
+    font: normal 4vh typo1;
+  }
+  .all {
+    text-decoration: underline;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  label,
+  .heading,
+  .all {
+    /* Reste lisible quand les photos passent dessous. */
+    width: fit-content;
+    padding: 0.1em 0.4em;
+    background-color: var(--background);
+  }
+  input {
+    accent-color: var(--accent);
+  }
+  .strip {
+    display: flex;
+    gap: 3vh;
+    box-sizing: border-box;
+    height: 100vh;
+    padding: 0 22vh;
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+  .item {
+    display: grid;
+    flex-shrink: 0;
+  }
+  .item[hidden] {
+    display: none;
+  }
+  .separator {
+    flex: 0 0 30vh;
+    align-self: center;
+    padding: 0 5vh;
+    text-align: center;
+    font-family: typo1;
+  }
+  .note {
+    position: fixed;
+    bottom: 3vh;
+    left: 50%;
+    z-index: 11;
+    width: max-content;
+    max-width: 70%;
+    transform: translateX(-50%);
+  }
+  @media (max-width: 600px) {
+    .side,
+    .note {
+      position: static;
+      transform: none;
+      width: auto;
+      max-width: none;
+    }
+    .side {
+      flex-flow: row wrap;
+      justify-content: center;
+      gap: 3vw 4vw;
+      margin: 0 7vw 10vw;
+      padding-top: 30vw;
+    }
+    .heading {
+      width: 100%;
+      font-size: 8vw;
+      text-align: center;
+    }
+    .note {
+      margin: 0 10vw 10vw;
+    }
+    .strip {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      height: auto;
+      padding: 0 0 15vw;
+      overflow: visible;
+    }
+    .separator {
+      flex-basis: auto;
+      margin-bottom: 16vw;
+    }
+  }
+</style>

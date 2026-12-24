@@ -1,0 +1,166 @@
+---
+import AvantLaube from '../../composants/AvantLaube.astro';
+import Photo from '../../composants/Photo.astro';
+import Projet from '../../composants/Projet.astro';
+---
+
+<Projet
+  fr={{
+    adresse: '/projets/table-basse/',
+    titre: "Avant l'aube – table basse | Mathieu Champion",
+    description:
+      "Avant l'aube – table basse, un projet de Mathieu Champion (2024). Table basse : acier forgé, chêne marqueté.",
+  }}
+  en={{
+    adresse: '/en/projects/coffee-table/',
+    titre: "Avant l'aube – coffee table | Mathieu Champion",
+    description:
+      "Avant l'aube – coffee table, a project by Mathieu Champion (2024). Coffee table: forged steel, inlaid oak.",
+  }}
+  partage="projets/table/2.jpg"
+>
+  <!-- TEXTES -->
+  <div slot="fr">
+    <h1 class="title">Avant l'aube<span class="visually-hidden"> – table basse</span></h1>
+    <AvantLaube />
+    <p class="fact"><span class="label">Table basse</span> : acier forgé, chêne marqueté</p>
+    <p>
+      Trois pieds en fer forgé. Le plateau en bois vient se glisser entre eux pour raconter leur histoire à l'aide de marqueteries. On y retrouve les gestes et moments forts de leur fabrication, forge, pressage, pliage...
+    </p>
+  </div>
+
+  <div slot="en">
+    <h1 class="title">Avant l'aube<span class="visually-hidden"> – coffee table</span></h1>
+    <AvantLaube />
+    <p class="fact"><span class="label">Coffee table</span>: forged steel, inlaid oak</p>
+    <p>
+      Three wrought-iron legs. The wooden table top slips between them to tell their story. The marquetry narrates the key moments in their manufacture: forging, pressing, folding...
+    </p>
+  </div>
+
+  <!-- PHOTOS : la lettre après « photo » est sa place, réglée dans le style plus bas. -->
+  <figure class="photo a"><Photo src="projets/table/2.jpg" fr="Table basse en chêne marqueté et acier forgé" en="Coffee table in inlaid oak and forged steel" visible /></figure>
+  <figure class="photo b"><Photo src="projets/table/1.jpg" fr="La table basse renversée sur ses trois pieds" en="The coffee table tipped onto its side" /></figure>
+  <figure class="photo g"><Photo src="projets/table/20.jpg" fr="Pièces d'acier forgé sur fond noir" en="Forged steel parts on a black background" /></figure>
+  <figure class="photo g"><Photo src="projets/table/21.jpg" fr="Pieds en acier dans la forge" en="Steel legs in the forge" /></figure>
+  <figure class="photo g"><Photo src="projets/table/23.jpg" fr="Le plateau en chêne en cours de travail" en="The oak top being worked on" /></figure>
+  <figure class="photo g"><Photo src="projets/table/22.jpg" fr="Le plateau et ses marqueteries à l'atelier" en="The top and its marquetry in the workshop" /></figure>
+  <figure class="photo c"><Photo src="projets/table/3.jpg" fr="Détail de la marqueterie" en="Detail of the marquetry" /></figure>
+  <figure class="photo h"><Photo src="projets/table/19.jpg" fr="La table basse vue de dessus" en="The coffee table from above" /></figure>
+</Projet>
+
+<style is:global>
+  /* Couleurs de la page */
+  :root {
+    --background: rgb(218, 218, 218);
+    --text: rgb(0, 0, 0);
+    --accent: rgb(44, 40, 255);
+  }
+
+  .photos {
+    position: relative;
+    margin-top: 12vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex-grow: 1;
+  }
+  .photo {
+    position: relative;
+    left: 50%;
+    transform: translate(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8%;
+  }
+  .photo.a {
+    grid-column: span 2 / span 1;
+  }
+  .photo.a > img {
+    width: 80%;
+  }
+  .photo.b {
+    grid-column: span 2 / span 1;
+    margin-bottom: 18%;
+  }
+  .photo.b > img {
+    width: 80%;
+  }
+  .photo.c {
+    grid-column: span 2 / span 1;
+  }
+  .photo.c > img {
+    width: 55%;
+    filter: drop-shadow(0px 0px 1vw rgba(0, 0, 0, 0.07));
+  }
+  .photo.g {
+    grid-column: span 2 / span 1;
+  }
+  .photo.g > img {
+    width: 55%;
+    filter: drop-shadow(0px 0px 1vw rgba(0, 0, 0, 0.07));
+  }
+  .photo.h {
+    grid-column: span 2 / span 1;
+  }
+  .photo.h > img {
+    width: 80%;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      top: auto;
+      margin-top: 0vh;
+      width: 100vw;
+      right: auto;
+      row-gap: 0%;
+    }
+    .photo.a {
+      grid-column: span 2 / span 1;
+    }
+    .photo.a > img {
+      width: 100%;
+    }
+    .photo.b {
+      grid-column: span 2 / span 1;
+    }
+    .photo.b > img {
+      width: 100%;
+    }
+    .photo.c {
+      grid-column: span 2 / span 1;
+      margin-bottom: 5%;
+    }
+    .photo.c > img {
+      width: 90%;
+      filter: drop-shadow(0px 0px 2vw rgba(0, 0, 0, 0.2));
+    }
+    .photo.g {
+      grid-column: span 2 / span 1;
+      margin-bottom: 5%;
+    }
+    .photo.g > img {
+      width: 90%;
+      filter: drop-shadow(0px 0px 0vw rgba(0, 0, 0, 0.2));
+    }
+    .photo.h {
+      grid-column: span 2 / span 1;
+      margin-bottom: 5%;
+    }
+    .photo.h > img {
+      width: 100%;
+      filter: drop-shadow(0px 0px 0vw rgba(0, 0, 0, 0.2));
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1000px) {
+    .photos {
+      margin-top: 5vh;
+      width: 90vh;
+    }
+  }
+  @media (max-width: 600px) {
+    .photos {
+      padding-bottom: 30vw;
+    }
+  }
+</style>

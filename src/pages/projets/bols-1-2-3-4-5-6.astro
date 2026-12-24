@@ -1,0 +1,172 @@
+---
+import Photo from '../../composants/Photo.astro';
+import Projet from '../../composants/Projet.astro';
+---
+
+<Projet
+  fr={{
+    adresse: '/projets/bols-1-2-3-4-5-6/',
+    titre: '1,2,3,4,5,6 – bols en cuivre | Mathieu Champion',
+    description:
+      '1,2,3,4,5,6 – bols en cuivre, un projet de Mathieu Champion (2023). Bols : cuivre martelé.',
+  }}
+  en={{
+    adresse: '/en/projects/bowls-1-2-3-4-5-6/',
+    titre: '1,2,3,4,5,6 – copper bowls | Mathieu Champion',
+    description:
+      '1,2,3,4,5,6 – copper bowls, a project by Mathieu Champion (2023). Bowls: hammered copper.',
+  }}
+  partage="projets/bol/DSC_0007.png"
+>
+  <!-- TEXTES -->
+  <div slot="fr">
+    <h1 class="title">1,2,3,4,5,6<span class="visually-hidden"> – bols en cuivre</span></h1>
+    <p class="fact"><span class="label">Bols</span> : cuivre martelé</p>
+    <p>
+      1,2,3,4,5,6 est une collection de quatre bols réalisés avec la technique du martelage : un marteau et une enclume.
+    </p>
+  </div>
+
+  <div slot="en">
+    <h1 class="title">1,2,3,4,5,6<span class="visually-hidden"> – copper bowls</span></h1>
+    <p class="fact"><span class="label">Bowls</span>: hammered copper</p>
+    <p>
+      1,2,3,4,5,6 is a collection of four bowls created using the hammering technique: a hammer and an anvil.
+    </p>
+  </div>
+
+  <!-- PHOTOS : la lettre après « photo » est sa place, réglée dans le style plus bas. -->
+  <figure class="photo a"><Photo src="projets/bol/DSC_0007.png" fr="Bol en cuivre martelé" en="Hammered copper bowl" visible /></figure>
+  <figure class="photo b"><Photo src="projets/bol/DSC_0097.png" fr="Dessous d'un bol en cuivre martelé" en="Underside of a hammered copper bowl" /></figure>
+  <figure class="photo c"><Photo src="projets/bol/DSC_0100.png" fr="Bol en cuivre vu de côté" en="Copper bowl from the side" /></figure>
+  <figure class="photo d"><Photo src="projets/bol/DSC_0072.png" fr="Bol en cuivre bosselé" en="Copper bowl with raised bumps" /></figure>
+  <figure class="photo e"><Photo src="projets/bol/DSC_0108.png" fr="Intérieur d'un bol en cuivre martelé" en="Inside of a hammered copper bowl" /></figure>
+  <figure class="photo f"><Photo src="projets/bol/Photo05_5.jpg" fr="Les bols et le marteau à l'atelier" en="The bowls and hammer in the workshop" /></figure>
+</Projet>
+
+<style is:global>
+  .photos {
+    position: relative;
+    margin-top: 20vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex-grow: 1;
+    justify-content: center;
+  }
+  .photo {
+    position: relative;
+    left: 50%;
+    transform: translate(-50%);
+    display: flex;
+    justify-content: center;
+  }
+  .photo.a {
+    grid-column: span 2 / span 2;
+  }
+  .photo.a > img {
+    width: 80%;
+    rotate: 210deg;
+    object-fit: contain;
+  }
+  .photo.a {
+    margin-bottom: 10vw;
+  }
+  .photo.b {
+    grid-column: span 2 / span 1;
+    z-index: 2;
+  }
+  .photo.b > img {
+    position: relative;
+    top: 7%;
+    right: 15%;
+    width: 35%;
+    scale: 1.2;
+    rotate: 150deg;
+    object-fit: contain;
+  }
+  .photo.c {
+    grid-column: span 2 / span 1;
+  }
+  .photo.c > img {
+    position: relative;
+    top: 7%;
+    left: 20%;
+    width: 30%;
+    scale: 1.6;
+    rotate: -20deg;
+    object-fit: contain;
+    position: relative;
+  }
+  .photo.d {
+    grid-column: span 2 / span 1;
+  }
+  .photo.d > img {
+    position: relative;
+    top: 0%;
+    right: 25%;
+    width: 35%;
+    scale: 1.4;
+    rotate: 40deg;
+    object-fit: contain;
+  }
+  .photo.e {
+    grid-column: span 2 / span 1;
+    z-index: 2;
+  }
+  .photo.e > img {
+    position: relative;
+    top: -10%;
+    left: 20%;
+    width: 35%;
+    scale: 1.3;
+    object-fit: contain;
+    rotate: -150deg;
+    position: relative;
+    z-index: 20;
+  }
+  .photo.f {
+    grid-column: span 2 / span 2;
+    z-index: 1;
+  }
+  .photo.f > img {
+    width: 60%;
+    position: relative;
+    top: -10%;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      position: relative;
+      top: auto;
+      margin-top: 10vh;
+      width: 90vw;
+      right: auto;
+    }
+    .photo {
+      position: relative;
+      left: 50%;
+      transform: translate(-50%);
+      width: 100%;
+      display: flex;
+      top: -14%;
+    }
+    .photo.f > img {
+      width: 80%;
+      position: relative;
+      top: 5%;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1000px) {
+    .photos {
+      margin-top: 10vh;
+      width: 90vh;
+    }
+    .photo {
+      display: flex;
+    }
+  }
+  @media (max-width: 600px) {
+    .photos {
+      padding-bottom: 30vw;
+    }
+  }
+</style>

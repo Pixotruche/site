@@ -1,0 +1,175 @@
+---
+// Le cadre commun à toutes les pages : textes pour Google, nom en haut, menu, langue et insecte.
+import './global.css';
+import { getImage } from 'astro:assets';
+import policeScript from '../polices/Cancellaresca.otf?url';
+import policeTexte from '../polices/EBGaramond08-Regular.otf?url';
+import { trouverPhoto } from '../outils/fichiers.js';
+import Insecte from './Insecte.astro';
+
+// fr, en : { adresse, titre, description } de la page dans chaque langue
+// rubrique : 'projets', 'bijoux' ou 'shop'
+// partage : photo montrée quand on partage le lien
+// google : voir src/outils/google.js
+const { fr, en, rubrique, accueil = false, partage = 'galerie/30.jpg', google } = Astro.props;
+
+const enFrancais = Astro.currentLocale === 'fr';
+const page = enFrancais ? fr : en;
+const autre = enFrancais ? en : fr;
+const lien = (adresse) => new URL(adresse, Astro.site).href;
+
+const photo = typeof partage === 'string' ? trouverPhoto(partage) : partage;
+const image = lien((await getImage({ src: photo, width: 1200, format: 'jpg' })).src);
+
+const menu = enFrancais
+  ? [
+      { rubrique: 'projets', nom: 'projets', adresse: '/projets/' },
+      { rubrique: 'bijoux', nom: 'bijoux', adresse: '/bijoux/' },
+      { rubrique: 'shop', nom: 'shop', adresse: '/boutique/' },
+    ]
+  : [
+      { rubrique: 'projets', nom: 'projects', adresse: '/en/projects/' },
+      { rubrique: 'bijoux', nom: 'jewellery', adresse: '/en/jewellery/' },
+      { rubrique: 'shop', nom: 'shop', adresse: '/en/shop/' },
+    ];
+
+const empochaitHumain = rubrique === 'bijoux' || rubrique === 'shop';
+const Nom = accueil ? 'h1' : 'p';
+---
+
+<!doctype html>
+<html lang={enFrancais ? 'fr' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page.titre}</title>
+    <meta name="description" content={page.description} />
+    <link rel="canonical" href={lien(page.adresse)} />
+    <link rel="alternate" hreflang="fr" href={lien(fr.adresse)} />
+    <link rel="alternate" hreflang="en" href={lien(en.adresse)} />
+    <link rel="alternate" hreflang="x-default" href={lien(fr.adresse)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mathieu Champion" />
+    <meta property="og:title" content={page.titre} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={lien(page.adresse)} />
+    <meta property="og:locale" content={enFrancais ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:image" content={image} />
+    {google && <script is:inline type="application/ld+json" set:html={JSON.stringify(google).replaceAll('<', '\\u003c')} />}
+
+    <link rel="preload" href={policeScript} as="font" type="font/otf" crossorigin />
+    <link rel="preload" href={policeTexte} as="font" type="font/otf" crossorigin />
+  </head>
+  <body>
+    <header class="top">
+      <a class="top-link" href={enFrancais ? '/a-propos/' : '/en/about/'}>{enFrancais ? 'infos' : 'about'}</a>
+      <Nom class="name">
+        <a href={enFrancais ? '/' : '/en/'}>
+          {
+            empochaitHumain ? (
+              <>
+                <span class="initial">E</span>mpochait <span class="initial">H</span>umain
+              </>
+            ) : (
+              <>
+                <span class="initial">M</span>athieu <span class="initial">C</span>hampion
+              </>
+            )
+          }
+        </a>
+      </Nom>
+      <a class="top-link insta" href="https://www.instagram.com/empochait_humain/">
+        insta <span class="handle">@empochait_humain</span>
+      </a>
+    </header>
+
+    <nav class:list={['menu', { centered: accueil }]} aria-label={enFrancais ? 'Rubriques' : 'Sections'}>
+      {
+        menu.map((lien, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            <a href={lien.adresse} aria-current={lien.rubrique === rubrique ? 'page' : undefined}>
+              {lien.nom}
+            </a>
+          </>
+        ))
+      }
+    </nav>
+
+    <main><slot /></main>
+
+    <a class="corner corner-left" href={autre.adresse} hreflang={enFrancais ? 'en' : 'fr'} lang={enFrancais ? 'en' : 'fr'}>
+      {enFrancais ? 'English' : 'French'}
+    </a>
+    <Insecte />
+  </body>
+</html>
+
+<style>
+  /* Bandeau du haut */
+  .top {
+    position: fixed;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 8vh;
+    padding: 0 20px;
+  }
+  .name {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font: normal 3.5vh typo1;
+    white-space: nowrap;
+  }
+  .initial {
+    font-family: typo3;
+    font-size: 4.5vh;
+  }
+  .handle {
+    position: fixed;
+    top: 40px;
+    right: -300px;
+    transition: right 300ms;
+  }
+  .insta:hover .handle,
+  .insta:focus-visible .handle {
+    right: 20px;
+  }
+  @media (max-width: 600px) {
+    .name {
+      font-size: 7vw;
+    }
+    .initial {
+      font-size: 8vw;
+    }
+  }
+
+  /* Menu projets / bijoux / shop */
+  .menu {
+    position: fixed;
+    top: 6vh;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 5vh;
+    view-transition-name: menu;
+  }
+  .centered {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .menu > * {
+    margin: 1.2vh;
+  }
+  [aria-current] {
+    color: var(--accent);
+  }
+</style>

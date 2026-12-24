@@ -1,0 +1,156 @@
+---
+import AvantLaube from '../../composants/AvantLaube.astro';
+import Photo from '../../composants/Photo.astro';
+import Projet from '../../composants/Projet.astro';
+---
+
+<Projet
+  fr={{
+    adresse: '/projets/ceinture/',
+    titre: "Avant l'aube – ceinture | Mathieu Champion",
+    description:
+      "Avant l'aube – ceinture, un projet de Mathieu Champion (2024). Ceinture : bronze, cuir. Socle et matoirs : acier, chêne marqueté.",
+  }}
+  en={{
+    adresse: '/en/projects/belt/',
+    titre: "Avant l'aube – belt | Mathieu Champion",
+    description:
+      "Avant l'aube – belt, a project by Mathieu Champion (2024). Belt: bronze, leather. Holder and bevels: steel, inlaid oak.",
+  }}
+  partage="projets/ceinture/1.jpg"
+>
+  <!-- TEXTES -->
+  <div slot="fr">
+    <h1 class="title">Avant l'aube<span class="visually-hidden"> – ceinture</span></h1>
+    <AvantLaube />
+    <p class="fact"><span class="label">Ceinture</span> : bronze, cuir</p>
+    <p class="fact"><span class="label">Socle et matoirs</span> : acier, chêne marqueté</p>
+    <p>
+      La technique du repoussage sur cuir me permet ici de venir détailler sur la lanière les étapes de fabrication de la boucle en bronze. La technique de la fonte au sable y est illustrée, de l'alliage du cuivre et de l'étain au brossage de la boucle en passant par la fonte et la soudure.
+    </p>
+  </div>
+
+  <div slot="en">
+    <h1 class="title">Avant l'aube<span class="visually-hidden"> – belt</span></h1>
+    <AvantLaube />
+    <p class="fact"><span class="label">Belt</span>: bronze, leather</p>
+    <p class="fact"><span class="label">Holder and bevels</span>: steel, inlaid oak</p>
+    <p>
+      The leather tooling technique allows me to detail the stages of making the bronze buckle on the strap. The sand casting technique is illustrated here, from the alloy of copper and tin to brushing the buckle, through casting and welding.
+    </p>
+  </div>
+
+  <!-- PHOTOS : la lettre après « photo » est sa place, réglée dans le style plus bas. -->
+  <figure class="photo a"><Photo src="projets/ceinture/1.jpg" fr="Ceinture en cuir repoussé et boucle en bronze" en="Tooled leather belt with a bronze buckle" visible /></figure>
+  <figure class="photo b"><Photo src="projets/ceinture/2.jpg" fr="La ceinture dépliée" en="The belt laid flat" /></figure>
+  <figure class="photo c"><Photo src="projets/ceinture/3.jpg" fr="Matoirs en acier sur leur socle en chêne" en="Steel tools in their oak holder" /></figure>
+  <figure class="photo d"><Photo src="projets/ceinture/4.jpg" fr="Le socle en chêne marqueté" en="The inlaid oak holder" /></figure>
+</Projet>
+
+<style is:global>
+  /* Couleurs de la page */
+  :root {
+    --background: rgb(218, 218, 218);
+    --text: rgb(0, 0, 0);
+    --accent: rgb(44, 40, 255);
+  }
+
+  .photos {
+    position: relative;
+    margin-top: 35vh;
+    margin-left: 10%;
+    margin-right: 10%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex-grow: 1;
+  }
+  .photo {
+    position: relative;
+    left: 50%;
+    transform: translate(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10%;
+  }
+  .photo.a {
+    grid-column: span 2 / span 1;
+  }
+  .photo.a > img {
+    width: 100%;
+    rotate: 10deg;
+    scale: 1.2;
+  }
+  .photo.b {
+    grid-column: span 2 / span 2;
+  }
+  .photo.b > img {
+    width: 45%;
+    rotate: -5deg;
+  }
+  .photo.c {
+    grid-column: span 2 / span 1;
+    left: 35%;
+    margin-bottom: 25%;
+  }
+  .photo.c > img {
+    width: 60%;
+  }
+  .photo.d {
+    grid-column: span 2 / span 1;
+    left: 65%;
+    top: -60%;
+  }
+  .photo.d > img {
+    width: 65%;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      top: auto;
+      margin-top: 0vh;
+      width: 120vw;
+      right: auto;
+    }
+    .photo.a {
+      grid-column: span 2 / span 1;
+    }
+    .photo.a > img {
+      width: 95%;
+      rotate: 20deg;
+    }
+    .photo.b {
+      grid-column: span 2 / span 2;
+    }
+    .photo.b > img {
+      width: 55%;
+      rotate: -2deg;
+    }
+    .photo.c {
+      grid-column: span 2 / span 1;
+      left: 50%;
+    }
+    .photo.c > img {
+      width: 70%;
+    }
+    .photo.d {
+      grid-column: span 2 / span 1;
+      left: 50%;
+      top: -15%;
+    }
+    .photo.d > img {
+      width: 70%;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1000px) {
+    .photos {
+      margin-top: 5vh;
+      width: 90vh;
+    }
+  }
+  @media (max-width: 600px) {
+    .photos {
+      padding-bottom: 30vw;
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+// Une vidéo de pièce. Elle se pose sur son image fixe et ne se charge qu'une fois à l'écran.
+// Sans image fixe, le navigateur montre lui-même le début de la vidéo.
+const { src, poster } = Astro.props;
+---
+
+<video
+  class="piece-video"
+  src={poster ? src : `${src}#t=0.001`}
+  muted
+  loop
+  playsinline
+  preload={poster ? 'none' : 'metadata'}
+  aria-hidden="true"></video>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          // play() échoue si la vidéo est remise en pause avant d'avoir démarré : sans importance.
+          if (isIntersecting) target.play().catch(() => {});
+          else target.pause();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    document.querySelectorAll('.piece-video').forEach((video) => observer.observe(video));
+  }
+</script>
+
+<style>
+  .piece-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
