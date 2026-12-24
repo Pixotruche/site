@@ -271,9 +271,6 @@ font-family: "typo2";
   .carousel-container.end {
     order: 1;
 }
-  .gapbot.end {
-    order: 1;
-}
   .carousel {
     position: relative;
      /* width: 45vh;
@@ -418,12 +415,37 @@ font-family: "typo2";
     .order2{display: none;}
 
     
-    .gapbot{
-        height: 10vh;
+    .gap{
+      position: relative;
+       left: 27vh;
+        height: 100%;
         width: 20%;
         flex-shrink: 0;
+        background-color: aqua;
     }
+      .gap.end {
+    order: 1;
+}
       
+
+.loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: block; /* Affiché par défaut */
+  }
+  
+  @keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+  }
     
   @media (max-width: 600px) {
 
@@ -564,27 +586,19 @@ font-family: "typo2";
         text-decoration: underline;
         font-size: 4.5vw;
     } 
+
+
+
+        .gap{
+      position: relative;
+      left: 0;
+        height: 20%;
+        width: 100%;
+        background-color: aqua;
+        margin-bottom: 18vw;
+    }
 }
 
-
-.loader {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 40px;
-    height: 40px;
-    border: 4px solid rgba(255, 255, 255, 0.3);
-    border-top-color: #fff;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    display: block; /* Affiché par défaut */
-  }
-  
-  @keyframes spin {
-    0% { transform: translate(-50%, -50%) rotate(0deg); }
-    100% { transform: translate(-50%, -50%) rotate(360deg); }
-  }
 
 /* -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_ */
 /* -_-_-_-_-_-_-_-_-_-_-_-_-_-_BIJOUX_-_-_-_-_-_-_-_-_-_-_-_-_- */
