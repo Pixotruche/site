@@ -1,0 +1,70 @@
+---
+// L'animation entre l'accueil, projets, bijoux et shop : la nouvelle rubrique monte
+// du bas de l'écran pendant que l'ancienne descend, et le menu reste devant.
+// Si un navigateur ne sait pas le faire, la page change simplement d'un coup.
+const { accueil } = Astro.props;
+---
+
+<style is:inline>
+  /* Personne ne glisse si l'ordinateur est réglé sur « réduire les animations ». */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  /* Ces éléments restent en place pendant que la page glisse. */
+  header.top { view-transition-name: haut; }
+  nav.menu { view-transition-name: menu; }
+  .corner-left { view-transition-name: langue; }
+  .corner-right { view-transition-name: insecte; }
+
+  ::view-transition-group(menu) {
+    animation-duration: 0.5s;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: 0.7s ease both;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) { animation-name: descendre; }
+  ::view-transition-new(root) { animation-name: monter; }
+
+  @keyframes monter {
+    from { transform: translateY(100%); }
+  }
+  @keyframes descendre {
+    to { transform: translateY(100%); }
+  }
+</style>
+
+{/* Vers l'accueil, qui est vide : l'ancienne rubrique descend et le découvre. */}
+{
+  accueil && (
+    <style is:inline>
+      ::view-transition-new(root) { animation: none; }
+      ::view-transition-old(root) { z-index: 1; }
+    </style>
+  )
+}
+
+<script is:inline>
+  // Changer de langue ne fait pas glisser la page.
+  addEventListener('pageswap', (event) => {
+    const suivante = event.activation?.entry?.url;
+    if (event.viewTransition && suivante && suivante.includes('/en/') !== location.href.includes('/en/')) {
+      event.viewTransition.skipTransition();
+    }
+  });
+
+  // Quand la souris arrive sur le menu, la rubrique se charge déjà, pour ne pas glisser à vide.
+  // Pas sur téléphone : cela userait des données pour rien.
+  if (matchMedia('(hover: hover)').matches && HTMLScriptElement.supports?.('speculationrules')) {
+    const regles = document.createElement('script');
+    regles.type = 'speculationrules';
+    regles.textContent = JSON.stringify({
+      prerender: [{ where: { selector_matches: '.menu a' }, eagerness: 'moderate' }],
+    });
+    document.head.append(regles);
+  }
+</script>

@@ -5,13 +5,15 @@ import { getImage } from 'astro:assets';
 import policeScript from '../polices/Cancellaresca.otf?url';
 import policeTexte from '../polices/EBGaramond08-Regular.otf?url';
 import { trouverPhoto } from '../outils/fichiers.js';
+import Glissement from './Glissement.astro';
 import Insecte from './Insecte.astro';
 
 // fr, en : { adresse, titre, description } de la page dans chaque langue
 // rubrique : 'projets', 'bijoux' ou 'shop'
 // partage : photo montrée quand on partage le lien
+// glisse : la page monte du bas quand on arrive d'une autre rubrique
 // google : voir src/outils/google.js
-const { fr, en, rubrique, accueil = false, partage = 'galerie/30.jpg', google } = Astro.props;
+const { fr, en, rubrique, accueil = false, glisse = accueil, partage = 'galerie/30.jpg', google } = Astro.props;
 
 const enFrancais = Astro.currentLocale === 'fr';
 const page = enFrancais ? fr : en;
@@ -58,6 +60,7 @@ const Nom = accueil ? 'h1' : 'p';
     <meta property="og:image" content={image} />
     {google && <script is:inline type="application/ld+json" set:html={JSON.stringify(google).replaceAll('<', '\\u003c')} />}
 
+    {glisse && <Glissement accueil={accueil} />}
     <link rel="preload" href={policeScript} as="font" type="font/otf" crossorigin />
     <link rel="preload" href={policeTexte} as="font" type="font/otf" crossorigin />
   </head>
@@ -160,7 +163,6 @@ const Nom = accueil ? 'h1' : 'p';
     justify-content: center;
     width: 100%;
     height: 5vh;
-    view-transition-name: menu;
   }
   .centered {
     top: 50%;

@@ -13,6 +13,7 @@ normaux, et Astro fabrique les pages et réduit les photos.
 | la galerie de bijoux | `src/pages/bijoux.astro` |
 | la page infos | `src/pages/a-propos.astro` |
 | le menu et le haut de page | `src/composants/Page.astro` |
+| l'animation entre les rubriques | `src/composants/Glissement.astro` |
 | les polices et les couleurs générales | `src/composants/global.css` |
 
 Les fichiers de `src/pages/en/` créent les adresses anglaises et ne contiennent rien d'autre.
