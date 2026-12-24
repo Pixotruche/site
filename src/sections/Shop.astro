@@ -93,6 +93,14 @@ const firstSold = pieces.findIndex((piece) => piece.data.sold);
     align-items: center;
     gap: 0.4em;
   }
+  label,
+  .heading,
+  .all {
+    /* Stays readable when photos scroll underneath. */
+    width: fit-content;
+    padding: 0.1em 0.4em;
+    background-color: var(--background);
+  }
   input {
     accent-color: var(--accent);
   }
