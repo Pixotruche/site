@@ -1,7 +1,7 @@
 order: 2
 year: 2020
 address: { fr: un-milliard, en: a-billion }
-title: { fr: "\"Un milliard d'haineux un milliard de groupies\"", en: "\"Un milliard d'haineux un milliard de groupies\"" }
+title: { fr: "\"Un milliard d'haineux\nun milliard de groupies\"", en: "\"Un milliard d'haineux\nun milliard de groupies\"" }
 object: { fr: bougeoir, en: candle holder }
 facts:
   - label: { fr: Partenariat, en: Partnership }

@@ -19,7 +19,7 @@
   }
   .photo.slot-a > img {
     width: 80%;
-    transform: rotate(210deg);
+    rotate: 210deg;
     object-fit: contain;
   }
   .photo.slot-a {
@@ -35,7 +35,7 @@
     right: 15%;
     width: 35%;
     scale: 1.2;
-    transform: rotate(150deg);
+    rotate: 150deg;
     object-fit: contain;
   }
   .photo.slot-c {
@@ -47,7 +47,7 @@
     left: 20%;
     width: 30%;
     scale: 1.6;
-    transform: rotate(-20deg);
+    rotate: -20deg;
     object-fit: contain;
     position: relative;
   }
@@ -60,7 +60,7 @@
     right: 25%;
     width: 35%;
     scale: 1.4;
-    transform: rotate(40deg);
+    rotate: 40deg;
     object-fit: contain;
   }
   .photo.slot-e {
@@ -74,7 +74,7 @@
     width: 35%;
     scale: 1.3;
     object-fit: contain;
-    transform: rotate(-150deg);
+    rotate: -150deg;
     position: relative;
     z-index: 20;
   }

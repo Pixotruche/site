@@ -1,7 +1,7 @@
 order: 3
 year: 2022
 address: { fr: les-contes-et-les-gens-de-premery, en: les-contes-et-les-gens-de-premery }
-title: { fr: les contes et les·gens·de prémery, en: les contes et les·gens·de prémery }
+title: { fr: "les contes et\nles·gens·de prémery", en: "les contes et\nles·gens·de prémery" }
 object: { fr: programme culturel, en: cultural programme }
 facts:
   - label: { fr: Partenariat, en: Partnership }

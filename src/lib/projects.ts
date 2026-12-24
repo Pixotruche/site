@@ -13,7 +13,7 @@ export function projectPath(project: Project, locale: Locale): string {
 
 /** "Avant l'aube – table basse" */
 export function projectName({ data }: Project, locale: Locale): string {
-  return `${data.title[locale]} – ${data.object[locale]}`;
+  return `${data.title[locale].replace('\n', ' ')} – ${data.object[locale]}`;
 }
 
 export function projectPage(project: Project): Record<Locale, PageText> {

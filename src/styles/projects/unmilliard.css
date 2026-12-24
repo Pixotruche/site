@@ -21,7 +21,7 @@
   }
   .photo.slot-a > img {
     width: 70%;
-    transform: rotate(10deg);
+    rotate: 10deg;
     filter: drop-shadow(0px 0px 1vw rgba(0, 0, 0, 0.2));
     object-fit: contain;
   }
@@ -35,7 +35,7 @@
     right: 15%;
     width: 35%;
     scale: 1.2;
-    transform: rotate(-20deg);
+    rotate: -20deg;
     object-fit: contain;
     filter: drop-shadow(0px 0px 1vw rgba(0, 0, 0, 0.2));
   }
@@ -49,7 +49,7 @@
     left: 20%;
     width: 30%;
     scale: 1.6;
-    transform: rotate(-10deg);
+    rotate: -10deg;
     object-fit: contain;
     filter: drop-shadow(0px 0px 1vw rgba(0, 0, 0, 0.2));
     position: relative;
@@ -64,37 +64,23 @@
     right: 15%;
     width: 35%;
     scale: 1.4;
-    transform: rotate(15deg);
+    rotate: 15deg;
     filter: drop-shadow(0px 0px 1vw rgba(0, 0, 0, 0.2));
     object-fit: contain;
   }
   .photo.slot-a > img {
-    transform: rotate(-5deg);
+    rotate: -5deg;
   }
   .photo.slot-b > img {
-    transform: rotate(15deg);
+    rotate: 15deg;
   }
   .photo.slot-c > img {
-    transform: rotate(-13deg);
+    rotate: -13deg;
   }
   .photo.slot-d > img {
-    transform: rotate(4deg);
+    rotate: 4deg;
   }
   @media (max-width: 600px) {
-    .title {
-      text-align: center;
-      font-size: 10.5vw;
-      margin: 0%;
-      margin-bottom: 5%;
-    }
-    .text {
-      font-size: 3.28vw;
-      text-align:justify;
-      margin-left: 0%;
-      margin-right: 0%;
-      margin-top: 0%;
-      margin-bottom: 0%;
-    }
     .photos {
       position: relative;
       top: auto;
