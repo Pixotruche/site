@@ -72,6 +72,9 @@ a:hover {
   font: inherit;
   cursor: pointer;
 }
+.corner-right:hover {
+  color: var(--accent);
+}
 
 .visually-hidden {
   position: absolute;
