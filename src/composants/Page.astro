@@ -37,6 +37,7 @@ const menu = enFrancais
 
 const empochaitHumain = rubrique === 'bijoux' || rubrique === 'shop';
 const Nom = accueil ? 'h1' : 'p';
+const infos = enFrancais ? '/a-propos/' : '/en/about/';
 ---
 
 <!doctype html>
@@ -66,7 +67,15 @@ const Nom = accueil ? 'h1' : 'p';
   </head>
   <body>
     <header class="top">
-      <a class="top-link" href={enFrancais ? '/a-propos/' : '/en/about/'}>{enFrancais ? 'infos' : 'about'}</a>
+      {
+        page.adresse === infos ? (
+          <a class="top-link croix" href={enFrancais ? '/' : '/en/'} aria-label={enFrancais ? 'Fermer' : 'Close'}>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1 19 19M19 1 1 19" /></svg>
+          </a>
+        ) : (
+          <a class="top-link" href={infos}>{enFrancais ? 'infos' : 'about'}</a>
+        )
+      }
       <Nom class="name">
         <a href={enFrancais ? '/' : '/en/'}>
           {
@@ -109,6 +118,18 @@ const Nom = accueil ? 'h1' : 'p';
   </body>
 </html>
 
+<script>
+  // La croix de la page infos ramène à la page d'avant.
+  // Si on est arrivé directement (Google, lien) ou en changeant de langue, elle mène à l'accueil.
+  document.querySelector('.croix')?.addEventListener('click', (event) => {
+    const avant = document.referrer && new URL(document.referrer);
+    if (event.metaKey || event.ctrlKey || !avant || avant.origin !== location.origin) return;
+    if (['/a-propos/', '/en/about/'].includes(avant.pathname)) return;
+    event.preventDefault();
+    history.back();
+  });
+</script>
+
 <style>
   /* Bandeau du haut */
   .top {
@@ -123,11 +144,22 @@ const Nom = accueil ? 'h1' : 'p';
     height: 8vh;
     padding: 0 20px;
   }
+  .croix {
+    margin-left: -10px;
+    padding: 10px;
+  }
+  .croix svg {
+    display: block;
+    width: 0.8em; /* taille de la croix */
+    stroke: currentColor;
+    stroke-width: 2; /* épaisseur du trait */
+  }
   .name {
     position: absolute;
     top: 52%;
     left: 50%;
     transform: translate(-50%, -50%);
+    padding: 0.4em; /* sinon les boucles des majuscules peuvent être coupées */
     font: normal 3.5vh typo1;
     white-space: nowrap;
   }
@@ -146,11 +178,12 @@ const Nom = accueil ? 'h1' : 'p';
     right: 20px;
   }
   @media (max-width: 600px) {
+    /* min : si l'écran est peu haut, le nom rétrécit pour ne pas toucher le bord. */
     .name {
-      font-size: 7vw;
+      font-size: min(7vw, 4.8vh);
     }
     .initial {
-      font-size: 8vw;
+      font-size: min(8vw, 5.5vh);
     }
   }
 
