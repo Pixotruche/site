@@ -26,14 +26,14 @@
 }
 .article .title {
   margin-bottom: 2.4vh;
-  padding-top: 1vh;
+  padding-top: 0.3em; /* sinon le haut des majuscules est coupé */
   font: normal 8vh/0.8 typo3;
 }
 .article .subtitle {
   font: 2.4vh/1.5 typo1;
 }
-.article .fact {
-  margin: 2.4vh 0;
+.article .text .fact {
+  margin: 0.5vh 0;
 }
 .article .label {
   font: 2.8vh/1 typo3;
