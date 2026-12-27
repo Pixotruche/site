@@ -1,0 +1,31 @@
+{
+  // Touche F5 dans VS Code : lance le site sur cet ordinateur et l'ouvre dans le navigateur.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Voir le site",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "(https?://localhost:[0-9]+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      // Sur le téléphone (même wifi), ouvrir l'adresse « Network » affichée dans le terminal.
+      "name": "Voir le site, aussi sur téléphone",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev -- --host",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "(https?://localhost:[0-9]+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}

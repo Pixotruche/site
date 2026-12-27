@@ -117,6 +117,8 @@ npm run dev
 
 Ouvrez <http://localhost:4321> : la page suit vos changements en direct. `Ctrl + C` pour arrêter.
 
+Dans VS Code, ouvrez le dossier du projet et appuyez sur `F5` : le site se lance et s'ouvre tout seul.
+
 Si une fiche contient une erreur (mot inconnu, photo introuvable…), un message indique le fichier et ce qui ne va pas.
 
 ## Mettre en ligne
