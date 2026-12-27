@@ -56,6 +56,11 @@ const faitAvec = piece.faitAvec && ` ${fr ? 'fait avec' : 'made with'} ${piece.f
 </script>
 
 <style>
+  /* Source Sans 3, réduite aux deux flèches ← et → */
+  @font-face {
+    font-family: fleches;
+    src: url(../polices/fleches.ttf);
+  }
   .card {
     display: grid;
     flex-shrink: 0;
@@ -111,7 +116,7 @@ const faitAvec = piece.faitAvec && ` ${fr ? 'fait avec' : 'made with'} ${piece.f
     border: 0;
     background: none;
     color: inherit;
-    font: 3vh sans-serif;
+    font: 3vh fleches, sans-serif;
     cursor: pointer;
   }
   .arrow:hover {
