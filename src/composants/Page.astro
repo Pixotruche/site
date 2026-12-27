@@ -37,7 +37,7 @@ const menu = enFrancais
 
 const empochaitHumain = rubrique === 'bijoux' || rubrique === 'shop';
 const Nom = accueil ? 'h1' : 'p';
-const infos = enFrancais ? '/a-propos/' : '/en/about/';
+const info = enFrancais ? '/a-propos/' : '/en/about/';
 ---
 
 <!doctype html>
@@ -68,12 +68,12 @@ const infos = enFrancais ? '/a-propos/' : '/en/about/';
   <body>
     <header class="top">
       {
-        page.adresse === infos ? (
+        page.adresse === info ? (
           <a class="top-link croix" href={enFrancais ? '/' : '/en/'} aria-label={enFrancais ? 'Fermer' : 'Close'}>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1 19 19M19 1 1 19" /></svg>
           </a>
         ) : (
-          <a class="top-link" href={infos}>{enFrancais ? 'infos' : 'about'}</a>
+          <a class="top-link" href={info}>{enFrancais ? 'info' : 'about'}</a>
         )
       }
       <Nom class="name">
