@@ -119,7 +119,13 @@ Ouvrez <http://localhost:4321> : la page suit vos changements en direct. `Ctrl +
 
 Si une fiche contient une erreur (mot inconnu, photo introuvable…), un message indique le fichier et ce qui ne va pas.
 
-## Avant la première mise en ligne
+## Mettre en ligne
 
-GitHub Pages publie aujourd'hui le contenu de `main` tel quel. Il faut d'abord le régler sur « GitHub Actions »,
-sinon le site en ligne cassera. Le dossier `legacy/` garde l'ancien site.
+Chaque changement envoyé sur `main` est mis en ligne automatiquement, en quelques minutes. L'onglet « Actions »
+de GitHub montre si tout s'est bien passé. En cas d'erreur, la version déjà en ligne reste en place.
+
+Dans les réglages du dépôt, « Settings > Pages » doit indiquer « GitHub Actions » comme source et
+`www.mathieuchampion.com` comme domaine. Une fois que c'est fait, les fichiers `CNAME` et `.nojekyll` à la racine
+ne servent plus (mais gardez `public/CNAME`).
+
+Le dossier `legacy/` garde l'ancien site.
