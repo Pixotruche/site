@@ -1,0 +1,23 @@
+---
+import Boutique from '../../composants/Boutique.astro';
+import Page from '../../composants/Page.astro';
+---
+
+<Page
+  glisse
+  rubrique="shop"
+  fr={{
+    adresse: '/boutique/',
+    titre: 'Boutique de bijoux | Empochait Humain – Mathieu Champion',
+    description:
+      "Bagues, colliers, bracelets, boucles d'oreilles et accessoires de Mathieu Champion, Empochait Humain.",
+  }}
+  en={{
+    adresse: '/en/shop/',
+    titre: 'Jewellery shop | Empochait Humain – Mathieu Champion',
+    description:
+      'Rings, necklaces, bracelets, earrings and accessories by Mathieu Champion, Empochait Humain.',
+  }}
+>
+  <Boutique />
+</Page>

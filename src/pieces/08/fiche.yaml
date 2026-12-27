@@ -1,0 +1,12 @@
+type: bague
+matières:
+  fr: argent 925
+  en: 925 silver
+vendu: oui
+photos:
+  - 08.jpg
+  - 08.mp4
+ordre: 33
+adresse:
+  fr: bague-argent-08
+  en: silver-ring-08

@@ -1,0 +1,62 @@
+---
+// L'insecte :o §§§ ~ qui suit la souris quand on clique dessus.
+---
+
+<div id="insect" aria-hidden="true" hidden>
+  <span>:</span>
+  <span>o</span>
+  <span>§</span>
+  <span>§</span>
+  <span>§</span>
+  <span>~</span>
+</div>
+<button class="corner corner-right" id="insect-toggle" type="button" aria-label={Astro.currentLocale === 'fr' ? "Afficher l'insecte" : 'Show the insect'}>
+  :o §§§ ~
+</button>
+
+<script>
+  const insect = document.getElementById('insect');
+  const toggle = document.getElementById('insect-toggle');
+  const parts = [...insect.children];
+
+  toggle.addEventListener('click', () => {
+    insect.hidden = !insect.hidden;
+    toggle.classList.toggle('released', !insect.hidden);
+  });
+
+  // Chaque morceau suit la souris un peu plus loin que le précédent.
+  document.addEventListener('mousemove', ({ clientX, clientY }) => {
+    if (insect.hidden) return;
+    parts.forEach((part, i) => {
+      const distance = 15 + i * 10;
+      const angle = Math.atan2(clientY - part.offsetTop, clientX - part.offsetLeft);
+      part.style.transform = `translate(-50%, -50%) rotate(${angle}rad)`;
+      part.style.left = `${clientX - Math.cos(angle) * distance}px`;
+      part.style.top = `${clientY - Math.sin(angle) * distance}px`;
+    });
+  });
+</script>
+
+<style>
+  #insect {
+    pointer-events: none;
+  }
+  #insect span {
+    position: fixed;
+    z-index: 100;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    color: var(--accent);
+    transition: transform 0.2s ease;
+  }
+  .released {
+    opacity: 0;
+  }
+  @media (max-width: 600px) {
+    #insect-toggle {
+      display: none;
+    }
+  }
+</style>

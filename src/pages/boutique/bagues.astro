@@ -1,0 +1,23 @@
+---
+import Boutique from '../../composants/Boutique.astro';
+import Page from '../../composants/Page.astro';
+---
+
+<Page
+  glisse
+  rubrique="shop"
+  fr={{
+    adresse: '/boutique/bagues/',
+    titre: 'Bagues en argent | Empochait Humain – Mathieu Champion',
+    description:
+      'Bagues en argent 925 de Mathieu Champion, Empochait Humain, avec ou sans pierres : péridot, grenat, améthyste, spinelle.',
+  }}
+  en={{
+    adresse: '/en/shop/rings/',
+    titre: 'Silver rings | Empochait Humain – Mathieu Champion',
+    description:
+      '925 silver rings by Mathieu Champion, Empochait Humain, with or without stones: peridot, garnet, amethyst, spinel.',
+  }}
+>
+  <Boutique rayon="bagues" />
+</Page>

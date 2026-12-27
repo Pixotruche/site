@@ -1,0 +1,15 @@
+type: boucle d'oreille
+matières:
+  fr: argent 925
+  en: 925 silver
+prix:
+  pièce: 80
+  paire: 150
+photos:
+  - 40.jpg
+  - 40.mp4
+  - 40-1.mp4
+ordre: 10
+adresse:
+  fr: boucle-oreille-argent-40
+  en: silver-earring-40

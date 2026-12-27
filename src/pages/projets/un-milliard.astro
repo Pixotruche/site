@@ -1,0 +1,180 @@
+---
+import Photo from '../../composants/Photo.astro';
+import Projet from '../../composants/Projet.astro';
+---
+
+<Projet
+  fr={{
+    adresse: '/projets/un-milliard/',
+    titre: `"Un milliard d'haineux un milliard de groupies" – bougeoir | Mathieu Champion`,
+    description:
+      `"Un milliard d'haineux un milliard de groupies" – bougeoir, un projet de Mathieu Champion (2020). Partenariat : Fonderie La Plaine. Bougeoir : bronze.`,
+  }}
+  en={{
+    adresse: '/en/projects/a-billion/',
+    titre: `"Un milliard d'haineux un milliard de groupies" – candle holder | Mathieu Champion`,
+    description:
+      `"Un milliard d'haineux un milliard de groupies" – candle holder, a project by Mathieu Champion (2020). Partnership: Fonderie La Plaine. Candle holder: bronze.`,
+  }}
+  partage="projets/unmilliard/1.jpg"
+>
+  <!-- TEXTES -->
+  <div slot="fr">
+    <h1 class="title">"Un milliard d'haineux <br />
+      un milliard de groupies"<span class="visually-hidden"> – bougeoir</span></h1>
+    <p class="fact"><span class="label">Partenariat</span> : Fonderie La Plaine</p>
+    <p class="fact"><span class="label">Bougeoir</span> : bronze</p>
+    <p>
+      Jul est le plus gros vendeur de rap en France.<br/>      
+      Jul fait le signe de Jul.<br/>  
+      Un bougeoir en bronze fait le signe de Jul.<br/>  
+      Jul dit "Un milliard d'haineux, un milliard de groupies", le même milliard ?<br/>  
+    </p>
+    <Photo src="projets/unmilliard/signe.png" class="symbol" sizes="20px" />
+  </div>
+
+  <div slot="en">
+    <h1 class="title">"Un milliard d'haineux <br />
+      un milliard de groupies"<span class="visually-hidden"> – candle holder</span></h1>
+    <p class="fact"><span class="label">Partnership</span>: Fonderie La Plaine</p>
+    <p class="fact"><span class="label">Candle holder</span>: bronze</p>
+    <p>
+      Jul is the best-selling rapper in France.<br/>  
+      Jul makes the "Jul sign."<br/>  
+      A bronze candle holder makes the "Jul sign."<br/>  
+      Jul says, "A billion haters, a billion groupies". Could it be the same billion?<br/>  
+    </p>
+    <Photo src="projets/unmilliard/signe.png" class="symbol" sizes="20px" />
+  </div>
+
+  <!-- PHOTOS : la lettre après « photo » est sa place, réglée dans le style plus bas. -->
+  <figure class="photo a"><Photo src="projets/unmilliard/1.jpg" fr="Bougeoir en bronze en forme de mains" en="Bronze candle holder shaped like hands" visible /></figure>
+  <figure class="photo b"><Photo src="projets/unmilliard/4.jpg" fr="Le bougeoir en bronze dans le sable" en="The bronze candle holder in sand" /></figure>
+  <figure class="photo c"><Photo src="projets/unmilliard/2.jpg" fr="Les mains en bronze faisant le signe de Jul" en="The bronze hands making the Jul sign" /></figure>
+  <figure class="photo d"><Photo src="projets/unmilliard/3.jpg" fr="Détail du texte gravé dans le bronze" en="Detail of the text engraved in the bronze" /></figure>
+</Projet>
+
+<style is:global>
+  .photos {
+    position: relative;
+    margin-top: 15vh;
+    margin-bottom: 20vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex-grow: 1;
+    justify-content: center;
+  }
+  .photo {
+    position: relative;
+    left: 50%;
+    transform: translate(-50%);
+    display: flex;
+    justify-content: center;
+  }
+  .photo.a {
+    grid-column: span 2 / span 1;
+    z-index: 4;
+  }
+  .photo.a > img {
+    width: 70%;
+    rotate: 10deg;
+    filter: drop-shadow(0px 0px 1vw rgba(0, 0, 0, 0.2));
+    object-fit: contain;
+  }
+  .photo.b {
+    grid-column: span 2 / span 1;
+    z-index: 3;
+  }
+  .photo.b > img {
+    position: relative;
+    top: 7%;
+    right: 15%;
+    width: 35%;
+    scale: 1.2;
+    rotate: -20deg;
+    object-fit: contain;
+    filter: drop-shadow(0px 0px 1vw rgba(0, 0, 0, 0.2));
+  }
+  .photo.c {
+    grid-column: span 2 / span 1;
+    z-index: 2;
+  }
+  .photo.c > img {
+    position: relative;
+    top: 7%;
+    left: 20%;
+    width: 30%;
+    scale: 1.6;
+    rotate: -10deg;
+    object-fit: contain;
+    filter: drop-shadow(0px 0px 1vw rgba(0, 0, 0, 0.2));
+    position: relative;
+  }
+  .photo.d {
+    grid-column: span 2 / span 1;
+    z-index: 1;
+  }
+  .photo.d > img {
+    position: relative;
+    top: 0%;
+    right: 15%;
+    width: 35%;
+    scale: 1.4;
+    rotate: 15deg;
+    filter: drop-shadow(0px 0px 1vw rgba(0, 0, 0, 0.2));
+    object-fit: contain;
+  }
+  .photo.a > img {
+    rotate: -5deg;
+  }
+  .photo.b > img {
+    rotate: 15deg;
+  }
+  .photo.c > img {
+    rotate: -13deg;
+  }
+  .photo.d > img {
+    rotate: 4deg;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      position: relative;
+      top: auto;
+      margin-top: 10vh;
+      width: 90vw;
+      right: auto;
+    }
+    .photo {
+      position: relative;
+      left: 50%;
+      transform: translate(-50%);
+      width: 100%;
+      display: flex;
+      top: -14%;
+    }
+    .photo.a > img,
+    .photo.b > img,
+    .photo.c > img,
+    .photo.d > img {
+      top: 0%;
+      right: auto;
+      left: auto;
+      width: 80%;
+      scale: 1;
+      filter: drop-shadow(0px 0px 8px rgba(0, 0, 0, 0.3));
+      object-fit: contain;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1000px) {
+    .photos {
+      margin-top: 10vh;
+      width: 90vh;
+    }
+    .photo {
+      display: flex;
+    }
+  }
+  .photos {
+    padding-bottom: 3vw;
+  }
+</style>

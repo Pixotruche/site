@@ -1,0 +1,72 @@
+---
+// Une vidéo de pièce. Elle se pose sur son image fixe et ne se charge qu'une fois à l'écran.
+// Sans image fixe, le navigateur montre lui-même le début de la vidéo.
+// Un rond tourne tant que la vidéo charge, pour qu'on ne la prenne pas pour une photo.
+const { src, poster } = Astro.props;
+---
+
+<video
+  class="piece-video"
+  src={poster ? src : `${src}#t=0.001`}
+  muted
+  loop
+  playsinline
+  preload={poster ? 'none' : 'metadata'}
+  aria-hidden="true"></video>
+<span class="rond" aria-hidden="true"></span>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          // play() échoue si la vidéo est remise en pause avant d'avoir démarré, ou si le téléphone
+          // refuse de la lancer (économie d'énergie) : on garde l'image fixe, sans le rond.
+          if (isIntersecting) target.play().catch(() => target.classList.remove('charge'));
+          else target.pause();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    for (const video of document.querySelectorAll('.piece-video')) {
+      observer.observe(video);
+      const rond = (visible) => () => video.classList.toggle('charge', visible);
+      video.addEventListener('waiting', rond(true)); // la vidéo attend la suite du fichier
+      for (const fini of ['playing', 'pause', 'error']) video.addEventListener(fini, rond(false));
+    }
+  }
+</script>
+
+<style>
+  .piece-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Dans le coin : au milieu, il se confondrait avec le bijou. */
+  .rond {
+    display: none;
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    animation: tourner 1s linear infinite;
+  }
+  .charge + .rond {
+    display: block;
+  }
+  @keyframes tourner {
+    to {
+      rotate: 360deg;
+    }
+  }
+</style>

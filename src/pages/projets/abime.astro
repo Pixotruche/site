@@ -1,0 +1,156 @@
+---
+import Photo from '../../composants/Photo.astro';
+import Projet from '../../composants/Projet.astro';
+---
+
+<Projet
+  fr={{
+    adresse: '/projets/abime/',
+    titre: 'Abîme – édition photo | Mathieu Champion',
+    description:
+      'Abîme – édition photo, un projet de Mathieu Champion (2019). Edition : papier recyclé - A4 US.',
+  }}
+  en={{
+    adresse: '/en/projects/abime/',
+    titre: 'Abîme – photo edition | Mathieu Champion',
+    description:
+      'Abîme – photo edition, a project by Mathieu Champion (2019). Edition: recycled paper - US A4.',
+  }}
+  partage="projets/abime/abime24.png"
+>
+  <!-- TEXTES -->
+  <div slot="fr">
+    <h1 class="title">Abîme<span class="visually-hidden"> – édition photo</span></h1>
+    <p class="fact"><span class="label">Edition</span> : papier recyclé - A4 US</p>
+    <p>
+      "Abîme" est une édition de photo présentant un protocole que j'ai mis en place pour réaliser et retravailler des photogrammes.
+    </p>
+    <p>
+      Il utilise l'écran du smartphone, outil de photographie moderne, pour réaliser des photogrammes, première technique de photographie.
+    </p>
+  </div>
+
+  <div slot="en">
+    <h1 class="title">Abîme<span class="visually-hidden"> – photo edition</span></h1>
+    <p class="fact"><span class="label">Edition</span>: recycled paper - US A4</p>
+    <p>
+      "Abîme" is a photo edition presenting a protocol I developed to create and rework photograms.
+    </p>
+    <p>
+      It uses the smartphone screen, a modern photography tool, to create photograms, the first technique of photography.
+    </p>
+  </div>
+
+  <!-- PHOTOS : la lettre après « photo » est sa place, réglée dans le style plus bas. -->
+  <!-- Le livre glisse hors de son coffret quand on descend dans la page. -->
+  <div class="cover">
+    <div class="cover-stack">
+      <Photo src="projets/abime/coffret2.png" class="couv1" fr="Dos du coffret orange" en="Back of the orange slipcase" visible />
+      <Photo src="projets/abime/couv.png" class="livre" fr="Couverture d'Abîme, un smartphone à l'écran brisé" en="Cover of Abîme, a smartphone with a shattered screen" visible />
+      <Photo src="projets/abime/coffret1.png" class="couv2" fr="Devant du coffret orange" en="Front of the orange slipcase" visible />
+    </div>
+  </div>
+  <figure class="photo a"><Photo src="projets/abime/abime24.png" fr="Page de titre d'Abîme" en="Title page of Abîme" /></figure>
+  <figure class="photo b"><Photo src="projets/abime/abime2.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo c"><Photo src="projets/abime/abime8.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo d"><Photo src="projets/abime/abime14.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo e"><Photo src="projets/abime/abime15.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo f"><Photo src="projets/abime/abime13.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo g"><Photo src="projets/abime/abime9.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo h"><Photo src="projets/abime/abime16.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo i"><Photo src="projets/abime/abime17.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo j"><Photo src="projets/abime/abime18.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo k"><Photo src="projets/abime/abime22.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo l"><Photo src="projets/abime/abime23.png" fr="Double page de photogrammes" en="Spread of photograms" /></figure>
+  <figure class="photo m"><Photo src="projets/abime/abime25.png" fr="Dernière page et reliure cousue" en="Last page and stitched binding" /></figure>
+</Projet>
+
+<style is:global>
+  /* Couleurs de la page */
+  :root {
+    --background: rgb(0, 0, 0);
+    --text: rgb(218, 218, 218);
+    --accent: rgb(255, 55, 0);
+  }
+
+  .article {
+    overflow-x: visible;
+    overflow-y: visible;
+  }
+  .photos {
+    position: relative;
+    margin-top: 17vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 0.11%;
+    width: 80%;
+    flex-grow: none;
+  }
+  .photo {
+    position: relative;
+    margin: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3/2;
+  }
+  .cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-column: span 2;
+    grid-row: span 5;
+    aspect-ratio: 3/5.1;
+    margin-bottom: -2%;
+    position: relative;
+  }
+  .cover-stack {
+    position: absolute;
+    height: 142%;
+    width: 92%;
+    bottom: 2.6%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-stack img {
+    position: absolute;
+    width: 90%;
+  }
+  .cover-stack .livre {
+    position: sticky;
+    top: 25.4%;
+    width: 90%;
+  }
+  .photo > img {
+    width: 93%;
+  }
+  .photo.c > img,
+  .photo.f > img,
+  .photo.k > img {
+    width: 87%;
+  }
+  .photo.c,
+  .photo.f,
+  .photo.k {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .photo.m > img {
+    position: relative;
+    transform: translate(-25%,0%);
+    left: 50%;
+    width: 92%;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      margin-top: 0px;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1000px) {
+    .photos {
+      margin-top: 0vh;
+      width: 60vh;
+    }
+  }
+</style>

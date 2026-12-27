@@ -1,0 +1,251 @@
+---
+import AvantLaube from '../../composants/AvantLaube.astro';
+import Photo from '../../composants/Photo.astro';
+import Projet from '../../composants/Projet.astro';
+---
+
+<Projet
+  fr={{
+    adresse: '/projets/meuble-a-tiroirs/',
+    titre: "Avant l'aube – meuble à tiroirs | Mathieu Champion",
+    description:
+      "Avant l'aube – meuble à tiroirs, un projet de Mathieu Champion (2024). Meuble à tiroirs : chêne marqueté, argent 925, nacre.",
+  }}
+  en={{
+    adresse: '/en/projects/drawer-unit/',
+    titre: "Avant l'aube – drawer unit | Mathieu Champion",
+    description:
+      "Avant l'aube – drawer unit, a project by Mathieu Champion (2024). Drawer unit: inlaid oak, 925 silver, mother-of-pearl.",
+  }}
+  partage="projets/meuble/3.png"
+>
+  <!-- TEXTES -->
+  <div slot="fr">
+    <h1 class="title">Avant l'aube<span class="visually-hidden"> – meuble à tiroirs</span></h1>
+    <AvantLaube />
+    <p class="fact"><span class="label">Meuble à tiroirs</span> : chêne marqueté, argent 925, nacre</p>
+    <p>
+      Tirez sur les boutons en argent pour voir apparaître leur histoire.
+    </p>
+    <p>
+      Chaque tiroir de ce meuble illustre les outils, les étapes et détails de fabrication de leur poignée. Ils racontent la proportion d'argent et de cuivre à mélanger, la fonte en lingot, le laminage, les soudures, le sertissage de la nacre...
+    </p>
+  </div>
+
+  <div slot="en">
+    <h1 class="title">Avant l'aube<span class="visually-hidden"> – drawer unit</span></h1>
+    <AvantLaube />
+    <p class="fact"><span class="label">Drawer unit</span>: inlaid oak, 925 silver, mother-of-pearl</p>
+    <p>
+      Pull the silver knobs to reveal their story.
+    </p>
+    <p>
+      Each drawer of this piece illustrates the tools, stages, and details of how their handles are made. They tell the proportion of silver and copper to mix, the casting into ingots, rolling, welding, and the setting of the mother-of-pearl...
+    </p>
+  </div>
+
+  <!-- PHOTOS : la lettre après « photo » est sa place, réglée dans le style plus bas. -->
+  <figure class="photo abis"><Photo src="projets/meuble/1.jpg" fr="Meuble à tiroirs en chêne" en="Oak drawer unit" visible /></figure>
+  <figure class="photo a"><Photo src="projets/meuble/3.png" fr="Tiroir marqueté montrant un creuset" en="Inlaid drawer showing a crucible" /></figure>
+  <figure class="photo b"><Photo src="projets/meuble/9.png" fr="Tiroir marqueté à six compartiments" en="Inlaid drawer with six compartments" /></figure>
+  <figure class="photo c"><Photo src="projets/meuble/5.png" fr="Tiroir marqueté montrant la fonte au chalumeau" en="Inlaid drawer showing casting with a torch" /></figure>
+  <figure class="photo d"><Photo src="projets/meuble/6.png" fr="Tiroir marqueté montrant un laminoir" en="Inlaid drawer showing a rolling mill" /></figure>
+  <figure class="photo e"><Photo src="projets/meuble/2.png" fr="Tiroir marqueté montrant une scie bocfil" en="Inlaid drawer showing a jeweller's saw" /></figure>
+  <figure class="photo f"><Photo src="projets/meuble/4.png" fr="Tiroir marqueté montrant des mains au travail" en="Inlaid drawer showing hands at work" /></figure>
+  <figure class="photo g"><Photo src="projets/meuble/7.png" fr="Tiroir marqueté montrant deux mains et leurs outils" en="Inlaid drawer showing two hands and their tools" /></figure>
+  <figure class="photo h"><Photo src="projets/meuble/8.png" fr="Tiroir marqueté montrant le sertissage" en="Inlaid drawer showing the setting" /></figure>
+  <figure class="photo abis2"><Photo src="projets/meuble/20.jpg" fr="Le meuble et tous ses tiroirs sortis" en="The unit with all its drawers taken out" /></figure>
+  <figure class="photo nob1"><Photo src="projets/meuble/22.png" fr="Bouton en argent et nacre" en="Silver and mother-of-pearl knob" /></figure>
+  <figure class="photo nob2"><Photo src="projets/meuble/21.png" fr="Bouton en argent et nacre" en="Silver and mother-of-pearl knob" /></figure>
+  <figure class="photo nob3"><Photo src="projets/meuble/20.png" fr="Bouton en argent et nacre" en="Silver and mother-of-pearl knob" /></figure>
+  <figure class="photo nob4"><Photo src="projets/meuble/23.png" fr="Bouton en argent et nacre" en="Silver and mother-of-pearl knob" /></figure>
+</Projet>
+
+<style is:global>
+  /* Couleurs de la page */
+  :root {
+    --background: rgb(218, 218, 218);
+    --text: rgb(0, 0, 0);
+    --accent: rgb(44, 40, 255);
+  }
+
+  .photos {
+    position: relative;
+    margin-top: 14vh;
+    margin-left: 10%;
+    margin-right: 10%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex-grow: 1;
+  }
+  .photo {
+    position: relative;
+    left: 50%;
+    transform: translate(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10%;
+  }
+  .photo.abis {
+    grid-column: span 2 / span 2;
+    transform: translate(-43%);
+  }
+  .photo.abis > img {
+    width: 76%;
+  }
+  .photo.abis2 {
+    grid-column: span 2 / span 2;
+  }
+  .photo.abis2 > img {
+    width: 90%;
+  }
+  .photo.a {
+    grid-column: span 1 / span 1;
+    transform: translate(-45%);
+  }
+  .photo.a > img {
+    width: 80%;
+    filter: drop-shadow(0px 0px 0vw rgba(0, 0, 0, 0.3));
+  }
+  .photo.b {
+    grid-column: span 1 / span 1;
+    transform: translate(-55%);
+  }
+  .photo.b > img {
+    width: 80%;
+    filter: drop-shadow(0px 0px 0vw rgba(0, 0, 0, 0.3));
+  }
+  .photo.c {
+    grid-column: span 2 / span 1;
+  }
+  .photo.c > img {
+    width: 70%;
+    filter: drop-shadow(0px 0px 0vw rgba(0, 0, 0, 0.3));
+  }
+  .photo.d {
+    grid-column: span 1 / span 1;
+    transform: translate(-45%);
+  }
+  .photo.d > img {
+    width: 80%;
+    filter: drop-shadow(0px 0px 0vw rgba(0, 0, 0, 0.3));
+  }
+  .photo.e {
+    grid-column: span 1 / span 1;
+    transform: translate(-55%);
+  }
+  .photo.e > img {
+    width: 80%;
+    filter: drop-shadow(0px 0px 0vw rgba(0, 0, 0, 0.3));
+  }
+  .photo.f {
+    grid-column: span 2 / span 1;
+  }
+  .photo.f > img {
+    width: 70%;
+    filter: drop-shadow(0px 0px 0vw rgba(0, 0, 0, 0.3));
+  }
+  .photo.g {
+    grid-column: span 1 / span 1;
+    transform: translate(-45%);
+    margin-bottom: 30%;
+  }
+  .photo.g > img {
+    width: 80%;
+    filter: drop-shadow(0px 0px 0vw rgba(0, 0, 0, 0.3));
+  }
+  .photo.h {
+    grid-column: span 1 / span 1;
+    transform: translate(-55%);
+    margin-bottom: 30%;
+  }
+  .photo.h > img {
+    width: 80%;
+    filter: drop-shadow(0px 0px 0vw rgba(0, 0, 0, 0.3));
+  }
+  .photo.nob1 {
+    width: 35%;
+    position: absolute;
+    grid-column: 2/3;
+    grid-row: 3/4;
+    z-index: 90;
+    left: 50%;
+    transform: rotate(10deg);
+  }
+  .photo.nob1 > img {
+    width: 100%;
+    filter: drop-shadow(0px 0px 0.3vw rgba(0, 0, 0, 0.1));
+  }
+  .photo.nob2 {
+    width: 28%;
+    position: absolute;
+    grid-column: 1/2;
+    grid-row: 5/6;
+    z-index: 90;
+    top: 25%;
+    left: 10%;
+    transform: rotate(-10deg);
+  }
+  .photo.nob2 > img {
+    width: 100%;
+    filter: drop-shadow(0px 0px 0.3vw rgba(0, 0, 0, 0.15));
+  }
+  .photo.nob3 {
+    width: 30%;
+    position: absolute;
+    grid-column: 1/2;
+    grid-row: 1/2;
+    z-index: 90;
+    left: 20%;
+    top: 20%;
+    transform: rotate(-5deg);
+  }
+  .photo.nob3 > img {
+    width: 100%;
+    filter: drop-shadow(0px 0px 0.3vw rgba(0, 0, 0, 0.15));
+  }
+  .photo.nob4 {
+    width: 30%;
+    position: absolute;
+    grid-column: 2/3;
+    grid-row: 6/7;
+    z-index: 90;
+    top: 120%;
+    left: auto;
+    right: 20%;
+    transform: none;
+  }
+  .photo.nob4 > img {
+    width: 100%;
+    filter: drop-shadow(0px 0px 0.3vw rgba(0, 0, 0, 0.15));
+  }
+  @media (max-width: 600px) {
+    .photos {
+      top: auto;
+      margin-top: 0vh;
+      width: 120vw;
+      right: auto;
+      margin-left: 3%;
+      margin-right: 3%;
+    }
+    .photo.abis {
+      width: 90%;
+    }
+    .photo.abis > img {
+      width: 100%;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1000px) {
+    .photos {
+      margin-top: 5vh;
+      width: 90vh;
+    }
+  }
+  @media (max-width: 600px) {
+    .photos {
+      padding-bottom: 20vw;
+    }
+  }
+</style>

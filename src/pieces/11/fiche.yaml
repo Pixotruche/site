@@ -1,0 +1,13 @@
+type: bague
+matières:
+  fr: argent 925, grenat
+  en: 925 silver, garnet
+taille: 50
+prix: 125
+photos:
+  - 11-1.jpg
+  - 11.mp4
+ordre: 8
+adresse:
+  fr: bague-argent-grenat-11
+  en: silver-garnet-ring-11

@@ -1,0 +1,12 @@
+type: bague
+matières:
+  fr: argent 925
+  en: 925 silver
+vendu: oui
+photos:
+  - 12.jpg
+  - 12.mp4
+ordre: 25
+adresse:
+  fr: bague-argent-12
+  en: silver-ring-12

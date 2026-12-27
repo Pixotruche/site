@@ -1,0 +1,24 @@
+---
+// « pour commander… », affiché dans la boutique et sur chaque pièce.
+const fr = Astro.currentLocale === 'fr';
+const contact = 'https://ig.me/m/empochait_humain';
+---
+
+<p class="order-note">
+  {fr ? 'pour commander ou pour toute autre question, contactez' : 'to order or for any other questions please contact'}
+  <a href={contact}>@empochait_humain</a><br />
+  {fr ? 'vous ne trouvez pas votre taille ?' : "can't find your size?"}
+  <a href={contact}>{fr ? 'contactez-moi' : 'contact me'}</a>
+  {fr ? 'nous pourrions trouver une solution :-)' : 'we might find a solution :-)'}
+</p>
+
+<style>
+  .order-note {
+    line-height: 1.2;
+    text-align: center;
+    font-family: typo1;
+  }
+  a {
+    text-decoration: underline;
+  }
+</style>

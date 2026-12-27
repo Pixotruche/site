@@ -1,0 +1,23 @@
+---
+import Boutique from '../../composants/Boutique.astro';
+import Page from '../../composants/Page.astro';
+---
+
+<Page
+  glisse
+  rubrique="shop"
+  fr={{
+    adresse: '/boutique/colliers/',
+    titre: 'Colliers et pendentifs en argent | Empochait Humain – Mathieu Champion',
+    description:
+      'Colliers et pendentifs en argent 925 de Mathieu Champion, Empochait Humain, avec ou sans bronze et pierres.',
+  }}
+  en={{
+    adresse: '/en/shop/necklaces/',
+    titre: 'Silver necklaces and pendants | Empochait Humain – Mathieu Champion',
+    description:
+      '925 silver necklaces and pendants by Mathieu Champion, Empochait Humain, with or without bronze and stones.',
+  }}
+>
+  <Boutique rayon="colliers" />
+</Page>

@@ -1,0 +1,95 @@
+---
+// L'animation entre l'accueil, projets, bijoux et shop : la nouvelle rubrique monte
+// du bas de l'écran pendant que l'ancienne descend, et le menu reste devant.
+// La rubrique qui arrive passe devant, sans fond : on voit l'ancienne à travers.
+// Si un navigateur ne sait pas le faire, la page change simplement d'un coup.
+const { rubrique = 'none' } = Astro.props;
+---
+
+<style is:inline>
+  /* Personne ne glisse si l'ordinateur est réglé sur « réduire les animations ». */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  /* Ces éléments restent en place pendant que la page glisse. */
+  header.top { view-transition-name: haut; }
+  nav.menu { view-transition-name: menu; }
+  .corner-left { view-transition-name: langue; }
+  .corner-right { view-transition-name: insecte; }
+
+  /* Le haut de page et les coins passent devant tout le reste. */
+  ::view-transition-group(haut),
+  ::view-transition-group(menu),
+  ::view-transition-group(langue),
+  ::view-transition-group(insecte) { z-index: 2; }
+
+  ::view-transition-group(menu) { animation-duration: 0.5s; }
+  ::view-transition-old(projets),
+  ::view-transition-old(bijoux),
+  ::view-transition-old(shop) { animation: 0.7s ease both descendre; mix-blend-mode: normal; }
+  ::view-transition-new(projets),
+  ::view-transition-new(bijoux),
+  ::view-transition-new(shop) { animation: 0.7s ease both monter; mix-blend-mode: normal; }
+
+  /* Seul le contenu glisse : la page et son fond gris restent immobiles derrière. */
+  :root { view-transition-name: none; }
+
+  @keyframes monter {
+    from { transform: translateY(100vh); }
+  }
+  @keyframes descendre {
+    to { transform: translateY(100vh); }
+  }
+</style>
+
+{/* Le contenu de cette page porte le nom de sa rubrique, et passe devant quand il arrive.
+    L'accueil est vide : rien à faire glisser. */}
+<style
+  is:inline
+  set:html={`main { view-transition-name: ${rubrique}; } ::view-transition-group(${rubrique}) { z-index: 1; }`}
+/>
+
+<script is:inline>
+  // Si on a défilé vers le bas (sur téléphone), seule la partie visible à l'écran doit glisser :
+  // on la fige pendant l'animation, puis on remet la page normale.
+  const figer = () => {
+    const main = document.querySelector('main');
+    const hauteur = scrollY;
+    if (!main || !hauteur) return;
+    document.body.style.height = `${document.body.offsetHeight}px`;
+    main.style.cssText = 'position: fixed; inset: 0; overflow: hidden';
+    main.scrollTop = hauteur;
+  };
+  const liberer = () => {
+    document.body.style.height = '';
+    document.querySelector('main')?.removeAttribute('style');
+  };
+
+  addEventListener('pageswap', (event) => {
+    if (!event.viewTransition) return;
+    // Changer de langue ne fait pas glisser la page.
+    const suivante = event.activation?.entry?.url;
+    if (suivante && suivante.includes('/en/') !== location.href.includes('/en/')) event.viewTransition.skipTransition();
+    else figer();
+  });
+  addEventListener('pagereveal', (event) => {
+    liberer();
+    if (!event.viewTransition) return;
+    figer();
+    event.viewTransition.finished.finally(liberer);
+  });
+
+  // Quand la souris arrive sur le menu, la rubrique se charge déjà, pour ne pas glisser à vide.
+  // Pas sur téléphone : cela userait des données pour rien.
+  if (matchMedia('(hover: hover)').matches && HTMLScriptElement.supports?.('speculationrules')) {
+    const regles = document.createElement('script');
+    regles.type = 'speculationrules';
+    regles.textContent = JSON.stringify({
+      prerender: [{ where: { selector_matches: '.menu a' }, eagerness: 'moderate' }],
+    });
+    document.head.append(regles);
+  }
+</script>

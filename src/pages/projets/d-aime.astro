@@ -1,0 +1,141 @@
+---
+import Photo from '../../composants/Photo.astro';
+import Projet from '../../composants/Projet.astro';
+---
+
+<Projet
+  fr={{
+    adresse: '/projets/d-aime/',
+    titre: "D_aime – livret d'accueil | Mathieu Champion",
+    description:
+      "D_aime – livret d'accueil, un projet de Mathieu Champion (2020). Partenariat : Cnous - Crous de Cachan. Livret d'accueil : papier recyclé, A5 US.",
+  }}
+  en={{
+    adresse: '/en/projects/d-aime/',
+    titre: 'D_aime – welcome booklet | Mathieu Champion',
+    description:
+      'D_aime – welcome booklet, a project by Mathieu Champion (2020). Partnership: Cnous - Crous de Cachan. Welcome Booklet: recycled paper, US A5.',
+  }}
+  partage="projets/daime/1.jpg"
+>
+  <!-- TEXTES -->
+  <div slot="fr">
+    <h1 class="title">D_aime<span class="visually-hidden"> – livret d'accueil</span></h1>
+    <p class="fact"><span class="label">Partenariat</span> : Cnous - Crous de Cachan</p>
+    <p class="fact"><span class="label">Livret d'accueil</span> : papier recyclé, A5 US</p>
+    <p>
+      Les étudiants du Crous de Cachan sont infantilisés. Un tout petit lit, des meubles arrondis, l'interdiction d'inviter quelqu'un à dormir ou de prendre des initiatives, d'afficher... Difficile de les imaginer faire l'amour. Et pourtant...
+    </p>
+    <p>
+      D_aime est un recueil de témoignages illustré regroupant des histoires de sexe en résidence universitaire. C'est une proposition de livret d'accueil, contrastant avec les habitudes formelles du Crous, envisageant une résidence à l'écoute, consciente et respectueuse de la vie de ses résidents.
+    </p>
+  </div>
+
+  <div slot="en">
+    <h1 class="title">D_aime<span class="visually-hidden"> – welcome booklet</span></h1>
+    <p class="fact"><span class="label">Partnership</span>: Cnous - Crous de Cachan</p>
+    <p class="fact"><span class="label">Welcome Booklet</span>: recycled paper, US A5</p>
+    <p>
+      The students of the Crous de Cachan are infantilized. A tiny bed, rounded furniture, the prohibition of inviting someone to stay over, taking initiatives, or even putting up posters... It's hard to imagine them making love. And yet...
+    </p>
+    <p>
+      D_aime is an illustrated collection of testimonials, gathering stories of sex in university residences. It is a proposed welcome booklet, contrasting with the formal habits of the Crous, envisioning a residence that is attentive, aware, and respectful of its residents' lives.
+    </p>
+  </div>
+
+  <!-- PHOTOS : la lettre après « photo » est sa place, réglée dans le style plus bas. -->
+  <figure class="photo b"><Photo src="projets/daime/2.jpg" fr="Couverture du livret D_aime" en="Cover of the D_aime booklet" visible /></figure>
+  <figure class="photo c"><Photo src="projets/daime/3.jpg" fr="Double page : dessin et témoignage" en="Spread: drawing and testimonial" /></figure>
+  <figure class="photo d"><Photo src="projets/daime/5.jpg" fr="Double page : dessin et témoignage" en="Spread: drawing and testimonial" /></figure>
+  <figure class="photo e"><Photo src="projets/daime/4.jpg" fr="Double page : dessin et témoignage" en="Spread: drawing and testimonial" /></figure>
+  <figure class="photo f"><Photo src="projets/daime/6.jpg" fr="Double page : dessin et témoignage" en="Spread: drawing and testimonial" /></figure>
+  <figure class="photo g"><Photo src="projets/daime/8.jpg" fr="Double page : dessin et témoignage" en="Spread: drawing and testimonial" /></figure>
+  <figure class="photo h"><Photo src="projets/daime/7.jpg" fr="Double page : dessin et témoignage" en="Spread: drawing and testimonial" /></figure>
+  <figure class="photo i"><Photo src="projets/daime/9.jpg" fr="Double page de dessins" en="Spread of drawings" /></figure>
+  <figure class="photo j"><Photo src="projets/daime/10.jpg" fr="Double page : dessin et témoignage" en="Spread: drawing and testimonial" /></figure>
+  <figure class="photo k"><Photo src="projets/daime/11.jpg" fr="Double page : dessin et témoignage" en="Spread: drawing and testimonial" /></figure>
+  <figure class="photo l"><Photo src="projets/daime/12.jpg" fr="Double page de dessins" en="Spread of drawings" /></figure>
+  <figure class="photo a"><Photo src="projets/daime/1.jpg" fr="Le livret D_aime ouvert et posé à l'envers" en="The D_aime booklet open and face down" /></figure>
+</Projet>
+
+<style is:global>
+  /* Couleurs de la page */
+  :root {
+    --background: rgb(0, 0, 0);
+    --text: rgb(218, 218, 218);
+    --accent: rgb(76, 73, 253);
+  }
+
+  .photos {
+    position: relative;
+    margin-top: 17vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 80%;
+    flex-grow: none;
+  }
+  .photo {
+    position: relative;
+    margin: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo.a {
+    margin-top: 5vw;
+    grid-column: span 2;
+    grid-row: span 2;
+    margin-bottom: 4vw;
+  }
+  .photo.a > img {
+    width: 80%;
+  }
+  .photo.b {
+    grid-column: span 2;
+    grid-row: span 2;
+    margin-bottom: 4vw;
+  }
+  .photo.b > img {
+    width: 70%;
+  }
+  .photo > img {
+    width: 93%;
+    margin-bottom: 5vw;
+  }
+  .photo.c > img,
+  .photo.f > img,
+  .photo.i > img,
+  .photo.l > img {
+    width: 87%;
+  }
+  .photo.c,
+  .photo.f,
+  .photo.i,
+  .photo.l {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      margin-top: 0px;
+      width: 100%;
+    }
+    .photo.a {
+      margin-bottom: 10vw;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1000px) {
+    .photos {
+      margin-top: 0vh;
+      width: 60vh;
+    }
+  }
+  .photos {
+    padding-bottom: 4vw;
+  }
+  @media (max-width: 600px) {
+    .photos {
+      padding-bottom: 30vw;
+    }
+  }
+</style>
