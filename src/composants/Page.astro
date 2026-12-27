@@ -60,7 +60,7 @@ const Nom = accueil ? 'h1' : 'p';
     <meta property="og:image" content={image} />
     {google && <script is:inline type="application/ld+json" set:html={JSON.stringify(google).replaceAll('<', '\\u003c')} />}
 
-    {glisse && <Glissement accueil={accueil} />}
+    {glisse && <Glissement rubrique={rubrique} />}
     <link rel="preload" href={policeScript} as="font" type="font/otf" crossorigin />
     <link rel="preload" href={policeTexte} as="font" type="font/otf" crossorigin />
   </head>
